@@ -178,6 +178,7 @@ let history = [];        // snapshots for undo
 let seedOrder = [];      // player ids in seed order (preview step)
 let pendingPlayers = null;
 let moveSetting = 2;
+let draftScores = {};   // in-progress scores, saved as typed
 
 const $ = id => document.getElementById(id);
 const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -258,7 +259,12 @@ $("seedBtn").addEventListener("click", () => {
 
   if (entries.length < 12 || entries.length > 15)
     return fail("This format runs 3 courts with 12–15 players. You have " + entries.length + ".");
+  const seenNames = new Set();
   for (const e of entries) {
+    const key = e.name.toLowerCase();
+    if (seenNames.has(key))
+      return fail("Two players are both named " + e.name + " — add a last initial so scores and standings stay clear.");
+    seenNames.add(key);
     if (isNaN(e.dupr)) e.dupr = 3.50;
     if (e.dupr < 2 || e.dupr > 8)
       return fail("DUPR for " + e.name + " looks off — it should be between 2.00 and 8.00.");
@@ -331,6 +337,7 @@ $("startBtn").addEventListener("click", () => {
     lastSummary: []
   };
   history = [];
+  draftScores = {};
   save();
   render();
 });
@@ -352,9 +359,12 @@ function completeRound() {
       const [a, b] = allScores[c][g];
       if (isNaN(a) || isNaN(b) || a < 0 || b < 0)
         return fail("Enter both scores for Court " + (c + 1) + ", game " + (g + 1) + ".");
+      if (a === b)
+        return fail("Court " + (c + 1) + ", game " + (g + 1) + " is tied " + a + "–" + b + " — mini-games are win by 1, so one more rally decides it.");
     }
 
   history.push(JSON.stringify(state));
+  draftScores = {};
   const P = state.players;
   const K = state.settings.move;
 
@@ -420,10 +430,17 @@ function completeRound() {
   render();
 }
 $("completeBtn").addEventListener("click", completeRound);
+$("courts").addEventListener("input", e => {
+  const m = e.target.id.match(/^score-(\d+)-(\d+)-([ab])$/);
+  if (!m) return;
+  draftScores[m[1] + "-" + m[2] + "-" + m[3]] = e.target.value;
+  save();
+});
 
 $("undoBtn").addEventListener("click", () => {
   if (!history.length) return;
   state = JSON.parse(history.pop());
+  draftScores = {};
   save();
   render();
 });
@@ -432,6 +449,7 @@ $("resetBtn").addEventListener("click", () => {
   if (!confirm("End this session and clear all scores?")) return;
   state = null;
   history = [];
+  draftScores = {};
   localStorage.removeItem(STORAGE_KEY);
   $("session").classList.add("hidden");
   $("seedPreview").classList.add("hidden");
@@ -476,8 +494,8 @@ function render() {
       ' <span class="vs">vs</span> ' + game.teams[1].map(nameHtml).join(" + ") +
       (game.sit !== null ? ' <span class="sit">(rest: ' + esc(state.players[game.sit].name) + ')</span>' : '') +
       '</span>' +
-      '<input class="score" id="score-' + c + '-' + g + '-a" type="number" min="0" inputmode="numeric" placeholder="0">' +
-      '<input class="score" id="score-' + c + '-' + g + '-b" type="number" min="0" inputmode="numeric" placeholder="0">' +
+      '<input class="score" id="score-' + c + '-' + g + '-a" type="number" min="0" inputmode="numeric" placeholder="0" value="' + esc(String(draftScores[c + "-" + g + "-a"] ?? "")) + '">' +
+      '<input class="score" id="score-' + c + '-' + g + '-b" type="number" min="0" inputmode="numeric" placeholder="0" value="' + esc(String(draftScores[c + "-" + g + "-b"] ?? "")) + '">' +
       '</div>'
     ).join("");
     return '<div class="card"><div class="court-head"><span class="name">Court ' + (c + 1) +
@@ -505,13 +523,22 @@ function render() {
 
 /* ---------- Persistence ---------- */
 function save() {
-  if (state) localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  if (state) localStorage.setItem(STORAGE_KEY, JSON.stringify({ state, history, draftScores }));
 }
 (function init() {
   for (let i = 0; i < 12; i++) addPlayerRow();
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) state = JSON.parse(saved);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (parsed && parsed.state) {          // current format
+        state = parsed.state;
+        history = parsed.history || [];
+        draftScores = parsed.draftScores || {};
+      } else {
+        state = parsed;                       // older saved session
+      }
+    }
   } catch (e) { state = null; }
   render();
 })();
