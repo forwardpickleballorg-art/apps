@@ -38,21 +38,22 @@
   .court-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: .5rem; }
   .court-head .name { font-weight: 800; font-size: 1.15rem; color: var(--court-deep); }
   .court-head .tag { font-size: .8rem; font-weight: 700; color: var(--kitchen); text-transform: uppercase; letter-spacing: .08em; }
-  .team { display: flex; align-items: center; gap: .6rem; padding: .45rem 0; }
-  .team + .team { border-top: 1px dashed var(--border); }
-  .team .players { flex: 1; }
-  .player { display: inline-block; margin-right: .35rem; }
+  .members { color: var(--muted); font-size: .95rem; margin-bottom: .6rem; }
+  .game { display: flex; align-items: center; gap: .5rem; padding: .45rem 0; }
+  .game + .game { border-top: 1px dashed var(--border); }
+  .game .glabel { width: 3.2rem; color: var(--muted); font-size: .85rem; font-weight: 700; }
+  .game .teams { flex: 1; }
+  .game .sit { color: var(--muted); font-size: .85rem; }
+  .vs { color: var(--muted); font-size: .85rem; font-weight: 700; }
   .dupr { color: var(--muted); font-size: .85rem; }
   .move { font-size: .8rem; font-weight: 700; }
   .move.up { color: var(--kitchen); }
   .move.down { color: var(--danger); }
-  .move.in { color: var(--court); }
-  .vs { text-align: center; color: var(--muted); font-size: .85rem; font-weight: 700; letter-spacing: .1em; }
   input[type="number"], input[type="text"] {
     font-size: 1.05rem; padding: .5rem .6rem; border: 1px solid #C9D2C4;
     border-radius: .5rem; background: #fff; color: var(--ink);
   }
-  .score { width: 4.5rem; text-align: center; font-size: 1.25rem; font-weight: 700; }
+  .score { width: 3.8rem; text-align: center; font-size: 1.15rem; font-weight: 700; padding: .4rem .3rem; }
   button {
     font-size: 1rem; font-weight: 700; border: 0; border-radius: .6rem;
     padding: .7rem 1.2rem; cursor: pointer;
@@ -65,16 +66,24 @@
   .player-row { display: flex; gap: .5rem; margin-bottom: .5rem; align-items: center; }
   .player-row .pname { flex: 1; }
   .player-row .pdupr { width: 6rem; }
-  .player-row .remove {
-    background: none; color: var(--danger); font-size: 1.2rem; padding: .2rem .5rem;
-  }
+  .player-row .remove { background: none; color: var(--danger); font-size: 1.2rem; padding: .2rem .5rem; }
+  .seed-row { display: flex; align-items: center; gap: .5rem; padding: .35rem 0; }
+  .seed-row .who { flex: 1; }
+  .seed-row button { background: #E8EEE4; color: var(--court-deep); padding: .25rem .6rem; font-size: .95rem; }
+  .setting { display: flex; align-items: center; gap: .6rem; padding: .45rem 0; flex-wrap: wrap; }
+  .setting label { flex: 1; min-width: 12rem; }
+  .setting input[type="number"] { width: 5rem; text-align: center; }
+  .toggle { display: flex; gap: .4rem; }
+  .toggle button { background: #E8EEE4; color: var(--court-deep); padding: .5rem 1rem; }
+  .toggle button.on { background: var(--court); color: #fff; }
   table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--border); border-radius: .75rem; overflow: hidden; }
   th, td { padding: .5rem .6rem; text-align: left; border-bottom: 1px solid var(--border); font-size: .98rem; }
   th { background: var(--court); color: #fff; font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; }
   td.num, th.num { text-align: center; }
-  .bench { color: var(--muted); }
   .note { color: var(--muted); font-size: .92rem; }
   .error { color: var(--danger); font-weight: 700; }
+  .summary { background: #EFF4E9; border: 1px solid #CFDEC2; border-radius: .75rem; padding: .8rem 1rem; margin-bottom: 1rem; }
+  .summary div { padding: .15rem 0; }
   .hidden { display: none; }
   footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 0 1rem 2rem; }
   footer a { color: var(--court); }
@@ -83,35 +92,66 @@
 <body>
 <header>
   <h1>🏓 Up &amp; Down the River</h1>
-  <p>Round-robin doubles · seeded by DUPR · winners move up, losers move down</p>
+  <p>Pickleheads format · 3 courts · mini-games first, then promotion &amp; demotion</p>
 </header>
 
 <main>
   <!-- Setup -->
   <section id="setup">
     <h2>Players</h2>
-    <p class="note">Enter 12–15 players with their DUPR. Courts are seeded by DUPR — top four on Court 1, and so on. Extra players rest and rotate in at the bottom court.</p>
+    <p class="note">Enter 12–15 players with their DUPR. Players seed onto 3 courts by DUPR — Court 1 is the top court. Each round, everyone on a court plays one mini-game with every partner on that court; then the top players move up and the bottom move down.</p>
     <div id="playerRows"></div>
     <div class="row">
       <button class="secondary" id="addPlayer" type="button">+ Add player</button>
       <button class="secondary" id="sampleData" type="button">Load sample players</button>
     </div>
+
+    <h2>Settings</h2>
+    <div class="card">
+      <div class="setting">
+        <label>Players moving up / down each round</label>
+        <div class="toggle" id="moveToggle">
+          <button type="button" data-move="1">Top 1</button>
+          <button type="button" data-move="2" class="on">Top 2</button>
+        </div>
+      </div>
+      <div class="setting">
+        <label for="target4">Mini-game target — court of 4</label>
+        <input type="number" id="target4" value="15" min="1" max="21">
+      </div>
+      <div class="setting">
+        <label for="target5">Mini-game target — court of 5</label>
+        <input type="number" id="target5" value="11" min="1" max="21">
+      </div>
+      <p class="note">Win by 1. Courts of five play more mini-games, so their target is lower — rounds finish together.</p>
+    </div>
+
     <p class="error hidden" id="setupError"></p>
     <div class="row">
-      <button class="primary" id="startBtn" type="button">Seed courts &amp; start</button>
+      <button class="primary" id="seedBtn" type="button">Seed courts by DUPR</button>
+    </div>
+  </section>
+
+  <!-- Seed preview -->
+  <section id="seedPreview" class="hidden">
+    <h2>Seeded courts</h2>
+    <p class="note">Sorted by DUPR. Use ↑ ↓ to adjust anyone by hand before round 1.</p>
+    <div id="seedCourts"></div>
+    <div class="row">
+      <button class="secondary" id="backBtn" type="button">Back to players</button>
+    </div>
+    <div class="row">
+      <button class="primary" id="startBtn" type="button">Start round 1</button>
     </div>
   </section>
 
   <!-- Session -->
   <section id="session" class="hidden">
     <h2 id="roundTitle">Round 1</h2>
+    <div class="summary hidden" id="roundSummary"></div>
     <div id="courts"></div>
-    <div class="card bench hidden" id="benchCard">
-      <strong>Resting:</strong> <span id="benchList"></span>
-      <div class="note">Resting players rotate in at the bottom court next round.</div>
-    </div>
     <p class="error hidden" id="roundError"></p>
-    <button class="primary" id="completeBtn" type="button">Complete round — move players</button>
+    <button class="primary" id="completeBtn" type="button">Complete round — promote &amp; demote</button>
     <div class="row">
       <button class="secondary" id="undoBtn" type="button">Undo last round</button>
       <button class="danger-btn" id="resetBtn" type="button">End session</button>
@@ -124,7 +164,7 @@
       </thead>
       <tbody id="standingsBody"></tbody>
     </table>
-    <p class="note">▲ moved up · ▼ moved down · ● stayed · ⇄ rotated in. Partners split after every game and re-pair to avoid repeats.</p>
+    <p class="note">Court ranking each round: wins, then point differential. ▲ moved up · ▼ moved down · ● stayed.</p>
   </section>
 </main>
 
@@ -132,12 +172,50 @@
 
 <script>
 "use strict";
-const STORAGE_KEY = "river-session-v1";
-let state = null;      // active session
-let history = [];      // snapshots for undo
+const STORAGE_KEY = "river-session-v2";
+let state = null;        // active session
+let history = [];        // snapshots for undo
+let seedOrder = [];      // player ids in seed order (preview step)
+let pendingPlayers = null;
+let moveSetting = 2;
 
 const $ = id => document.getElementById(id);
 const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* Court sizes for 3 courts, 12–15 players: extras go to lower courts. */
+function courtSizes(n) {
+  const base = Math.floor(n / 3), extra = n % 3;
+  return [0, 1, 2].map(i => base + (i >= 3 - extra ? 1 : 0));
+}
+
+/* Mini-game patterns by member index. Everyone partners everyone once.
+   Court of 4: 3 games. Court of 5: 5 games, one rests each game. */
+const PATTERNS = {
+  4: [
+    { teams: [[0,1],[2,3]], sit: null },
+    { teams: [[0,2],[1,3]], sit: null },
+    { teams: [[0,3],[1,2]], sit: null }
+  ],
+  5: [
+    { teams: [[0,1],[2,3]], sit: 4 },
+    { teams: [[0,2],[1,4]], sit: 3 },
+    { teams: [[0,3],[2,4]], sit: 1 },
+    { teams: [[0,4],[1,3]], sit: 2 },
+    { teams: [[1,2],[3,4]], sit: 0 }
+  ]
+};
+
+function makeGames(courts, round) {
+  return courts.map(members => {
+    const pattern = PATTERNS[members.length];
+    const shift = (round - 1) % members.length;
+    const rotated = members.slice(shift).concat(members.slice(0, shift));
+    return pattern.map(g => ({
+      teams: g.teams.map(team => team.map(i => rotated[i])),
+      sit: g.sit === null ? null : rotated[g.sit]
+    }));
+  });
+}
 
 /* ---------- Setup UI ---------- */
 function addPlayerRow(name = "", dupr = "") {
@@ -150,10 +228,6 @@ function addPlayerRow(name = "", dupr = "") {
   row.querySelector(".remove").addEventListener("click", () => row.remove());
   $("playerRows").appendChild(row);
 }
-function setupRows(n) {
-  $("playerRows").innerHTML = "";
-  for (let i = 0; i < n; i++) addPlayerRow();
-}
 $("addPlayer").addEventListener("click", () => addPlayerRow());
 $("sampleData").addEventListener("click", () => {
   const sample = [
@@ -165,34 +239,14 @@ $("sampleData").addEventListener("click", () => {
   $("playerRows").innerHTML = "";
   sample.forEach(([n, d]) => addPlayerRow(n, d));
 });
+$("moveToggle").addEventListener("click", e => {
+  const btn = e.target.closest("button[data-move]");
+  if (!btn) return;
+  moveSetting = parseInt(btn.dataset.move, 10);
+  [...$("moveToggle").children].forEach(b => b.classList.toggle("on", b === btn));
+});
 
-/* ---------- Seeding ---------- */
-function pairCourt(ids, players) {
-  // Choose the pairing with the fewest repeat partnerships,
-  // then the most balanced team DUPR sums.
-  const pairings = [
-    [[ids[0], ids[1]], [ids[2], ids[3]]],
-    [[ids[0], ids[2]], [ids[1], ids[3]]],
-    [[ids[0], ids[3]], [ids[1], ids[2]]]
-  ];
-  let best = null, bestKey = null;
-  for (const [a, b] of pairings) {
-    const repeats =
-      (players[a[0]].partners[a[1]] || 0) +
-      (players[b[0]].partners[b[1]] || 0);
-    const balance = Math.abs(
-      (players[a[0]].dupr + players[a[1]].dupr) -
-      (players[b[0]].dupr + players[b[1]].dupr)
-    );
-    const key = [repeats, balance];
-    if (!bestKey || key[0] < bestKey[0] || (key[0] === bestKey[0] && key[1] < bestKey[1])) {
-      best = [a, b]; bestKey = key;
-    }
-  }
-  return best; // [[a1,a2],[b1,b2]]
-}
-
-function startSession() {
+$("seedBtn").addEventListener("click", () => {
   const rows = [...document.querySelectorAll(".player-row")];
   const entries = rows.map(r => ({
     name: r.querySelector(".pname").value.trim(),
@@ -202,37 +256,84 @@ function startSession() {
   const fail = msg => { err.textContent = msg; err.classList.remove("hidden"); };
   err.classList.add("hidden");
 
-  if (entries.length < 8) return fail("Enter at least 8 players (designed for 12–15).");
-  if (entries.length > 24) return fail("That is more than 24 players — split into two sessions.");
+  if (entries.length < 12 || entries.length > 15)
+    return fail("This format runs 3 courts with 12–15 players. You have " + entries.length + ".");
   for (const e of entries) {
     if (isNaN(e.dupr)) e.dupr = 3.50;
-    if (e.dupr < 2 || e.dupr > 8) return fail("DUPR for " + e.name + " looks off — it should be between 2.00 and 8.00.");
+    if (e.dupr < 2 || e.dupr > 8)
+      return fail("DUPR for " + e.name + " looks off — it should be between 2.00 and 8.00.");
   }
 
-  const players = {};
+  pendingPlayers = {};
   entries.forEach((e, i) => {
-    players[i] = {
+    pendingPlayers[i] = {
       id: i, name: e.name, dupr: e.dupr,
-      wins: 0, losses: 0, pf: 0, pa: 0, played: 0, sat: 0,
-      partners: {}, lastMove: ""
+      wins: 0, losses: 0, pf: 0, pa: 0, played: 0, lastMove: ""
     };
   });
+  seedOrder = entries.map((e, i) => i)
+    .sort((a, b) => pendingPlayers[b].dupr - pendingPlayers[a].dupr ||
+                    pendingPlayers[a].name.localeCompare(pendingPlayers[b].name));
+  renderSeedPreview();
+});
 
-  const seeded = entries.map((e, i) => i)
-    .sort((a, b) => players[b].dupr - players[a].dupr || players[a].name.localeCompare(players[b].name));
-  const courtCount = Math.floor(seeded.length / 4);
+function courtsFromSeed() {
+  const sizes = courtSizes(seedOrder.length);
   const courts = [];
-  for (let c = 0; c < courtCount; c++) {
-    courts.push(pairCourt(seeded.slice(c * 4, c * 4 + 4), players));
-  }
-  const bench = seeded.slice(courtCount * 4);
+  let at = 0;
+  sizes.forEach(size => { courts.push(seedOrder.slice(at, at + size)); at += size; });
+  return courts;
+}
 
-  state = { players, courts, bench, round: 1 };
+function renderSeedPreview() {
+  $("setup").classList.add("hidden");
+  $("seedPreview").classList.remove("hidden");
+  const courts = courtsFromSeed();
+  $("seedCourts").innerHTML = courts.map((members, c) => {
+    const tag = c === 0 ? "Top court" : c === 2 ? "Bottom court" : "";
+    const rows = members.map(id => {
+      const p = pendingPlayers[id];
+      const idx = seedOrder.indexOf(id);
+      return '<div class="seed-row"><span class="who">' + esc(p.name) +
+        ' <span class="dupr">' + p.dupr.toFixed(2) + '</span></span>' +
+        '<button type="button" data-swap="' + idx + ',-1" ' + (idx === 0 ? "disabled" : "") + '>↑</button>' +
+        '<button type="button" data-swap="' + idx + ',1" ' + (idx === seedOrder.length - 1 ? "disabled" : "") + '>↓</button></div>';
+    }).join("");
+    return '<div class="card"><div class="court-head"><span class="name">Court ' + (c + 1) +
+      '</span><span class="tag">' + tag + '</span></div>' + rows + '</div>';
+  }).join("");
+}
+$("seedCourts").addEventListener("click", e => {
+  const btn = e.target.closest("button[data-swap]");
+  if (!btn || btn.disabled) return;
+  const [idx, dir] = btn.dataset.swap.split(",").map(Number);
+  const other = idx + dir;
+  [seedOrder[idx], seedOrder[other]] = [seedOrder[other], seedOrder[idx]];
+  renderSeedPreview();
+});
+$("backBtn").addEventListener("click", () => {
+  $("seedPreview").classList.add("hidden");
+  $("setup").classList.remove("hidden");
+});
+
+$("startBtn").addEventListener("click", () => {
+  const courts = courtsFromSeed();
+  state = {
+    players: pendingPlayers,
+    courts,
+    games: makeGames(courts, 1),
+    round: 1,
+    settings: {
+      move: moveSetting,
+      target4: parseInt($("target4").value, 10) || 15,
+      target5: parseInt($("target5").value, 10) || 11
+    },
+    lastSummary: []
+  };
   history = [];
   save();
   render();
-}
-$("startBtn").addEventListener("click", startSession);
+});
 
 /* ---------- Round flow ---------- */
 function completeRound() {
@@ -240,85 +341,81 @@ function completeRound() {
   const fail = msg => { err.textContent = msg; err.classList.remove("hidden"); };
   err.classList.add("hidden");
 
-  const scores = state.courts.map((_, c) => {
-    const a = parseInt($("score-" + c + "-a").value, 10);
-    const b = parseInt($("score-" + c + "-b").value, 10);
-    return [a, b];
-  });
-  for (let c = 0; c < scores.length; c++) {
-    const [a, b] = scores[c];
-    if (isNaN(a) || isNaN(b) || a < 0 || b < 0)
-      return fail("Enter both scores for Court " + (c + 1) + ".");
-    if (a === b)
-      return fail("Court " + (c + 1) + " is tied — the river needs a winner. Add the deciding point.");
-  }
+  const allScores = state.games.map((games, c) =>
+    games.map((_, g) => [
+      parseInt($("score-" + c + "-" + g + "-a").value, 10),
+      parseInt($("score-" + c + "-" + g + "-b").value, 10)
+    ])
+  );
+  for (let c = 0; c < allScores.length; c++)
+    for (let g = 0; g < allScores[c].length; g++) {
+      const [a, b] = allScores[c][g];
+      if (isNaN(a) || isNaN(b) || a < 0 || b < 0)
+        return fail("Enter both scores for Court " + (c + 1) + ", game " + (g + 1) + ".");
+    }
 
   history.push(JSON.stringify(state));
   const P = state.players;
-  const winners = [], losers = [];
+  const K = state.settings.move;
 
-  state.courts.forEach((court, c) => {
-    const [a, b] = scores[c];
-    const winTeam = a > b ? 0 : 1;
-    court.forEach((team, t) => {
-      const won = t === winTeam;
-      team.forEach(id => {
-        const p = P[id];
-        p.played++;
-        if (won) p.wins++; else p.losses++;
-        p.pf += t === 0 ? a : b;
-        p.pa += t === 0 ? b : a;
-        const partner = team[0] === id ? team[1] : team[0];
-        p.partners[partner] = (p.partners[partner] || 0) + 1;
+  // Per-court round stats, then rank within court
+  const ranked = state.courts.map((members, c) => {
+    const stats = {};
+    members.forEach(id => stats[id] = { wins: 0, pf: 0, pa: 0 });
+    state.games[c].forEach((game, g) => {
+      const [a, b] = allScores[c][g];
+      game.teams.forEach((team, t) => {
+        const mine = t === 0 ? a : b, theirs = t === 0 ? b : a;
+        team.forEach(id => {
+          const p = P[id];
+          p.played++;
+          p.pf += mine; p.pa += theirs;
+          if (mine > theirs) { p.wins++; stats[id].wins++; }
+          else if (mine < theirs) { p.losses++; }
+          stats[id].pf += mine; stats[id].pa += theirs;
+        });
       });
     });
-    winners.push(court[winTeam]);
-    losers.push(court[1 - winTeam]);
+    return [...members].sort((x, y) =>
+      stats[y].wins - stats[x].wins ||
+      (stats[y].pf - stats[y].pa) - (stats[x].pf - stats[x].pa) ||
+      stats[y].pf - stats[x].pf ||
+      P[y].dupr - P[x].dupr
+    );
   });
 
+  // Promotion / demotion: top K up, bottom K down
   const C = state.courts.length;
-  const newCourtsRaw = [];
-  for (let c = 0; c < C; c++) {
-    let members;
-    if (C === 1) {
-      members = [...winners[0], ...losers[0]];
-    } else if (c === 0) {
-      members = [...winners[0], ...winners[1]];
-    } else if (c === C - 1) {
-      members = [...losers[c - 1], ...losers[c]];
+  const summary = [];
+  Object.values(P).forEach(p => p.lastMove = "stay");
+  const newCourts = ranked.map((order, c) => {
+    const top = order.slice(0, K);
+    const bottom = order.slice(order.length - K);
+    const middle = order.slice(K, order.length - K);
+    let members = [...middle];
+    if (c === 0) {
+      members = [...top, ...middle];               // top stays on Court 1
     } else {
-      members = [...losers[c - 1], ...winners[c + 1]];
+      const fromAbove = ranked[c - 1].slice(ranked[c - 1].length - K);
+      members = members.concat(fromAbove);
+      fromAbove.forEach(id => P[id].lastMove = "down");
+      summary.push("▼ " + fromAbove.map(id => P[id].name).join(", ") + " → Court " + (c + 1));
     }
-    newCourtsRaw.push(members);
-  }
+    if (c === C - 1) {
+      members = members.concat(bottom);            // bottom stays on last court
+    } else {
+      const fromBelow = ranked[c + 1].slice(0, K);
+      members = members.concat(fromBelow);
+      fromBelow.forEach(id => P[id].lastMove = "up");
+      summary.push("▲ " + fromBelow.map(id => P[id].name).join(", ") + " → Court " + (c + 1));
+    }
+    return members;
+  });
 
-  // Movement badges
-  Object.values(P).forEach(p => p.lastMove = "");
-  winners.forEach((team, c) => team.forEach(id => P[id].lastMove = c === 0 ? "stay" : "up"));
-  losers.forEach((team, c) => team.forEach(id => P[id].lastMove = c === C - 1 ? "stay" : "down"));
-
-  // Bench rotation: swap bottom-court losers with resting players
-  let bench = [...state.bench];
-  bench.forEach(id => P[id].sat++);
-  if (bench.length) {
-    const k = Math.min(bench.length, 2);
-    const bottomLosers = [...losers[C - 1]]
-      .sort((x, y) => P[y].played - P[x].played || P[x].sat - P[y].sat);
-    const sittingOut = bottomLosers.slice(0, k);
-    const comingIn = [...bench]
-      .sort((x, y) => P[y].sat - P[x].sat || P[x].played - P[y].played)
-      .slice(0, k);
-    newCourtsRaw[C - 1] = newCourtsRaw[C - 1]
-      .filter(id => !sittingOut.includes(id))
-      .concat(comingIn);
-    bench = bench.filter(id => !comingIn.includes(id)).concat(sittingOut);
-    comingIn.forEach(id => P[id].lastMove = "in");
-    sittingOut.forEach(id => P[id].lastMove = "out");
-  }
-
-  state.courts = newCourtsRaw.map(ids => pairCourt(ids, P));
-  state.bench = bench;
+  state.courts = newCourts;
   state.round++;
+  state.games = makeGames(newCourts, state.round);
+  state.lastSummary = ["Round " + (state.round - 1) + " done:"].concat(summary);
   save();
   render();
 }
@@ -336,7 +433,9 @@ $("resetBtn").addEventListener("click", () => {
   state = null;
   history = [];
   localStorage.removeItem(STORAGE_KEY);
-  render();
+  $("session").classList.add("hidden");
+  $("seedPreview").classList.add("hidden");
+  $("setup").classList.remove("hidden");
 });
 
 /* ---------- Rendering ---------- */
@@ -344,48 +443,51 @@ function moveBadge(p) {
   const map = {
     up: '<span class="move up">▲</span>',
     down: '<span class="move down">▼</span>',
-    stay: '<span class="move">●</span>',
-    in: '<span class="move in">⇄ in</span>',
-    out: '<span class="move down">⇄ out</span>'
+    stay: '<span class="move">●</span>'
   };
   return map[p.lastMove] || "";
 }
-function playerHtml(id) {
+function nameHtml(id) {
   const p = state.players[id];
-  return '<span class="player">' + esc(p.name) +
-    ' <span class="dupr">' + p.dupr.toFixed(2) + '</span> ' + moveBadge(p) + '</span>';
+  return esc(p.name) + ' <span class="dupr">' + p.dupr.toFixed(2) + '</span> ' + moveBadge(p);
 }
 function render() {
-  const inSession = !!state;
-  $("setup").classList.toggle("hidden", inSession);
-  $("session").classList.toggle("hidden", !inSession);
-  if (!inSession) return;
+  if (!state) return;
+  $("setup").classList.add("hidden");
+  $("seedPreview").classList.add("hidden");
+  $("session").classList.remove("hidden");
 
   $("roundTitle").textContent = "Round " + state.round;
-  const C = state.courts.length;
-  $("courts").innerHTML = state.courts.map((court, c) => {
-    const tag = C > 1 && c === 0 ? "Top court" : C > 1 && c === C - 1 ? "Bottom court" : "";
-    return '<div class="card">' +
-      '<div class="court-head"><span class="name">Court ' + (c + 1) + '</span>' +
-      '<span class="tag">' + tag + '</span></div>' +
-      '<div class="team"><div class="players">' + court[0].map(playerHtml).join("") + '</div>' +
-      '<input class="score" id="score-' + c + '-a" type="number" min="0" inputmode="numeric" placeholder="0"></div>' +
-      '<div class="vs">vs</div>' +
-      '<div class="team"><div class="players">' + court[1].map(playerHtml).join("") + '</div>' +
-      '<input class="score" id="score-' + c + '-b" type="number" min="0" inputmode="numeric" placeholder="0"></div>' +
-      '</div>';
-  }).join("");
 
-  const benchCard = $("benchCard");
-  if (state.bench.length) {
-    benchCard.classList.remove("hidden");
-    $("benchList").innerHTML = state.bench.map(playerHtml).join(" ");
+  const sum = $("roundSummary");
+  if (state.lastSummary && state.lastSummary.length) {
+    sum.classList.remove("hidden");
+    sum.innerHTML = state.lastSummary.map(line => "<div>" + esc(line) + "</div>").join("");
   } else {
-    benchCard.classList.add("hidden");
+    sum.classList.add("hidden");
   }
 
+  $("courts").innerHTML = state.courts.map((members, c) => {
+    const tag = c === 0 ? "Top court" : c === state.courts.length - 1 ? "Bottom court" : "";
+    const target = members.length === 5 ? state.settings.target5 : state.settings.target4;
+    const gamesHtml = state.games[c].map((game, g) =>
+      '<div class="game"><span class="glabel">Game ' + (g + 1) + '</span>' +
+      '<span class="teams">' + game.teams[0].map(nameHtml).join(" + ") +
+      ' <span class="vs">vs</span> ' + game.teams[1].map(nameHtml).join(" + ") +
+      (game.sit !== null ? ' <span class="sit">(rest: ' + esc(state.players[game.sit].name) + ')</span>' : '') +
+      '</span>' +
+      '<input class="score" id="score-' + c + '-' + g + '-a" type="number" min="0" inputmode="numeric" placeholder="0">' +
+      '<input class="score" id="score-' + c + '-' + g + '-b" type="number" min="0" inputmode="numeric" placeholder="0">' +
+      '</div>'
+    ).join("");
+    return '<div class="card"><div class="court-head"><span class="name">Court ' + (c + 1) +
+      '</span><span class="tag">' + tag + '</span></div>' +
+      '<div class="members">' + members.length + ' players · mini-games to ' + target + ', win by 1 · everyone partners everyone</div>' +
+      gamesHtml + '</div>';
+  }).join("");
+
   const courtOf = {};
-  state.courts.forEach((court, c) => court.flat().forEach(id => courtOf[id] = c + 1));
+  state.courts.forEach((members, c) => members.forEach(id => courtOf[id] = c + 1));
   const standings = Object.values(state.players).sort((x, y) =>
     y.wins - x.wins ||
     (y.pf - y.pa) - (x.pf - x.pa) ||
@@ -397,7 +499,7 @@ function render() {
     '<td class="num">' + p.dupr.toFixed(2) + "</td>" +
     '<td class="num">' + p.wins + "–" + p.losses + "</td>" +
     '<td class="num">' + (p.pf - p.pa > 0 ? "+" : "") + (p.pf - p.pa) + "</td>" +
-    '<td class="num">' + (courtOf[p.id] || "Rest") + "</td></tr>"
+    '<td class="num">' + courtOf[p.id] + "</td></tr>"
   ).join("");
 }
 
@@ -406,7 +508,7 @@ function save() {
   if (state) localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
 (function init() {
-  setupRows(12);
+  for (let i = 0; i < 12; i++) addPlayerRow();
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) state = JSON.parse(saved);
