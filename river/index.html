@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Up &amp; Down the River — Forward Pickleball</title>
+<style>
+  :root {
+    --court: #1D4466;
+    --court-deep: #142F48;
+    --kitchen: #3F7D5C;
+    --ball: #D9EA4E;
+    --line: #F7F8F3;
+    --ink: #1B2632;
+    --muted: #55616E;
+    --card: #FFFFFF;
+    --border: #E2E6DC;
+    --danger: #B3402A;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--line); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 1.05rem; line-height: 1.5;
+  }
+  header {
+    background: var(--court-deep); color: var(--line);
+    padding: 1.5rem 1rem 1.25rem; text-align: center;
+  }
+  header h1 { margin: 0 0 .25rem; font-size: 1.7rem; }
+  header p { margin: 0; color: #DCE6EE; font-size: .95rem; }
+  main { max-width: 52rem; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+  h2 { color: var(--court-deep); font-size: 1.25rem; margin: 1.75rem 0 .6rem; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: .75rem; padding: 1rem; margin: 0 0 1rem;
+  }
+  .court-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: .5rem; }
+  .court-head .name { font-weight: 800; font-size: 1.15rem; color: var(--court-deep); }
+  .court-head .tag { font-size: .8rem; font-weight: 700; color: var(--kitchen); text-transform: uppercase; letter-spacing: .08em; }
+  .team { display: flex; align-items: center; gap: .6rem; padding: .45rem 0; }
+  .team + .team { border-top: 1px dashed var(--border); }
+  .team .players { flex: 1; }
+  .player { display: inline-block; margin-right: .35rem; }
+  .dupr { color: var(--muted); font-size: .85rem; }
+  .move { font-size: .8rem; font-weight: 700; }
+  .move.up { color: var(--kitchen); }
+  .move.down { color: var(--danger); }
+  .move.in { color: var(--court); }
+  .vs { text-align: center; color: var(--muted); font-size: .85rem; font-weight: 700; letter-spacing: .1em; }
+  input[type="number"], input[type="text"] {
+    font-size: 1.05rem; padding: .5rem .6rem; border: 1px solid #C9D2C4;
+    border-radius: .5rem; background: #fff; color: var(--ink);
+  }
+  .score { width: 4.5rem; text-align: center; font-size: 1.25rem; font-weight: 700; }
+  button {
+    font-size: 1rem; font-weight: 700; border: 0; border-radius: .6rem;
+    padding: .7rem 1.2rem; cursor: pointer;
+  }
+  .primary { background: var(--kitchen); color: #fff; width: 100%; padding: .9rem; font-size: 1.1rem; }
+  .secondary { background: #E8EEE4; color: var(--court-deep); }
+  .danger-btn { background: #F6E3DE; color: var(--danger); }
+  .row { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .8rem; }
+  .row button { flex: 1; }
+  .player-row { display: flex; gap: .5rem; margin-bottom: .5rem; align-items: center; }
+  .player-row .pname { flex: 1; }
+  .player-row .pdupr { width: 6rem; }
+  .player-row .remove {
+    background: none; color: var(--danger); font-size: 1.2rem; padding: .2rem .5rem;
+  }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--border); border-radius: .75rem; overflow: hidden; }
+  th, td { padding: .5rem .6rem; text-align: left; border-bottom: 1px solid var(--border); font-size: .98rem; }
+  th { background: var(--court); color: #fff; font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; }
+  td.num, th.num { text-align: center; }
+  .bench { color: var(--muted); }
+  .note { color: var(--muted); font-size: .92rem; }
+  .error { color: var(--danger); font-weight: 700; }
+  .hidden { display: none; }
+  footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 0 1rem 2rem; }
+  footer a { color: var(--court); }
+</style>
+</head>
+<body>
+<header>
+  <h1>🏓 Up &amp; Down the River</h1>
+  <p>Round-robin doubles · seeded by DUPR · winners move up, losers move down</p>
+</header>
+
+<main>
+  <!-- Setup -->
+  <section id="setup">
+    <h2>Players</h2>
+    <p class="note">Enter 12–15 players with their DUPR. Courts are seeded by DUPR — top four on Court 1, and so on. Extra players rest and rotate in at the bottom court.</p>
+    <div id="playerRows"></div>
+    <div class="row">
+      <button class="secondary" id="addPlayer" type="button">+ Add player</button>
+      <button class="secondary" id="sampleData" type="button">Load sample players</button>
+    </div>
+    <p class="error hidden" id="setupError"></p>
+    <div class="row">
+      <button class="primary" id="startBtn" type="button">Seed courts &amp; start</button>
+    </div>
+  </section>
+
+  <!-- Session -->
+  <section id="session" class="hidden">
+    <h2 id="roundTitle">Round 1</h2>
+    <div id="courts"></div>
+    <div class="card bench hidden" id="benchCard">
+      <strong>Resting:</strong> <span id="benchList"></span>
+      <div class="note">Resting players rotate in at the bottom court next round.</div>
+    </div>
+    <p class="error hidden" id="roundError"></p>
+    <button class="primary" id="completeBtn" type="button">Complete round — move players</button>
+    <div class="row">
+      <button class="secondary" id="undoBtn" type="button">Undo last round</button>
+      <button class="danger-btn" id="resetBtn" type="button">End session</button>
+    </div>
+
+    <h2>Standings</h2>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Player</th><th class="num">DUPR</th><th class="num">W–L</th><th class="num">Diff</th><th class="num">Court</th></tr>
+      </thead>
+      <tbody id="standingsBody"></tbody>
+    </table>
+    <p class="note">▲ moved up · ▼ moved down · ● stayed · ⇄ rotated in. Partners split after every game and re-pair to avoid repeats.</p>
+  </section>
+</main>
+
+<footer>Forward Pickleball · <a href="https://forwardpickleball.org">forwardpickleball.org</a></footer>
+
+<script>
+"use strict";
+const STORAGE_KEY = "river-session-v1";
+let state = null;      // active session
+let history = [];      // snapshots for undo
+
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- Setup UI ---------- */
+function addPlayerRow(name = "", dupr = "") {
+  const row = document.createElement("div");
+  row.className = "player-row";
+  row.innerHTML =
+    '<input class="pname" type="text" placeholder="Player name" value="' + esc(name) + '">' +
+    '<input class="pdupr" type="number" step="0.01" min="2" max="8" placeholder="DUPR" value="' + dupr + '">' +
+    '<button class="remove" type="button" title="Remove">✕</button>';
+  row.querySelector(".remove").addEventListener("click", () => row.remove());
+  $("playerRows").appendChild(row);
+}
+function setupRows(n) {
+  $("playerRows").innerHTML = "";
+  for (let i = 0; i < n; i++) addPlayerRow();
+}
+$("addPlayer").addEventListener("click", () => addPlayerRow());
+$("sampleData").addEventListener("click", () => {
+  const sample = [
+    ["Alex", 4.42], ["Priya", 4.31], ["Marco", 4.18], ["June", 4.05],
+    ["Sam", 3.94], ["Ruth", 3.87], ["Dev", 3.76], ["Mia", 3.68],
+    ["Tom", 3.59], ["Ana", 3.51], ["Chris", 3.44], ["Lee", 3.37],
+    ["Nora", 3.29], ["Ben", 3.21]
+  ];
+  $("playerRows").innerHTML = "";
+  sample.forEach(([n, d]) => addPlayerRow(n, d));
+});
+
+/* ---------- Seeding ---------- */
+function pairCourt(ids, players) {
+  // Choose the pairing with the fewest repeat partnerships,
+  // then the most balanced team DUPR sums.
+  const pairings = [
+    [[ids[0], ids[1]], [ids[2], ids[3]]],
+    [[ids[0], ids[2]], [ids[1], ids[3]]],
+    [[ids[0], ids[3]], [ids[1], ids[2]]]
+  ];
+  let best = null, bestKey = null;
+  for (const [a, b] of pairings) {
+    const repeats =
+      (players[a[0]].partners[a[1]] || 0) +
+      (players[b[0]].partners[b[1]] || 0);
+    const balance = Math.abs(
+      (players[a[0]].dupr + players[a[1]].dupr) -
+      (players[b[0]].dupr + players[b[1]].dupr)
+    );
+    const key = [repeats, balance];
+    if (!bestKey || key[0] < bestKey[0] || (key[0] === bestKey[0] && key[1] < bestKey[1])) {
+      best = [a, b]; bestKey = key;
+    }
+  }
+  return best; // [[a1,a2],[b1,b2]]
+}
+
+function startSession() {
+  const rows = [...document.querySelectorAll(".player-row")];
+  const entries = rows.map(r => ({
+    name: r.querySelector(".pname").value.trim(),
+    dupr: parseFloat(r.querySelector(".pdupr").value)
+  })).filter(e => e.name);
+  const err = $("setupError");
+  const fail = msg => { err.textContent = msg; err.classList.remove("hidden"); };
+  err.classList.add("hidden");
+
+  if (entries.length < 8) return fail("Enter at least 8 players (designed for 12–15).");
+  if (entries.length > 24) return fail("That is more than 24 players — split into two sessions.");
+  for (const e of entries) {
+    if (isNaN(e.dupr)) e.dupr = 3.50;
+    if (e.dupr < 2 || e.dupr > 8) return fail("DUPR for " + e.name + " looks off — it should be between 2.00 and 8.00.");
+  }
+
+  const players = {};
+  entries.forEach((e, i) => {
+    players[i] = {
+      id: i, name: e.name, dupr: e.dupr,
+      wins: 0, losses: 0, pf: 0, pa: 0, played: 0, sat: 0,
+      partners: {}, lastMove: ""
+    };
+  });
+
+  const seeded = entries.map((e, i) => i)
+    .sort((a, b) => players[b].dupr - players[a].dupr || players[a].name.localeCompare(players[b].name));
+  const courtCount = Math.floor(seeded.length / 4);
+  const courts = [];
+  for (let c = 0; c < courtCount; c++) {
+    courts.push(pairCourt(seeded.slice(c * 4, c * 4 + 4), players));
+  }
+  const bench = seeded.slice(courtCount * 4);
+
+  state = { players, courts, bench, round: 1 };
+  history = [];
+  save();
+  render();
+}
+$("startBtn").addEventListener("click", startSession);
+
+/* ---------- Round flow ---------- */
+function completeRound() {
+  const err = $("roundError");
+  const fail = msg => { err.textContent = msg; err.classList.remove("hidden"); };
+  err.classList.add("hidden");
+
+  const scores = state.courts.map((_, c) => {
+    const a = parseInt($("score-" + c + "-a").value, 10);
+    const b = parseInt($("score-" + c + "-b").value, 10);
+    return [a, b];
+  });
+  for (let c = 0; c < scores.length; c++) {
+    const [a, b] = scores[c];
+    if (isNaN(a) || isNaN(b) || a < 0 || b < 0)
+      return fail("Enter both scores for Court " + (c + 1) + ".");
+    if (a === b)
+      return fail("Court " + (c + 1) + " is tied — the river needs a winner. Add the deciding point.");
+  }
+
+  history.push(JSON.stringify(state));
+  const P = state.players;
+  const winners = [], losers = [];
+
+  state.courts.forEach((court, c) => {
+    const [a, b] = scores[c];
+    const winTeam = a > b ? 0 : 1;
+    court.forEach((team, t) => {
+      const won = t === winTeam;
+      team.forEach(id => {
+        const p = P[id];
+        p.played++;
+        if (won) p.wins++; else p.losses++;
+        p.pf += t === 0 ? a : b;
+        p.pa += t === 0 ? b : a;
+        const partner = team[0] === id ? team[1] : team[0];
+        p.partners[partner] = (p.partners[partner] || 0) + 1;
+      });
+    });
+    winners.push(court[winTeam]);
+    losers.push(court[1 - winTeam]);
+  });
+
+  const C = state.courts.length;
+  const newCourtsRaw = [];
+  for (let c = 0; c < C; c++) {
+    let members;
+    if (C === 1) {
+      members = [...winners[0], ...losers[0]];
+    } else if (c === 0) {
+      members = [...winners[0], ...winners[1]];
+    } else if (c === C - 1) {
+      members = [...losers[c - 1], ...losers[c]];
+    } else {
+      members = [...losers[c - 1], ...winners[c + 1]];
+    }
+    newCourtsRaw.push(members);
+  }
+
+  // Movement badges
+  Object.values(P).forEach(p => p.lastMove = "");
+  winners.forEach((team, c) => team.forEach(id => P[id].lastMove = c === 0 ? "stay" : "up"));
+  losers.forEach((team, c) => team.forEach(id => P[id].lastMove = c === C - 1 ? "stay" : "down"));
+
+  // Bench rotation: swap bottom-court losers with resting players
+  let bench = [...state.bench];
+  bench.forEach(id => P[id].sat++);
+  if (bench.length) {
+    const k = Math.min(bench.length, 2);
+    const bottomLosers = [...losers[C - 1]]
+      .sort((x, y) => P[y].played - P[x].played || P[x].sat - P[y].sat);
+    const sittingOut = bottomLosers.slice(0, k);
+    const comingIn = [...bench]
+      .sort((x, y) => P[y].sat - P[x].sat || P[x].played - P[y].played)
+      .slice(0, k);
+    newCourtsRaw[C - 1] = newCourtsRaw[C - 1]
+      .filter(id => !sittingOut.includes(id))
+      .concat(comingIn);
+    bench = bench.filter(id => !comingIn.includes(id)).concat(sittingOut);
+    comingIn.forEach(id => P[id].lastMove = "in");
+    sittingOut.forEach(id => P[id].lastMove = "out");
+  }
+
+  state.courts = newCourtsRaw.map(ids => pairCourt(ids, P));
+  state.bench = bench;
+  state.round++;
+  save();
+  render();
+}
+$("completeBtn").addEventListener("click", completeRound);
+
+$("undoBtn").addEventListener("click", () => {
+  if (!history.length) return;
+  state = JSON.parse(history.pop());
+  save();
+  render();
+});
+
+$("resetBtn").addEventListener("click", () => {
+  if (!confirm("End this session and clear all scores?")) return;
+  state = null;
+  history = [];
+  localStorage.removeItem(STORAGE_KEY);
+  render();
+});
+
+/* ---------- Rendering ---------- */
+function moveBadge(p) {
+  const map = {
+    up: '<span class="move up">▲</span>',
+    down: '<span class="move down">▼</span>',
+    stay: '<span class="move">●</span>',
+    in: '<span class="move in">⇄ in</span>',
+    out: '<span class="move down">⇄ out</span>'
+  };
+  return map[p.lastMove] || "";
+}
+function playerHtml(id) {
+  const p = state.players[id];
+  return '<span class="player">' + esc(p.name) +
+    ' <span class="dupr">' + p.dupr.toFixed(2) + '</span> ' + moveBadge(p) + '</span>';
+}
+function render() {
+  const inSession = !!state;
+  $("setup").classList.toggle("hidden", inSession);
+  $("session").classList.toggle("hidden", !inSession);
+  if (!inSession) return;
+
+  $("roundTitle").textContent = "Round " + state.round;
+  const C = state.courts.length;
+  $("courts").innerHTML = state.courts.map((court, c) => {
+    const tag = C > 1 && c === 0 ? "Top court" : C > 1 && c === C - 1 ? "Bottom court" : "";
+    return '<div class="card">' +
+      '<div class="court-head"><span class="name">Court ' + (c + 1) + '</span>' +
+      '<span class="tag">' + tag + '</span></div>' +
+      '<div class="team"><div class="players">' + court[0].map(playerHtml).join("") + '</div>' +
+      '<input class="score" id="score-' + c + '-a" type="number" min="0" inputmode="numeric" placeholder="0"></div>' +
+      '<div class="vs">vs</div>' +
+      '<div class="team"><div class="players">' + court[1].map(playerHtml).join("") + '</div>' +
+      '<input class="score" id="score-' + c + '-b" type="number" min="0" inputmode="numeric" placeholder="0"></div>' +
+      '</div>';
+  }).join("");
+
+  const benchCard = $("benchCard");
+  if (state.bench.length) {
+    benchCard.classList.remove("hidden");
+    $("benchList").innerHTML = state.bench.map(playerHtml).join(" ");
+  } else {
+    benchCard.classList.add("hidden");
+  }
+
+  const courtOf = {};
+  state.courts.forEach((court, c) => court.flat().forEach(id => courtOf[id] = c + 1));
+  const standings = Object.values(state.players).sort((x, y) =>
+    y.wins - x.wins ||
+    (y.pf - y.pa) - (x.pf - x.pa) ||
+    y.pf - x.pf ||
+    y.dupr - x.dupr
+  );
+  $("standingsBody").innerHTML = standings.map((p, i) =>
+    "<tr><td>" + (i + 1) + "</td><td>" + esc(p.name) + "</td>" +
+    '<td class="num">' + p.dupr.toFixed(2) + "</td>" +
+    '<td class="num">' + p.wins + "–" + p.losses + "</td>" +
+    '<td class="num">' + (p.pf - p.pa > 0 ? "+" : "") + (p.pf - p.pa) + "</td>" +
+    '<td class="num">' + (courtOf[p.id] || "Rest") + "</td></tr>"
+  ).join("");
+}
+
+/* ---------- Persistence ---------- */
+function save() {
+  if (state) localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+(function init() {
+  setupRows(12);
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) state = JSON.parse(saved);
+  } catch (e) { state = null; }
+  render();
+})();
+</script>
+</body>
+</html>
