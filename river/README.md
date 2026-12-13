@@ -1,4 +1,4 @@
-# Kanata Court River
+# Kanata River Court
 
 🥒 Pickleball App Summary (outline from Louie, Dec 11, 2026)
 
@@ -7,7 +7,7 @@
 - Match Format: Run round-robin doubles matches
 - Progression: Execute up-and-down river promotions and demotions
 
-## Format (KPC Format — Kanata Court River)
+## Format (KPC Format — Kanata River Court)
 
 - **1–3 courts (Full = 3 courts, 4–15 players):** Court 1 is the top court.
   Players seed onto courts by DUPR (adjustable by hand before Round 1).

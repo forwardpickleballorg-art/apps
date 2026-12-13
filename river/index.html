@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Kanata Court River">
+<meta name="apple-mobile-web-app-title" content="Kanata River Court">
 <meta name="theme-color" content="#142F48">
-<title>Kanata Court River — Forward Pickleball</title>
+<title>Kanata River Court — Forward Pickleball</title>
 <style>
   :root {
     --court: #1D4466;
@@ -255,7 +255,7 @@
 </head>
 <body>
 <header>
-  <h1>🏓 Kanata Court River</h1>
+  <h1>🏓 Kanata River Court</h1>
   <p>KPC format · 1–3 courts (full = 3) · mini-games first, then promotion &amp; demotion</p>
 </header>
 
@@ -473,7 +473,7 @@
 <div id="tvOverlay" class="tv-overlay hidden">
   <div class="tv-header">
     <div class="tv-title">
-      <span>🏓 Kanata Court River</span>
+      <span>🏓 Kanata River Court</span>
       <span id="tvRoundBadge" style="font-size:1rem;background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:999px;">Round 1</span>
     </div>
     <div style="display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;">
@@ -1076,7 +1076,7 @@ const RiverCore = (() => {
     const { rows } = computeStandings(state, draftScores, dnpMap);
     const modeLabel = state.settings.standingsMode === "weighted" ? "Court-Weighted Avg" : "Win %";
     const lines = [
-      "🏓 Kanata Court River — Forward Pickleball",
+      "🏓 Kanata River Court — Forward Pickleball",
       "Completed rounds: " + Math.max(0, state.round - 1) + " · Ranking: " + modeLabel,
       ""
     ];
@@ -1336,7 +1336,7 @@ if (typeof document !== "undefined") {
     if (!sizes) {
       const cNum = parseInt(courtSetting, 10);
       const hint = courtSetting === "auto"
-        ? "Kanata Court River supports 1–3 courts with 4–5 players per court (4–5, 8–10, or 12–15 players). You have " + entries.length + "."
+        ? "Kanata River Court supports 1–3 courts with 4–5 players per court (4–5, 8–10, or 12–15 players). You have " + entries.length + "."
         : cNum + " " + (cNum === 1 ? "court requires " : "courts require ") + (cNum * 4) + "–" + (cNum * 5) + " players. You have " + entries.length + ".";
       return fail(hint);
     }
