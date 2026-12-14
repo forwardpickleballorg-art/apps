@@ -708,7 +708,7 @@
     <p class="note">Enter the Captain PIN from the session organizer to enter scores, manage rosters, and start the next round on this phone.</p>
     <div class="field-group">
       <label for="unlockPinInput">Captain PIN</label>
-      <input type="text" id="unlockPinInput" class="code-input" inputmode="numeric" maxlength="16" placeholder="4829" autocomplete="off">
+      <input type="text" id="unlockPinInput" class="code-input" inputmode="numeric" maxlength="16" placeholder="1234" autocomplete="off">
     </div>
     <p class="error hidden" id="captainPinError"></p>
     <div class="row">
@@ -2988,7 +2988,7 @@ if (typeof document !== "undefined") {
   $("goLiveBtn").addEventListener("click", () => {
     if (!state) return;
     $("goLiveError").classList.add("hidden");
-    $("goLivePinInput").value = RiverSyncUtils.makeCaptainPin();
+    $("goLivePinInput").value = "1234";
     const fixedUrl = RiverSyncUtils.normalizeFirebaseDbUrl(LIVE_SYNC_CONFIG.databaseURL);
     $("goLiveDbUrlGroup").classList.toggle("hidden", !!fixedUrl);
     if (!fixedUrl) $("goLiveDbUrlInput").value = getConfiguredDbUrl();
