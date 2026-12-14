@@ -75,7 +75,19 @@
   .game.is-dnp { opacity: .55; }
   .game .glabel { min-width: 3.1rem; color: var(--muted); font-size: .82rem; font-weight: 700; }
   .game .teams { flex: 1; min-width: 12rem; font-size: .96rem; }
-  .game .sit { color: var(--muted); font-size: .82rem; display: inline-block; }
+  .game .sit {
+    color: #C81E1E; background: #FDECEC; border: 1px solid #F3B8B8;
+    border-radius: .35rem; padding: .06rem .42rem; font-size: .82rem; font-weight: 700;
+    display: inline-block; margin-left: .25rem; white-space: nowrap;
+  }
+  .sit-strip {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .35rem;
+    font-size: .84rem; color: var(--muted); margin: -.3rem 0 .6rem;
+  }
+  .sit-strip .sit-name {
+    color: #C81E1E; font-weight: 700; background: #FDECEC; border: 1px solid #F3B8B8;
+    border-radius: 999px; padding: .08rem .5rem; font-size: .8rem; white-space: nowrap;
+  }
   .game-controls { display: flex; align-items: center; gap: .35rem; margin-left: auto; }
   .vs { color: var(--muted); font-size: .82rem; font-weight: 700; }
   .dupr { color: var(--muted); font-size: .82rem; }
@@ -228,6 +240,11 @@
     padding: .42rem 0; border-top: 1px dashed rgba(255, 255, 255, .18); font-size: 1.02rem;
   }
   .tv-score { font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ball); white-space: nowrap; }
+  .tv-sit {
+    color: #FCA5A5; background: rgba(239, 68, 68, .22); border: 1px solid rgba(248, 113, 113, .5);
+    border-radius: .35rem; padding: .06rem .42rem; font-size: .85rem; font-weight: 700;
+    display: inline-block; margin-left: .3rem; white-space: nowrap;
+  }
   .tv-standings {
     background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .18);
     border-radius: .8rem; padding: .9rem 1rem;
@@ -785,15 +802,69 @@ const RiverCore = (() => {
   }
 
   /* Build mini-games for a single court.
-     On 5-player courts in Minimum (3 games) mode — or when randomize=true —
-     players are shuffled randomly while guaranteeing zero repeated partners and no double rests. */
-  function makeCourtGames(members, round, games5 = 3, randomize = false, rng = Math.random) {
+     On 5-player courts, respects player sit-out history (sitOuts, satLastRound, satLastGame)
+     so players who sat out previously get right back into games and total sit-outs stay balanced
+     across the session, while preserving random partner shuffling and zero repeated partners. */
+  function makeCourtGames(members, round, games5 = 3, randomize = false, rng = Math.random, players = null) {
     const fullPattern = PATTERNS[members.length];
     if (!fullPattern) throw new Error("Unsupported court size: " + members.length);
     const useRandom3 = members.length === 5 && games5 === 3;
     const pattern = useRandom3 ? fullPattern.slice(0, 3) : fullPattern;
     let ordered;
-    if (randomize || useRandom3) {
+
+    if (members.length === 5) {
+      const sitInfo = id => {
+        const p = players && players[id];
+        return {
+          sitOuts: (p && p.sitOuts) || 0,
+          satLastRound: !!(p && p.satLastRound),
+          satLastGame: !!(p && p.satLastGame)
+        };
+      };
+      if (useRandom3) {
+        // PATTERNS[5].slice(0, 3): slots 0 & 2 play ALL 3 games (0 sit-outs);
+        // slot 4 sits Game 1, slot 3 sits Game 2, slot 1 sits Game 3.
+        const pool = shuffleArray(members, rng).sort((a, b) => {
+          const sa = sitInfo(a), sb = sitInfo(b);
+          // 1. Highest cumulative sitOuts MUST play all 3 games first
+          if (sb.sitOuts !== sa.sitOuts) return sb.sitOuts - sa.sitOuts;
+          // 2. Anyone who sat out last round gets priority to play all 3 games
+          if (sb.satLastRound !== sa.satLastRound) return (sb.satLastRound ? 1 : 0) - (sa.satLastRound ? 1 : 0);
+          // 3. Anyone who sat out the very last game of last round gets priority
+          if (sb.satLastGame !== sa.satLastGame) return (sb.satLastGame ? 1 : 0) - (sa.satLastGame ? 1 : 0);
+          return 0;
+        });
+        const noSit2 = shuffleArray(pool.slice(0, 2), rng);
+        // Order the 3 sit-out players so anyone who sat out last game/round plays Game 1 (pushed to G3/G2)
+        const sitOrdered = shuffleArray(pool.slice(2, 5), rng).sort((a, b) => {
+          const sa = sitInfo(a), sb = sitInfo(b);
+          if (sa.satLastGame !== sb.satLastGame) return (sa.satLastGame ? 1 : 0) - (sb.satLastGame ? 1 : 0);
+          if (sa.satLastRound !== sb.satLastRound) return (sa.satLastRound ? 1 : 0) - (sb.satLastRound ? 1 : 0);
+          if (sa.sitOuts !== sb.sitOuts) return sa.sitOuts - sb.sitOuts;
+          return 0;
+        });
+        ordered = [noSit2[0], sitOrdered[2], noSit2[1], sitOrdered[1], sitOrdered[0]];
+      } else {
+        // Full 5-game mode: everyone sits once; ensure Game 1 sit-out (slot 4) did NOT sit last game
+        const base = randomize
+          ? shuffleArray(members, rng)
+          : members.slice((round - 1) % members.length).concat(members.slice(0, (round - 1) % members.length));
+        if (players) {
+          const g1Candidates = shuffleArray(base, rng).sort((a, b) => {
+            const sa = sitInfo(a), sb = sitInfo(b);
+            if (sa.satLastGame !== sb.satLastGame) return (sa.satLastGame ? 1 : 0) - (sb.satLastGame ? 1 : 0);
+            if (sa.sitOuts !== sb.sitOuts) return sa.sitOuts - sb.sitOuts;
+            if (sa.satLastRound !== sb.satLastRound) return (sa.satLastRound ? 1 : 0) - (sb.satLastRound ? 1 : 0);
+            return 0;
+          });
+          const g1Sit = g1Candidates[0];
+          const rest = randomize ? shuffleArray(g1Candidates.slice(1), rng) : g1Candidates.slice(1);
+          ordered = [rest[0], rest[1], rest[2], rest[3], g1Sit];
+        } else {
+          ordered = base;
+        }
+      }
+    } else if (randomize) {
       ordered = shuffleArray(members, rng);
     } else {
       const shift = (round - 1) % members.length;
@@ -805,8 +876,8 @@ const RiverCore = (() => {
     }));
   }
 
-  function makeGames(courts, round, games5 = 3, rng = Math.random) {
-    return courts.map(members => makeCourtGames(members, round, games5, false, rng));
+  function makeGames(courts, round, games5 = 3, rng = Math.random, players = null) {
+    return courts.map(members => makeCourtGames(members, round, games5, false, rng, players));
   }
 
   function splitCsvLine(line) {
@@ -1082,14 +1153,27 @@ const RiverCore = (() => {
     const P = next.players;
     next.matchLog = next.matchLog || [];
 
-    // 4. Commit scores & compute per-court round ranking
+    // 4. Commit scores, record sit-outs, & compute per-court round ranking
+    Object.values(P).forEach(p => {
+      p.satLastRound = false;
+      p.satLastGame = false;
+    });
+
     const ranked = next.courts.map((members, c) => {
       const courtWeight = C - c;
       const rStats = {};
       members.forEach(id => { rStats[id] = { wins: 0, losses: 0, ties: 0, pf: 0, pa: 0, played: 0, wPts: 0 }; });
 
+      let lastPlayedIdx = -1;
+      next.games[c].forEach((_, g) => { if (!dnpMap[c + "-" + g]) lastPlayedIdx = g; });
+
       next.games[c].forEach((game, g) => {
         if (dnpMap[c + "-" + g]) return;
+        if (game.sit !== null && game.sit !== undefined && P[game.sit]) {
+          P[game.sit].sitOuts = (P[game.sit].sitOuts || 0) + 1;
+          P[game.sit].satLastRound = true;
+          if (g === lastPlayedIdx) P[game.sit].satLastGame = true;
+        }
         const [a, b] = allScores[c][g];
         next.matchLog.push({
           round: next.round,
@@ -1214,6 +1298,7 @@ const RiverCore = (() => {
           dupr: entry.dupr,
           duprId: entry.duprId || "",
           wins: 0, losses: 0, ties: 0, pf: 0, pa: 0, played: 0, wPts: 0,
+          sitOuts: 0, satLastRound: false, satLastGame: false,
           lastMove: "stay",
           active: true
         };
@@ -1233,7 +1318,7 @@ const RiverCore = (() => {
 
     next.courts = finalCourts;
     next.round++;
-    next.games = makeGames(finalCourts, next.round, next.settings.games5 || 5, rng);
+    next.games = makeGames(finalCourts, next.round, next.settings.games5 || 5, rng, P);
     next.lastSummary = ["Round " + (next.round - 1) + " complete:"].concat(summary);
     return { state: next };
   }
@@ -1246,6 +1331,9 @@ const RiverCore = (() => {
     Object.values(st.players).forEach(p => {
       if (p.ties === undefined) p.ties = 0;
       if (p.wPts === undefined) p.wPts = 0;
+      if (p.sitOuts === undefined) p.sitOuts = 0;
+      if (p.satLastRound === undefined) p.satLastRound = false;
+      if (p.satLastGame === undefined) p.satLastGame = false;
       if (p.duprId === undefined) p.duprId = "";
       if (p.active === undefined) p.active = true;
     });
@@ -1271,7 +1359,7 @@ const RiverCore = (() => {
 
   function buildStandingsCsv(state, draftScores = {}, dnpMap = {}) {
     const { rows } = computeStandings(state, draftScores, dnpMap);
-    const header = ["Rank", "Player", "DUPR", "DUPR_ID", "Wins", "Losses", "Ties", "Win_Pct", "Points_For", "Points_Against", "Avg_Diff", "Point_Pct", "Weighted_Avg", "Court"];
+    const header = ["Rank", "Player", "DUPR", "DUPR_ID", "Wins", "Losses", "Ties", "Win_Pct", "Points_For", "Points_Against", "Avg_Diff", "Point_Pct", "Weighted_Avg", "Sit_Outs", "Court"];
     const lines = [header.map(csvCell).join(",")];
     rows.forEach((r, i) => {
       const m = r.metrics;
@@ -1289,6 +1377,7 @@ const RiverCore = (() => {
         (m.avgDiff >= 0 ? "+" : "") + m.avgDiff.toFixed(2),
         (m.ptPct * 100).toFixed(1) + "%",
         m.wtdAvg.toFixed(2),
+        r.player.sitOuts || 0,
         r.court || "Out"
       ].map(csvCell).join(","));
     });
@@ -1722,7 +1811,9 @@ const RiverSyncUtils = (() => {
       if (!p) return;
       players[id] = {
         id: p.id, name: p.name, dupr: p.dupr, duprId: p.duprId || "",
-        wins: 0, losses: 0, ties: 0, pf: 0, pa: 0, played: 0, wPts: 0, lastMove: "", active: true
+        wins: 0, losses: 0, ties: 0, pf: 0, pa: 0, played: 0, wPts: 0,
+        sitOuts: 0, satLastRound: false, satLastGame: false,
+        lastMove: "", active: true
       };
     });
     const sorted = Object.keys(players).map(Number)
@@ -1736,7 +1827,7 @@ const RiverSyncUtils = (() => {
     return {
       players,
       courts,
-      games: RiverCore.makeGames(courts, 1, settings.games5 || 3),
+      games: RiverCore.makeGames(courts, 1, settings.games5 || 3, Math.random, players),
       round: 1,
       settings,
       matchLog: [],
@@ -2032,7 +2123,9 @@ if (typeof document !== "undefined") {
     entries.forEach((e, i) => {
       pendingPlayers[i] = {
         id: i, name: e.name, dupr: e.dupr, duprId: e.duprId || "",
-        wins: 0, losses: 0, ties: 0, pf: 0, pa: 0, played: 0, wPts: 0, lastMove: "", active: true
+        wins: 0, losses: 0, ties: 0, pf: 0, pa: 0, played: 0, wPts: 0,
+        sitOuts: 0, satLastRound: false, satLastGame: false,
+        lastMove: "", active: true
       };
     });
     seedOrder = entries.map((_, i) => i)
@@ -2086,7 +2179,7 @@ if (typeof document !== "undefined") {
     state = {
       players: pendingPlayers,
       courts,
-      games: RiverCore.makeGames(courts, 1, games5Setting),
+      games: RiverCore.makeGames(courts, 1, games5Setting, Math.random, pendingPlayers),
       round: 1,
       settings: {
         move: moveSetting,
@@ -3057,7 +3150,12 @@ if (typeof document !== "undefined") {
     if (shufBtn && !shufBtn.disabled) {
       const c = parseInt(shufBtn.dataset.shuffle, 10);
       if (courtHasScores(c)) return;
-      state.games[c] = RiverCore.makeCourtGames(state.courts[c], state.round, state.settings.games5 || 5, true);
+      const prevSig = JSON.stringify(state.games[c]);
+      let nextGames = RiverCore.makeCourtGames(state.courts[c], state.round, state.settings.games5 || 5, true, Math.random, state.players);
+      for (let tries = 0; tries < 5 && JSON.stringify(nextGames) === prevSig; tries++) {
+        nextGames = RiverCore.makeCourtGames(state.courts[c], state.round, state.settings.games5 || 5, true, Math.random, state.players);
+      }
+      state.games[c] = nextGames;
       save();
       render();
       pushLivePatch({ "public/stateJson": JSON.stringify(state) }, true);
@@ -3499,7 +3597,7 @@ if (typeof document !== "undefined") {
         const key = c + "-" + g;
         const t1 = game.teams[0].map(id => esc(state.players[id].name)).join(" + ");
         const t2 = game.teams[1].map(id => esc(state.players[id].name)).join(" + ");
-        const sit = game.sit !== null ? ' <span style="opacity:.7;font-size:.86rem;">(rest: ' + esc(state.players[game.sit].name) + ')</span>' : "";
+        const sit = game.sit !== null ? ' <span class="tv-sit">Sit out: ' + esc(state.players[game.sit].name) + '</span>' : "";
         let scoreTxt = "—";
         if (dnpMap[key]) scoreTxt = "DNP";
         else if (draftScores[key + "-a"] !== undefined && draftScores[key + "-a"] !== "" && draftScores[key + "-b"] !== undefined && draftScores[key + "-b"] !== "") {
@@ -3595,15 +3693,19 @@ if (typeof document !== "undefined") {
     $("courts").innerHTML = state.courts.map((members, c) => {
       const tag = C === 1 ? "Single court" : c === 0 ? "Top court" : c === C - 1 ? "Bottom court" : "";
       const hasScores = courtHasScores(c);
+      const sitItems = [];
       const gamesHtml = state.games[c].map((game, g) => {
         const key = c + "-" + g;
         const isDnp = !!dnpMap[key];
         const roAttr = ro ? "readonly " : "";
+        if (game.sit !== null && state.players[game.sit]) {
+          sitItems.push('<span class="sit-name">G' + (g + 1) + ': ' + esc(state.players[game.sit].name) + '</span>');
+        }
         return '<div class="game' + (isDnp ? " is-dnp" : "") + '">' +
           '<span class="glabel">Game ' + (g + 1) + '</span>' +
           '<span class="teams">' + game.teams[0].map(nameHtml).join(" + ") +
           ' <span class="vs">vs</span> ' + game.teams[1].map(nameHtml).join(" + ") +
-          (game.sit !== null ? ' <span class="sit">(rest: ' + esc(state.players[game.sit].name) + ')</span>' : '') +
+          (game.sit !== null ? ' <span class="sit">Sit out: ' + esc(state.players[game.sit].name) + '</span>' : '') +
           '</span>' +
           '<span class="game-controls">' +
           '<span id="tie-' + key + '" class="tie-flag hidden">Tie</span>' +
@@ -3613,6 +3715,10 @@ if (typeof document !== "undefined") {
           '</span></div>';
       }).join("");
 
+      const sitStripHtml = sitItems.length
+        ? '<div class="sit-strip"><span>Sit out:</span> ' + sitItems.join(" ") + '</div>'
+        : "";
+
       const modeDesc = (members.length === 5 && state.games[c].length === 3)
         ? "3 random mini-games · ties allowed"
         : state.games[c].length + " mini-games · everyone partners everyone · ties allowed";
@@ -3620,6 +3726,7 @@ if (typeof document !== "undefined") {
         '</span><span style="display:flex;align-items:center;gap:.45rem;"><span class="tag">' + tag + '</span>' +
         '<button type="button" class="ghost-btn" id="shuffle-' + c + '" data-shuffle="' + c + '" ' + (hasScores ? "disabled " : "") + 'style="padding:.22rem .55rem;font-size:.78rem;" title="Shuffle random matchups before entering scores">🔀 Shuffle</button></span></div>' +
         '<div class="members">' + members.length + ' players · ' + modeDesc + '</div>' +
+        sitStripHtml +
         '<div class="court-rank" id="court-rank-' + c + '"></div>' +
         gamesHtml + '</div>';
     }).join("");
