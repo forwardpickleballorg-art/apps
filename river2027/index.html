@@ -3334,8 +3334,12 @@ if (typeof document !== "undefined") {
 
   $("undoBtn").addEventListener("click", async () => {
     if (isReadOnly() || !history.length || completeInFlight) return;
-    const prevHistory = history.slice(0, -1);
     const prevState = JSON.parse(history[history.length - 1]);
+    const msg = live.active
+      ? "Undo Round " + state.round + " and go back to Round " + prevState.round + " for everyone in room " + live.code + "? Any scores entered in the current round will be cleared."
+      : "Undo Round " + state.round + " and go back to Round " + prevState.round + "? Any scores entered in the current round will be cleared.";
+    if (!confirm(msg)) return;
+    const prevHistory = history.slice(0, -1);
     flushAllScoreDebounces();
 
     if (live.active && live.role === "captain") {
