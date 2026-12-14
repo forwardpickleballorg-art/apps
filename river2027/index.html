@@ -87,7 +87,7 @@
     background: var(--warn-soft); border-radius: .35rem; padding: .1rem .4rem;
   }
 
-  input[type="number"], input[type="text"], select, textarea {
+  input[type="number"], input[type="text"], input[type="url"], select, textarea {
     font-size: 1rem; padding: .48rem .6rem; border: 1px solid #C9D2C4;
     border-radius: .5rem; background: #fff; color: var(--ink); font-family: inherit;
   }
@@ -247,6 +247,98 @@
   footer { text-align: center; color: var(--muted); font-size: .88rem; padding: 0 1rem 2rem; }
   footer a { color: var(--court); }
 
+  /* Live Multi-Device Sync UI */
+  .live-entry-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex-wrap: wrap;
+    background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--kitchen);
+    border-radius: .75rem; padding: .65rem .9rem; margin-bottom: 1rem;
+  }
+  .live-entry-bar .live-entry-text { font-size: .9rem; color: var(--ink); }
+  .live-entry-bar .live-entry-text strong { color: var(--court-deep); }
+  .live-banner {
+    display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex-wrap: wrap;
+    background: var(--court-deep); color: var(--line); border-radius: .75rem;
+    padding: .7rem .9rem; margin-bottom: .9rem;
+  }
+  .live-banner-info { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; font-size: .9rem; }
+  .live-banner-actions { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+  .live-banner-actions button { padding: .36rem .7rem; font-size: .82rem; }
+  .live-banner-actions .live-btn-light { background: rgba(255, 255, 255, .14); color: #fff; }
+  .live-banner-actions .live-btn-accent { background: var(--ball); color: var(--court-deep); }
+  .live-dot {
+    display: inline-block; width: .62rem; height: .62rem; border-radius: 50%;
+    background: #4ADE80; box-shadow: 0 0 0 3px rgba(74, 222, 128, .25);
+  }
+  .live-dot.connecting { background: #FBBF24; box-shadow: 0 0 0 3px rgba(251, 191, 36, .25); }
+  .live-dot.offline { background: #F87171; box-shadow: 0 0 0 3px rgba(248, 113, 113, .25); }
+  .live-code-pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 800; letter-spacing: .08em;
+    background: rgba(255, 255, 255, .16); color: var(--ball); padding: .14rem .55rem; border-radius: .4rem;
+    font-size: .95rem;
+  }
+  .role-pill {
+    font-size: .78rem; font-weight: 700; padding: .15rem .55rem; border-radius: 999px;
+    background: rgba(255, 255, 255, .14); color: #DCE6EE;
+  }
+  .role-pill.captain { background: var(--kitchen); color: #fff; }
+  .live-ended-banner {
+    background: var(--kitchen-soft); border: 1px solid #A7CEB8; color: var(--court-deep);
+    border-radius: .75rem; padding: .75rem 1rem; margin-bottom: .9rem; font-weight: 600;
+    display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex-wrap: wrap;
+  }
+  .viewer-hint {
+    background: #F2F5F0; border: 1px solid var(--border); color: var(--muted);
+    border-radius: .65rem; padding: .55rem .85rem; margin-bottom: .85rem; font-size: .86rem;
+  }
+  #session.is-readonly input.score {
+    pointer-events: none; background: #F4F7F2; border-color: transparent; color: var(--court-deep);
+    opacity: 1; -webkit-text-fill-color: var(--court-deep);
+  }
+  #session.is-readonly .dnp-btn,
+  #session.is-readonly [data-shuffle],
+  #session.is-readonly #promoBar,
+  #session.is-readonly #managePlayersBox,
+  #session.is-readonly #completeBtn,
+  #session.is-readonly #captainActionsRow,
+  #session.is-readonly #timerStartBtn,
+  #session.is-readonly #timerResetBtn,
+  #session.is-readonly #timerPreset { display: none !important; }
+  .qr-wrap {
+    display: flex; flex-direction: column; align-items: center; gap: .55rem;
+    background: #fff; border: 1px solid var(--border); border-radius: .75rem;
+    padding: 1rem; margin: .7rem 0;
+  }
+  .qr-wrap svg { display: block; max-width: 220px; width: 100%; height: auto; }
+  .big-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.65rem;
+    font-weight: 800; letter-spacing: .18em; color: var(--court-deep);
+  }
+  .pin-box {
+    background: var(--warn-soft); border: 1px solid #E7CFA5; border-radius: .6rem;
+    padding: .65rem .85rem; margin-top: .7rem; font-size: .9rem; color: var(--ink);
+  }
+  .pin-box code { font-size: 1.05rem; font-weight: 800; letter-spacing: .12em; color: var(--court-deep); }
+  .field-group { margin: .65rem 0; }
+  .field-group label { display: block; font-size: .86rem; font-weight: 700; color: var(--court-deep); margin-bottom: .25rem; }
+  .field-group input[type="text"], .field-group input[type="url"] { width: 100%; }
+  .code-input {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.25rem;
+    font-weight: 800; letter-spacing: .14em; text-transform: uppercase; text-align: center;
+  }
+  .setup-guide {
+    margin-top: .75rem; background: #F5F7F3; border: 1px solid var(--border);
+    border-radius: .6rem; padding: .65rem .8rem; font-size: .84rem;
+  }
+  .setup-guide summary { cursor: pointer; font-weight: 700; color: var(--court-deep); }
+  .setup-guide ol { margin: .45rem 0 .45rem 1.2rem; padding: 0; }
+  .setup-guide li { margin: .25rem 0; }
+  .live-toast {
+    position: fixed; bottom: 1.25rem; left: 50%; transform: translateX(-50%);
+    background: var(--court-deep); color: #fff; padding: .6rem 1.05rem; border-radius: 999px;
+    font-size: .88rem; font-weight: 600; box-shadow: 0 10px 28px rgba(0, 0, 0, .28);
+    z-index: 300; max-width: calc(100vw - 2rem); text-align: center;
+  }
+
   @media (max-width: 600px) {
     .game .teams { min-width: 100%; }
     .game-controls { margin-left: 0; }
@@ -260,6 +352,16 @@
 </header>
 
 <main>
+  <!-- Live Multi-Device Sync Entry Bar (shown on Setup / Seed Preview) -->
+  <div id="liveEntryBar" class="live-entry-bar">
+    <div class="live-entry-text">
+      <strong>📡 Multi-Phone Live Sync</strong> · Watch live scores &amp; standings or score as a Court Captain.
+    </div>
+    <div style="display:flex;gap:.45rem;flex-wrap:wrap;">
+      <button class="secondary" id="openJoinModalBtn" type="button" style="padding:.44rem .82rem;font-size:.86rem;">Join Live Session</button>
+    </div>
+  </div>
+
   <!-- ==================== SETUP ==================== -->
   <section id="setup">
     <h2>
@@ -358,6 +460,31 @@
 
   <!-- ==================== ACTIVE SESSION ==================== -->
   <section id="session" class="hidden">
+    <!-- Live Sync Active Banner -->
+    <div id="liveBanner" class="live-banner hidden">
+      <div class="live-banner-info">
+        <span id="liveDot" class="live-dot connecting"></span>
+        <span id="liveStatusText" style="font-weight:700;">Connecting…</span>
+        <span id="liveCodeBadge" class="live-code-pill">------</span>
+        <span id="liveRolePill" class="role-pill">👀 View-Only</span>
+      </div>
+      <div class="live-banner-actions">
+        <button class="live-btn-accent" id="shareLiveBtn" type="button">📤 Share / QR</button>
+        <button class="live-btn-light" id="unlockCaptainBtn" type="button">🔓 Captain PIN</button>
+        <button class="live-btn-light hidden" id="lockViewerBtn" type="button">🔒 View-Only</button>
+        <button class="live-btn-light" id="leaveLiveBtn" type="button">Leave</button>
+      </div>
+    </div>
+
+    <div id="liveEndedBanner" class="live-ended-banner hidden">
+      <span>🏁 This live session has ended — showing final standings.</span>
+      <button class="secondary" id="endedLeaveBtn" type="button" style="padding:.36rem .75rem;font-size:.84rem;">Leave &amp; Return to Setup</button>
+    </div>
+
+    <div id="viewerHint" class="viewer-hint hidden">
+      👀 <strong>Viewing Live</strong> — scores, matchups, timer &amp; standings update automatically. Tap <strong>🔓 Captain PIN</strong> above to enter scores or advance rounds.
+    </div>
+
     <div class="session-bar">
       <div>
         <div id="roundTitle" style="font-size:1.25rem;font-weight:800;color:var(--court-deep);">Round 1</div>
@@ -373,6 +500,7 @@
           <option value="15">15m</option>
           <option value="45">45m</option>
         </select>
+        <button class="secondary" id="goLiveBtn" type="button">📡 Go Live</button>
         <button class="secondary" id="tvModeBtn" type="button">📺 Display Mode</button>
       </div>
     </div>
@@ -411,8 +539,9 @@
 
     <p class="error hidden" id="roundError"></p>
     <button class="primary" id="completeBtn" type="button">Complete round — promote &amp; demote</button>
-    <div class="row">
+    <div class="row" id="captainActionsRow">
       <button class="secondary" id="undoBtn" type="button">Undo last round</button>
+      <button class="secondary hidden" id="newGameLiveBtn" type="button">🔄 New Round 1 (same room)</button>
       <button class="danger-btn" id="resetBtn" type="button">End session</button>
     </div>
 
@@ -469,16 +598,121 @@
   </div>
 </div>
 
+<!-- Join Live Session Modal -->
+<div id="joinLiveModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="joinLiveTitle">
+  <div class="modal">
+    <h3 id="joinLiveTitle">📡 Join Live Session</h3>
+    <p class="note">Enter the 6-character Session Code from the host to watch scores &amp; standings live on your phone.</p>
+    <div class="field-group">
+      <label for="joinCodeInput">Session Code</label>
+      <input type="text" id="joinCodeInput" class="code-input" maxlength="12" placeholder="K7M4P9" autocomplete="off">
+    </div>
+    <div class="field-group">
+      <label for="joinPinInput">Captain PIN (optional — leave blank for view-only)</label>
+      <input type="text" id="joinPinInput" inputmode="numeric" maxlength="16" placeholder="Leave blank to view live" autocomplete="off">
+    </div>
+    <div class="field-group hidden" id="joinDbUrlGroup">
+      <label for="joinDbUrlInput">Firebase Realtime Database URL</label>
+      <input type="url" id="joinDbUrlInput" placeholder="https://your-project-default-rtdb.firebaseio.com">
+      <p class="note" style="margin-top:.25rem;">Saved on this device so you only need to paste it once (or scan the host's QR code).</p>
+    </div>
+    <p class="error hidden" id="joinLiveError"></p>
+    <div class="row">
+      <button class="secondary" id="joinLiveCancelBtn" type="button">Cancel</button>
+      <button class="primary" id="joinLiveConfirmBtn" type="button" style="width:auto;">Join Live</button>
+    </div>
+  </div>
+</div>
+
+<!-- Go Live Modal -->
+<div id="goLiveModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="goLiveTitle">
+  <div class="modal">
+    <h3 id="goLiveTitle">📡 Start Live Multi-Phone Session</h3>
+    <p class="note">Players can scan a QR code to watch scores, timer &amp; standings live in view-only mode. Share the <strong>Captain PIN</strong> with court captains so multiple iPhones can enter scores and advance rounds together.</p>
+    <div class="field-group">
+      <label for="goLivePinInput">Captain PIN (4+ digits or characters)</label>
+      <div style="display:flex;gap:.45rem;">
+        <input type="text" id="goLivePinInput" class="code-input" maxlength="16" style="flex:1;" autocomplete="off">
+        <button class="secondary" id="regenPinBtn" type="button" title="Generate new PIN">🎲</button>
+      </div>
+    </div>
+    <div class="field-group hidden" id="goLiveDbUrlGroup">
+      <label for="goLiveDbUrlInput">Firebase Realtime Database URL (free Spark plan)</label>
+      <input type="url" id="goLiveDbUrlInput" placeholder="https://your-project-default-rtdb.firebaseio.com">
+      <details class="setup-guide">
+        <summary>Need a free Firebase database? (2-min setup, $0/mo)</summary>
+        <ol>
+          <li>Open <a href="https://console.firebase.google.com" target="_blank" rel="noopener">console.firebase.google.com</a> → Create project (disable Analytics).</li>
+          <li>Go to <strong>Build → Realtime Database → Create Database</strong> → Start in <strong>locked mode</strong>.</li>
+          <li>Open the <strong>Rules</strong> tab, paste our club rules, and click <strong>Publish</strong>.</li>
+          <li>Copy the database URL from the <strong>Data</strong> tab and paste it above.</li>
+        </ol>
+        <button class="ghost-btn" id="copyRulesBtn" type="button" style="margin-top:.25rem;">📋 Copy Firebase Security Rules JSON</button>
+      </details>
+    </div>
+    <p class="error hidden" id="goLiveError"></p>
+    <div class="row">
+      <button class="secondary" id="goLiveCancelBtn" type="button">Cancel</button>
+      <button class="primary" id="goLiveConfirmBtn" type="button" style="width:auto;">Start Live Session</button>
+    </div>
+  </div>
+</div>
+
+<!-- Share / QR Live Modal -->
+<div id="shareLiveModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="shareLiveTitle">
+  <div class="modal">
+    <h3 id="shareLiveTitle">📤 Share Live Session</h3>
+    <p class="note">Players can scan this QR code with their iPhone camera to follow live scores, courts, timer &amp; standings (view-only).</p>
+    <div class="qr-wrap">
+      <div id="shareQrContainer"></div>
+      <div class="big-code" id="shareCodeBig">------</div>
+      <div id="shareUrlText" class="note" style="word-break:break-all;text-align:center;margin:0;font-size:.78rem;"></div>
+    </div>
+    <div class="row" style="margin-top:.5rem;">
+      <button class="primary" id="copyViewerLinkBtn" type="button">📋 Copy Viewer Link</button>
+    </div>
+    <div id="shareCaptainBox" class="pin-box hidden">
+      <div><strong>👑 Court Captain Access</strong> — share this PIN with court captains who will enter scores or advance rounds:</div>
+      <div style="margin-top:.35rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;">
+        <span>Captain PIN: <code id="sharePinValue">----</code></span>
+        <button class="secondary" id="copyCaptainInviteBtn" type="button" style="padding:.35rem .7rem;font-size:.82rem;">📋 Copy Captain Invite</button>
+      </div>
+    </div>
+    <div class="row">
+      <button class="secondary" id="shareCloseBtn" type="button">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- Captain PIN Unlock Modal -->
+<div id="captainPinModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="captainPinTitle">
+  <div class="modal">
+    <h3 id="captainPinTitle">🔓 Unlock Captain Mode</h3>
+    <p class="note">Enter the Captain PIN from the session organizer to enter scores, manage rosters, and start the next round on this phone.</p>
+    <div class="field-group">
+      <label for="unlockPinInput">Captain PIN</label>
+      <input type="text" id="unlockPinInput" class="code-input" inputmode="numeric" maxlength="16" placeholder="4829" autocomplete="off">
+    </div>
+    <p class="error hidden" id="captainPinError"></p>
+    <div class="row">
+      <button class="secondary" id="captainPinCancelBtn" type="button">Cancel</button>
+      <button class="primary" id="captainPinConfirmBtn" type="button" style="width:auto;">Unlock Editing</button>
+    </div>
+  </div>
+</div>
+
 <!-- Courtside Display / TV Mode Overlay -->
 <div id="tvOverlay" class="tv-overlay hidden">
   <div class="tv-header">
     <div class="tv-title">
       <span>🏓 Kanata River Court</span>
       <span id="tvRoundBadge" style="font-size:1rem;background:rgba(255,255,255,.15);padding:.2rem .65rem;border-radius:999px;">Round 1</span>
+      <span id="tvLiveBadge" class="hidden" style="font-size:.92rem;background:var(--kitchen);color:#fff;padding:.2rem .65rem;border-radius:999px;">🟢 LIVE</span>
     </div>
     <div style="display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;">
       <span id="tvTimer" class="tv-timer">12:00</span>
       <button class="secondary" id="tvTimerStartBtn" type="button">Start</button>
+      <button class="secondary hidden" id="tvQrBtn" type="button">📱 QR Code</button>
       <button class="secondary" id="exitTvBtn" type="button">Exit Display Mode</button>
     </div>
   </div>
@@ -488,6 +722,8 @@
     <div id="tvStandingsList" class="tv-standings-list"></div>
   </div>
 </div>
+
+<div id="liveToast" class="live-toast hidden" role="status" aria-live="polite"></div>
 
 <footer>Forward Pickleball · <a href="https://forwardpickleball.org">forwardpickleball.org</a></footer>
 
@@ -1115,12 +1351,415 @@ const RiverCore = (() => {
 if (typeof window !== "undefined") window.RiverCore = RiverCore;
 
 /* ============================================================================
+   LIVE SYNC CONFIG & PURE UTILITIES (exposed as window.RiverSyncUtils)
+   ============================================================================ */
+const LIVE_SYNC_CONFIG = {
+  // Paste your Firebase Realtime Database URL here to enable 1-tap Live Sync for all club players
+  // Example: "https://forward-pickleball-river-default-rtdb.firebaseio.com"
+  databaseURL: ""
+};
+
+const RiverSyncUtils = (() => {
+  const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // unambiguous (no 0/O/1/I)
+
+  const FIREBASE_RULES_JSON = JSON.stringify({
+    rules: {
+      ".read": false,
+      ".write": false,
+      sessions: {
+        "$code": {
+          ".validate": "$code.length >= 4 && $code.length <= 12",
+          secret: {
+            ".read": false,
+            ".write": "!data.exists()",
+            ".validate": "newData.child('pinHash').isString() && newData.child('pinHash').val().length === 64"
+          },
+          nonces: {
+            ".read": false,
+            "$rev": {
+              ".write": "!data.exists() && newData.isString() && newData.val() === root.child('sessions').child($code).child('secret').child('pinHash').val()"
+            }
+          },
+          public: {
+            ".read": true,
+            ".write": "(!data.exists() && newData.parent().child('secret').child('pinHash').isString()) || (data.exists() && newData.child('rev').isString() && !data.parent().child('nonces').child(newData.child('rev').val()).exists() && newData.parent().child('nonces').child(newData.child('rev').val()).val() === root.child('sessions').child($code).child('secret').child('pinHash').val())",
+            ".validate": "newData.child('stateJson').isString() && newData.child('stateVersion').isNumber()",
+            stateVersion: {
+              ".validate": "newData.isNumber() && (!data.exists() ? newData.val() === 1 : newData.val() === data.val() + 1)"
+            },
+            stateJson: {
+              ".validate": "newData.isString() && (!data.exists() || newData.parent().child('stateVersion').val() === data.parent().child('stateVersion').val() + 1)"
+            }
+          }
+        }
+      }
+    }
+  }, null, 2);
+
+  /* Synchronous pure-JS SHA-256 (FIPS 180-4) — works on HTTPS, localhost, and file:// */
+  function sha256Hex(str) {
+    const utf8 = new TextEncoder().encode(String(str));
+    const K = new Uint32Array([
+      0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+    ]);
+    const H = new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+    const bitLen = utf8.length * 8;
+    const paddedLen = Math.ceil((utf8.length + 9) / 64) * 64;
+    const buf = new Uint8Array(paddedLen);
+    buf.set(utf8);
+    buf[utf8.length] = 0x80;
+    const dv = new DataView(buf.buffer);
+    dv.setUint32(paddedLen - 8, Math.floor(bitLen / 0x100000000), false);
+    dv.setUint32(paddedLen - 4, bitLen >>> 0, false);
+    const W = new Uint32Array(64);
+    const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+    for (let off = 0; off < paddedLen; off += 64) {
+      for (let i = 0; i < 16; i++) W[i] = dv.getUint32(off + i * 4, false);
+      for (let i = 16; i < 64; i++) {
+        const s0 = rotr(W[i - 15], 7) ^ rotr(W[i - 15], 18) ^ (W[i - 15] >>> 3);
+        const s1 = rotr(W[i - 2], 17) ^ rotr(W[i - 2], 19) ^ (W[i - 2] >>> 10);
+        W[i] = (W[i - 16] + s0 + W[i - 7] + s1) >>> 0;
+      }
+      let [a, b, c, d, e, f, g, h] = H;
+      for (let i = 0; i < 64; i++) {
+        const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        const ch = (e & f) ^ (~e & g);
+        const t1 = (h + S1 + ch + K[i] + W[i]) >>> 0;
+        const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+      H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+    }
+    return Array.from(H, x => x.toString(16).padStart(8, "0")).join("");
+  }
+
+  /* Pure-JS ISO/IEC 18004 QR Code SVG Generator (Byte mode, ECC Level M, Versions 1..9, up to 180 bytes) */
+  const QRLite = (() => {
+    const VERSIONS = [
+      [1,  16, 10, 1, 16, 0,  0, []],
+      [2,  28, 16, 1, 28, 0,  0, [6, 18]],
+      [3,  44, 26, 1, 44, 0,  0, [6, 22]],
+      [4,  64, 18, 2, 32, 0,  0, [6, 26]],
+      [5,  86, 24, 2, 43, 0,  0, [6, 30]],
+      [6, 108, 16, 4, 27, 0,  0, [6, 34]],
+      [7, 124, 18, 4, 31, 0,  0, [6, 22, 38]],
+      [8, 154, 22, 2, 38, 2, 39, [6, 24, 42]],
+      [9, 182, 22, 3, 36, 2, 37, [6, 26, 46]]
+    ];
+    const VER_INFO = { 7: 0x07c94, 8: 0x085bc, 9: 0x09a99 };
+    const FORMAT_M = [0x5412, 0x5125, 0x5e7c, 0x5b4b, 0x45f9, 0x40ce, 0x4f97, 0x4aa0];
+    const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+    for (let i = 0, x = 1; i < 255; i++) {
+      EXP[i] = EXP[i + 255] = x;
+      LOG[x] = i;
+      x = (x << 1) ^ (x & 0x80 ? 0x11d : 0);
+    }
+    const gfMul = (a, b) => (a && b) ? EXP[LOG[a] + LOG[b]] : 0;
+    function rsGen(deg) {
+      let p = [1];
+      for (let i = 0; i < deg; i++) {
+        const next = new Array(p.length + 1).fill(0);
+        for (let j = 0; j < p.length; j++) {
+          next[j] ^= p[j];
+          next[j + 1] ^= gfMul(p[j], EXP[i]);
+        }
+        p = next;
+      }
+      return p;
+    }
+    function rsEncode(data, ecLen) {
+      const gen = rsGen(ecLen);
+      const rem = new Uint8Array(ecLen);
+      for (let i = 0; i < data.length; i++) {
+        const factor = data[i] ^ rem[0];
+        rem.copyWithin(0, 1);
+        rem[ecLen - 1] = 0;
+        for (let j = 0; j < ecLen; j++) rem[j] ^= gfMul(gen[j + 1], factor);
+      }
+      return rem;
+    }
+    function encodeMatrix(text) {
+      const bytes = new TextEncoder().encode(String(text));
+      const spec = VERSIONS.find(v => bytes.length <= v[1] - 2);
+      if (!spec) return null;
+      const [ver, totalData, ecLen, g1B, g1D, g2B, g2D, align] = spec;
+      const size = ver * 4 + 17;
+      const bits = [];
+      const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+      pushBits(0b0100, 4);
+      pushBits(bytes.length, 8);
+      for (const b of bytes) pushBits(b, 8);
+      const capBits = totalData * 8;
+      for (let i = 0; i < 4 && bits.length < capBits; i++) bits.push(0);
+      while (bits.length % 8 !== 0) bits.push(0);
+      const dataCw = [];
+      for (let i = 0; i < bits.length; i += 8) {
+        let v = 0;
+        for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
+        dataCw.push(v);
+      }
+      for (let i = 0; dataCw.length < totalData; i++) dataCw.push(i % 2 === 0 ? 0xec : 0x11);
+      const dBlocks = [], eBlocks = [];
+      let off = 0;
+      for (let i = 0; i < g1B; i++) { const b = dataCw.slice(off, off + g1D); off += g1D; dBlocks.push(b); eBlocks.push(rsEncode(b, ecLen)); }
+      for (let i = 0; i < g2B; i++) { const b = dataCw.slice(off, off + g2D); off += g2D; dBlocks.push(b); eBlocks.push(rsEncode(b, ecLen)); }
+      const cw = [];
+      const maxD = Math.max(g1D, g2D);
+      for (let i = 0; i < maxD; i++) for (const b of dBlocks) if (i < b.length) cw.push(b[i]);
+      for (let i = 0; i < ecLen; i++) for (const b of eBlocks) cw.push(b[i]);
+
+      const grid = Array.from({ length: size }, () => new Uint8Array(size));
+      const func = Array.from({ length: size }, () => new Uint8Array(size));
+      const setF = (r, c, v) => { if (r >= 0 && r < size && c >= 0 && c < size) { grid[r][c] = v ? 1 : 0; func[r][c] = 1; } };
+      function drawFinder(tr, tc) {
+        for (let dr = -1; dr <= 7; dr++) for (let dc = -1; dc <= 7; dc++) {
+          const dark = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6 &&
+            (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+          setF(tr + dr, tc + dc, dark);
+        }
+      }
+      drawFinder(0, 0);
+      drawFinder(0, size - 7);
+      drawFinder(size - 7, 0);
+      for (let i = 8; i < size - 8; i++) { setF(6, i, i % 2 === 0); setF(i, 6, i % 2 === 0); }
+      for (const r of align) for (const c of align) {
+        if ((r < 9 && c < 9) || (r < 9 && c >= size - 8) || (r >= size - 8 && c < 9)) continue;
+        for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) {
+          setF(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+        }
+      }
+      for (let i = 0; i <= 8; i++) {
+        if (!func[8][i]) setF(8, i, 0);
+        if (!func[i][8]) setF(i, 8, 0);
+      }
+      for (let i = 0; i < 8; i++) { setF(8, size - 1 - i, 0); setF(size - 1 - i, 8, 0); }
+      setF(size - 8, 8, 1);
+      if (VER_INFO[ver]) {
+        const vi = VER_INFO[ver];
+        for (let i = 0; i < 18; i++) {
+          const bit = (vi >> i) & 1;
+          const a = Math.floor(i / 3), b = size - 11 + (i % 3);
+          setF(a, b, bit);
+          setF(b, a, bit);
+        }
+      }
+
+      let bitIdx = 0;
+      const totalBits = cw.length * 8;
+      for (let col = size - 1; col >= 1; col -= 2) {
+        if (col === 6) col = 5;
+        const up = (((size - 1 - col) >> 1) % 2) === 0;
+        for (let step = 0; step < size; step++) {
+          const r = up ? size - 1 - step : step;
+          for (let k = 0; k < 2; k++) {
+            const c = col - k;
+            if (!func[r][c]) {
+              const bit = bitIdx < totalBits ? (cw[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1 : 0;
+              grid[r][c] = bit;
+              bitIdx++;
+            }
+          }
+        }
+      }
+
+      const masks = [
+        (r, c) => (r + c) % 2 === 0,
+        (r, c) => r % 2 === 0,
+        (r, c) => c % 3 === 0,
+        (r, c) => (r + c) % 3 === 0,
+        (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0,
+        (r, c) => ((r * c) % 2) + ((r * c) % 3) === 0,
+        (r, c) => (((r * c) % 2) + ((r * c) % 3)) % 2 === 0,
+        (r, c) => (((r + c) % 2) + ((r * c) % 3)) % 2 === 0
+      ];
+      let bestGrid = null, bestPen = Infinity;
+      for (let m = 0; m < 8; m++) {
+        const g = grid.map((row, r) => row.map((v, c) => func[r][c] ? v : (v ^ (masks[m](r, c) ? 1 : 0))));
+        const fmt = FORMAT_M[m];
+        const fBit = i => (fmt >> i) & 1;
+        for (let i = 0; i <= 5; i++) g[8][i] = fBit(14 - i);
+        g[8][7] = fBit(8); g[8][8] = fBit(7); g[7][8] = fBit(6);
+        for (let i = 0; i <= 5; i++) g[5 - i][8] = fBit(5 - i);
+        for (let i = 0; i <= 6; i++) g[size - 1 - i][8] = fBit(14 - i);
+        for (let i = 0; i <= 7; i++) g[8][size - 8 + i] = fBit(7 - i);
+
+        let pen = 0, dark = 0;
+        for (let r = 0; r < size; r++) {
+          let run = 1;
+          for (let c = 0; c < size; c++) {
+            dark += g[r][c];
+            if (c > 0) { if (g[r][c] === g[r][c - 1]) run++; else { if (run >= 5) pen += run - 2; run = 1; } }
+            if (r > 0 && c > 0 && g[r][c] === g[r - 1][c] && g[r][c] === g[r][c - 1] && g[r][c] === g[r - 1][c - 1]) pen += 3;
+          }
+          if (run >= 5) pen += run - 2;
+        }
+        for (let c = 0; c < size; c++) {
+          let run = 1;
+          for (let r = 1; r < size; r++) {
+            if (g[r][c] === g[r - 1][c]) run++; else { if (run >= 5) pen += run - 2; run = 1; }
+          }
+          if (run >= 5) pen += run - 2;
+        }
+        pen += Math.floor(Math.abs(dark * 100 / (size * size) - 50) / 5) * 10;
+        if (pen < bestPen) { bestPen = pen; bestGrid = g; }
+      }
+      return bestGrid;
+    }
+    function makeSvg(text, sizePx = 220) {
+      const m = encodeMatrix(text);
+      if (!m) return "";
+      const n = m.length, pad = 4, vb = n + pad * 2;
+      let path = "";
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (m[r][c]) path += "M" + (c + pad) + "," + (r + pad) + "h1v1h-1z";
+        }
+      }
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + vb + " " + vb + '" width="' + sizePx + '" height="' + sizePx +
+        '" shape-rendering="crispEdges" role="img" aria-label="QR code to join live session">' +
+        '<rect width="' + vb + '" height="' + vb + '" fill="#FFFFFF"/>' +
+        '<path d="' + path + '" fill="#142F48"/></svg>';
+    }
+    return { encodeMatrix, makeSvg };
+  })();
+
+  function randBytes(n) {
+    const out = new Uint8Array(n);
+    if (typeof crypto !== "undefined" && crypto.getRandomValues) crypto.getRandomValues(out);
+    else for (let i = 0; i < n; i++) out[i] = Math.floor(Math.random() * 256);
+    return out;
+  }
+
+  function makeSessionCode(len = 6) {
+    const b = randBytes(len);
+    let s = "";
+    for (let i = 0; i < len; i++) s += CODE_ALPHABET[b[i] % CODE_ALPHABET.length];
+    return s;
+  }
+
+  function makeCaptainPin() {
+    const b = randBytes(4);
+    const num = ((b[0] << 8) | b[1]) % 9000 + 1000;
+    return String(num);
+  }
+
+  function makeRev() {
+    const b = randBytes(5);
+    const r = Array.from(b, x => x.toString(16).padStart(2, "0")).join("");
+    return Date.now().toString(36) + "-" + r;
+  }
+
+  function normalizeCode(raw) {
+    const cleaned = String(raw || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+    return cleaned.length >= 4 && cleaned.length <= 12 ? cleaned : "";
+  }
+
+  function normalizeFirebaseDbUrl(raw) {
+    const s = String(raw || "").trim().replace(/\/+$/, "");
+    if (!s) return "";
+    const withProto = /^https?:\/\//i.test(s) ? s : "https://" + s;
+    const m = withProto.match(/^https:\/\/([a-z0-9][a-z0-9-]*\.(?:firebaseio\.com|[a-z0-9-]+\.firebasedatabase\.app))$/i);
+    return m ? "https://" + m[1].toLowerCase() : "";
+  }
+
+  function extractDbHost(url) {
+    const norm = normalizeFirebaseDbUrl(url);
+    return norm ? norm.replace(/^https:\/\//i, "") : "";
+  }
+
+  function flattenManualMoves(nested) {
+    const out = {};
+    if (!nested || typeof nested !== "object") return out;
+    Object.keys(nested).forEach(c => {
+      const cmap = nested[c];
+      if (!cmap || typeof cmap !== "object") return;
+      Object.keys(cmap).forEach(id => {
+        if (cmap[id]) out[c + "-" + id] = cmap[id];
+      });
+    });
+    return out;
+  }
+
+  function unflattenManualMoves(flat) {
+    const out = {};
+    if (!flat || typeof flat !== "object") return out;
+    Object.keys(flat).forEach(k => {
+      const m = k.match(/^(\d+)-(\d+)$/);
+      if (!m || !flat[k]) return;
+      const c = m[1], id = m[2];
+      if (!out[c]) out[c] = {};
+      out[c][id] = flat[k];
+    });
+    return out;
+  }
+
+  function buildFreshRound1State(curState) {
+    const activeIds = curState.courts.flat();
+    const players = {};
+    activeIds.forEach(id => {
+      const p = curState.players[id];
+      if (!p) return;
+      players[id] = {
+        id: p.id, name: p.name, dupr: p.dupr, duprId: p.duprId || "",
+        wins: 0, losses: 0, pf: 0, pa: 0, played: 0, wPts: 0, lastMove: "", active: true
+      };
+    });
+    const sorted = Object.keys(players).map(Number)
+      .sort((a, b) => players[b].dupr - players[a].dupr || players[a].name.localeCompare(players[b].name));
+    const sizes = RiverCore.courtSizes(sorted.length, (curState.settings && curState.settings.courtSetting) || "auto")
+      || RiverCore.courtSizes(sorted.length, "auto");
+    const courts = [];
+    let at = 0;
+    sizes.forEach(sz => { courts.push(sorted.slice(at, at + sz)); at += sz; });
+    const settings = Object.assign({}, curState.settings);
+    return {
+      players,
+      courts,
+      games: RiverCore.makeGames(courts, 1, settings.games5 || 3),
+      round: 1,
+      settings,
+      matchLog: [],
+      lastSummary: ["🔄 Fresh Round 1 started (re-seeded by DUPR)."]
+    };
+  }
+
+  return {
+    FIREBASE_RULES_JSON,
+    sha256Hex,
+    QRLite,
+    makeSessionCode,
+    makeCaptainPin,
+    makeRev,
+    normalizeCode,
+    normalizeFirebaseDbUrl,
+    extractDbHost,
+    flattenManualMoves,
+    unflattenManualMoves,
+    buildFreshRound1State
+  };
+})();
+
+if (typeof window !== "undefined") window.RiverSyncUtils = RiverSyncUtils;
+
+/* ============================================================================
    UI CONTROLLER
    ============================================================================ */
 if (typeof document !== "undefined") {
   const STORAGE_KEY_V3 = "river-session-v3";
   const STORAGE_KEY_V2 = "river-session-v2";
   const ROSTERS_KEY = "river-rosters-v1";
+  const LIVE_META_KEY = "river-live-meta-v1";
+  const LIVE_DB_URL_KEY = "river-live-db-url-v1";
 
   let state = null;
   let history = [];
@@ -1140,10 +1779,36 @@ if (typeof document !== "undefined") {
   let scoringType = "sideout";
   let showDuprIds = false;
 
-  // Timer state
-  let timerTotalSec = 12 * 60;
-  let timerRemainingSec = 12 * 60;
-  let timerInterval = null;
+  // Synced timer state
+  let timerSync = { totalSec: 12 * 60, running: false, baseRemainingSec: 12 * 60, startedAt: null };
+  let timerTickInterval = null;
+  let timerChimedForStartedAt = null;
+  let serverTimeOffset = 0;
+
+  // Live Multi-Device Sync state
+  let live = {
+    active: false,
+    code: "",
+    dbUrl: "",
+    role: "viewer",
+    pin: "",
+    pinHash: "",
+    stateVersion: 0,
+    connected: false,
+    ended: false
+  };
+  let fbApp = null;
+  let fbDb = null;
+  let fbPublicRef = null;
+  let fbConnRef = null;
+  let fbOffsetRef = null;
+  let fbSdkPromise = null;
+  let viewerStandingsMode = null;
+  let scoreDebounceTimers = {};
+  let localInputTouched = {};
+  let completeInFlight = false;
+  let lastAppliedStateJson = "";
+  let toastTimeout = null;
 
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1433,12 +2098,190 @@ if (typeof document !== "undefined") {
     render();
   });
 
-  /* ---------- Timer (Web Audio Chime) ---------- */
+  /* ---------- Live Sync Helpers & Toast ---------- */
+  function isReadOnly() {
+    return !!(live.active && (live.role !== "captain" || live.ended));
+  }
+
+  function serverNow() {
+    return Date.now() + serverTimeOffset;
+  }
+
+  function showToast(msg, ms = 3200) {
+    const el = $("liveToast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    if (toastTimeout) clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => el.classList.add("hidden"), ms);
+  }
+
+  function getConfiguredDbUrl() {
+    const fixed = RiverSyncUtils.normalizeFirebaseDbUrl(LIVE_SYNC_CONFIG.databaseURL);
+    if (fixed) return fixed;
+    try {
+      return RiverSyncUtils.normalizeFirebaseDbUrl(localStorage.getItem(LIVE_DB_URL_KEY) || "");
+    } catch {
+      return "";
+    }
+  }
+
+  function saveCustomDbUrl(url) {
+    const norm = RiverSyncUtils.normalizeFirebaseDbUrl(url);
+    if (!norm) return "";
+    try { localStorage.setItem(LIVE_DB_URL_KEY, norm); } catch {}
+    return norm;
+  }
+
+  function saveLiveMeta() {
+    if (!live.active || !live.code) return;
+    try {
+      localStorage.setItem(LIVE_META_KEY, JSON.stringify({
+        code: live.code,
+        dbUrl: live.dbUrl,
+        role: live.role,
+        pin: live.role === "captain" ? live.pin : ""
+      }));
+    } catch {}
+  }
+
+  function clearLiveMeta() {
+    try { localStorage.removeItem(LIVE_META_KEY); } catch {}
+  }
+
+  function loadLiveMeta() {
+    try {
+      const raw = localStorage.getItem(LIVE_META_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      const code = RiverSyncUtils.normalizeCode(parsed && parsed.code);
+      const dbUrl = RiverSyncUtils.normalizeFirebaseDbUrl(parsed && parsed.dbUrl) || getConfiguredDbUrl();
+      if (!code || !dbUrl) return null;
+      return {
+        code,
+        dbUrl,
+        role: parsed.role === "captain" && parsed.pin ? "captain" : "viewer",
+        pin: parsed.role === "captain" ? String(parsed.pin || "") : ""
+      };
+    } catch {
+      return null;
+    }
+  }
+
+  function buildJoinUrl(code, dbUrl) {
+    const base = window.location.origin + window.location.pathname;
+    const params = new URLSearchParams();
+    params.set("join", code);
+    if (!RiverSyncUtils.normalizeFirebaseDbUrl(LIVE_SYNC_CONFIG.databaseURL)) {
+      const host = RiverSyncUtils.extractDbHost(dbUrl);
+      if (host) params.set("db", host);
+    }
+    return base + "?" + params.toString();
+  }
+
+  function syncUrlQuery(code) {
+    try {
+      const url = new URL(window.location.href);
+      if (code) {
+        url.searchParams.set("join", code);
+        if (RiverSyncUtils.normalizeFirebaseDbUrl(LIVE_SYNC_CONFIG.databaseURL)) {
+          url.searchParams.delete("db");
+        }
+      } else {
+        url.searchParams.delete("join");
+        url.searchParams.delete("db");
+      }
+      window.history.replaceState({}, "", url.pathname + (url.searchParams.toString() ? "?" + url.searchParams.toString() : "") + url.hash);
+    } catch {}
+  }
+
+  function loadScriptOnce(src) {
+    return new Promise((resolve, reject) => {
+      const existing = document.querySelector('script[data-live-src="' + src + '"]');
+      if (existing) {
+        if (existing.dataset.loaded === "1") return resolve();
+        existing.addEventListener("load", () => resolve(), { once: true });
+        existing.addEventListener("error", () => reject(new Error("Failed to load " + src)), { once: true });
+        return;
+      }
+      const s = document.createElement("script");
+      s.src = src;
+      s.async = true;
+      s.dataset.liveSrc = src;
+      s.addEventListener("load", () => { s.dataset.loaded = "1"; resolve(); }, { once: true });
+      s.addEventListener("error", () => reject(new Error("Could not load Firebase SDK — check your internet connection.")), { once: true });
+      document.head.appendChild(s);
+    });
+  }
+
+  function loadFirebaseSdk() {
+    if (window.firebase && typeof window.firebase.database === "function") {
+      return Promise.resolve(window.firebase);
+    }
+    if (!fbSdkPromise) {
+      const BASE = "https://www.gstatic.com/firebasejs/10.14.1/";
+      fbSdkPromise = loadScriptOnce(BASE + "firebase-app-compat.js")
+        .then(() => loadScriptOnce(BASE + "firebase-database-compat.js"))
+        .then(() => {
+          if (!window.firebase || typeof window.firebase.database !== "function") {
+            throw new Error("Firebase Realtime Database SDK unavailable.");
+          }
+          return window.firebase;
+        })
+        .catch(err => { fbSdkPromise = null; throw err; });
+    }
+    return fbSdkPromise;
+  }
+
+  async function getFirebaseDb(dbUrl) {
+    const fb = await loadFirebaseSdk();
+    const normUrl = RiverSyncUtils.normalizeFirebaseDbUrl(dbUrl);
+    if (!normUrl) throw new Error("Invalid Firebase Realtime Database URL.");
+    const appName = "river-" + RiverSyncUtils.sha256Hex(normUrl).slice(0, 12);
+    let app = (fb.apps || []).find(a => a.name === appName);
+    if (!app) app = fb.initializeApp({ databaseURL: normUrl }, appName);
+    fbApp = app;
+    const db = app.database();
+    if (fbDb !== db) {
+      if (fbOffsetRef) { try { fbOffsetRef.off(); } catch {} fbOffsetRef = null; }
+      if (fbConnRef) { try { fbConnRef.off(); } catch {} fbConnRef = null; }
+      fbDb = db;
+      fbOffsetRef = db.ref(".info/serverTimeOffset");
+      fbOffsetRef.on("value", snap => {
+        serverTimeOffset = Number(snap.val()) || 0;
+      });
+      fbConnRef = db.ref(".info/connected");
+      fbConnRef.on("value", snap => {
+        live.connected = !!snap.val();
+        applyLiveUiState();
+      });
+    }
+    return db;
+  }
+
+  function withTimeout(promise, ms, msg) {
+    return new Promise((resolve, reject) => {
+      const t = setTimeout(() => reject(new Error(msg || "Connection timed out — check your Firebase URL and internet connection.")), ms);
+      promise.then(v => { clearTimeout(t); resolve(v); }, e => { clearTimeout(t); reject(e); });
+    });
+  }
+
+  function formatFirebaseError(err) {
+    const msg = String((err && err.message) || err || "");
+    if (/permission_denied|permission denied/i.test(msg)) {
+      return "Firebase denied access — check your Captain PIN or make sure firebase.rules.json is published in Firebase Console → Realtime Database → Rules.";
+    }
+    return msg || "Live sync error — please try again.";
+  }
+
+  /* ---------- Timer (Web Audio Chime + Live Sync) ---------- */
   function formatTime(sec) {
-    const m = Math.floor(sec / 60);
-    const s = sec % 60;
+    const sClamped = Math.max(0, Math.round(sec));
+    const m = Math.floor(sClamped / 60);
+    const s = sClamped % 60;
     return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
   }
+
   function playChime() {
     try {
       const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -1455,46 +2298,689 @@ if (typeof document !== "undefined") {
       });
     } catch {}
   }
+
+  function computeTimerRemaining() {
+    if (!timerSync.running || !timerSync.startedAt) {
+      return Math.max(0, Math.round(timerSync.baseRemainingSec || 0));
+    }
+    const elapsed = Math.floor((serverNow() - timerSync.startedAt) / 1000);
+    return Math.max(0, Math.round(timerSync.baseRemainingSec || 0) - Math.max(0, elapsed));
+  }
+
   function updateTimerDisplay() {
-    const txt = formatTime(timerRemainingSec);
+    const rem = computeTimerRemaining();
+    const txt = formatTime(rem);
     $("timerReadout").textContent = txt;
-    $("timerReadout").classList.toggle("done", timerRemainingSec === 0);
+    $("timerReadout").classList.toggle("done", rem === 0);
     $("tvTimer").textContent = txt;
-    const label = timerInterval ? "Pause" : "Start";
+    const isRunning = timerSync.running && rem > 0;
+    const label = isRunning ? "Pause" : "Start";
     $("timerStartBtn").textContent = label;
     $("tvTimerStartBtn").textContent = label;
+    if (timerSync.running && rem === 0) {
+      timerSync.running = false;
+      timerSync.baseRemainingSec = 0;
+      if (timerTickInterval) { clearInterval(timerTickInterval); timerTickInterval = null; }
+      if (timerChimedForStartedAt !== timerSync.startedAt) {
+        timerChimedForStartedAt = timerSync.startedAt;
+        playChime();
+      }
+      $("timerStartBtn").textContent = "Start";
+      $("tvTimerStartBtn").textContent = "Start";
+    }
   }
-  function toggleTimer() {
-    if (timerInterval) {
-      clearInterval(timerInterval);
-      timerInterval = null;
-    } else {
-      if (timerRemainingSec === 0) timerRemainingSec = timerTotalSec;
-      timerInterval = setInterval(() => {
-        if (timerRemainingSec > 0) {
-          timerRemainingSec--;
-          updateTimerDisplay();
-          if (timerRemainingSec === 0) {
-            clearInterval(timerInterval);
-            timerInterval = null;
-            updateTimerDisplay();
-            playChime();
-          }
-        }
-      }, 1000);
+
+  function ensureTimerTicker() {
+    if (timerSync.running && computeTimerRemaining() > 0) {
+      if (!timerTickInterval) {
+        timerTickInterval = setInterval(updateTimerDisplay, 250);
+      }
+    } else if (timerTickInterval) {
+      clearInterval(timerTickInterval);
+      timerTickInterval = null;
     }
     updateTimerDisplay();
   }
-  function resetTimer() {
-    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
-    timerTotalSec = (parseInt($("timerPreset").value, 10) || 12) * 60;
-    timerRemainingSec = timerTotalSec;
-    updateTimerDisplay();
+
+  function pushTimerIfCaptain() {
+    if (live.active && live.role === "captain" && !live.ended) {
+      pushLivePatch({ "public/timer": Object.assign({}, timerSync) }, false);
+    }
   }
+
+  function toggleTimer() {
+    if (isReadOnly()) return;
+    const rem = computeTimerRemaining();
+    if (timerSync.running && rem > 0) {
+      timerSync.running = false;
+      timerSync.baseRemainingSec = rem;
+      timerSync.startedAt = null;
+    } else {
+      timerSync.baseRemainingSec = rem === 0 ? timerSync.totalSec : rem;
+      timerSync.running = true;
+      timerSync.startedAt = serverNow();
+      timerChimedForStartedAt = null;
+    }
+    ensureTimerTicker();
+    pushTimerIfCaptain();
+  }
+
+  function resetTimer() {
+    if (isReadOnly()) return;
+    const mins = parseInt($("timerPreset").value, 10) || 12;
+    timerSync = {
+      totalSec: mins * 60,
+      running: false,
+      baseRemainingSec: mins * 60,
+      startedAt: null
+    };
+    timerChimedForStartedAt = null;
+    ensureTimerTicker();
+    pushTimerIfCaptain();
+  }
+
   $("timerStartBtn").addEventListener("click", toggleTimer);
   $("tvTimerStartBtn").addEventListener("click", toggleTimer);
   $("timerResetBtn").addEventListener("click", resetTimer);
   $("timerPreset").addEventListener("change", resetTimer);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) updateTimerDisplay();
+  });
+
+  /* ---------- Live Sync Engine ---------- */
+  function buildInitialPublicPayload() {
+    const cleanDrafts = {};
+    Object.keys(draftScores).forEach(k => {
+      if (draftScores[k] !== undefined && draftScores[k] !== "") cleanDrafts[k] = String(draftScores[k]);
+    });
+    const cleanDnp = {};
+    Object.keys(dnpMap).forEach(k => { if (dnpMap[k]) cleanDnp[k] = true; });
+    const flatManual = RiverSyncUtils.flattenManualMoves(manualMoves);
+    const now = serverNow();
+    return {
+      schemaVersion: 1,
+      createdAt: now,
+      updatedAt: now,
+      rev: "init",
+      stateVersion: 1,
+      ended: false,
+      stateJson: JSON.stringify(state),
+      historyJson: JSON.stringify(history.slice(-15)),
+      draftScores: Object.keys(cleanDrafts).length ? cleanDrafts : null,
+      dnpMap: Object.keys(cleanDnp).length ? cleanDnp : null,
+      manualMoves: Object.keys(flatManual).length ? flatManual : null,
+      pendingOutJson: JSON.stringify(pendingOut),
+      pendingLateJson: JSON.stringify(pendingLate),
+      timer: Object.assign({}, timerSync)
+    };
+  }
+
+  async function pushLivePatch(updates, bumpStateVersion = false) {
+    if (!live.active || live.role !== "captain" || !fbDb || !live.code || !live.pinHash) {
+      return { ok: false, skipped: true };
+    }
+    const rev = RiverSyncUtils.makeRev();
+    const payload = Object.assign({}, updates, {
+      "public/rev": rev,
+      "public/updatedAt": serverNow(),
+      ["nonces/" + rev]: live.pinHash
+    });
+    if (bumpStateVersion) {
+      payload["public/stateVersion"] = (live.stateVersion || 1) + 1;
+    }
+    try {
+      await fbDb.ref("sessions/" + live.code).update(payload);
+      return { ok: true };
+    } catch (err) {
+      const msg = String((err && err.message) || err || "");
+      if (bumpStateVersion && /permission_denied|permission denied/i.test(msg)) {
+        showToast("⚡ Updated by another captain — synced to latest state!");
+        return { ok: false, conflict: true, error: err };
+      }
+      showToast("⚠️ Sync error: " + formatFirebaseError(err), 4500);
+      return { ok: false, error: err };
+    }
+  }
+
+  function scheduleLiveScoreSync(key, value) {
+    if (!live.active || live.role !== "captain" || live.ended) return;
+    if (scoreDebounceTimers[key]) clearTimeout(scoreDebounceTimers[key]);
+    scoreDebounceTimers[key] = setTimeout(() => {
+      delete scoreDebounceTimers[key];
+      pushLivePatch({ ["public/draftScores/" + key]: value === "" ? null : String(value) }, false);
+    }, 250);
+  }
+
+  function flushLiveScoreSync(key) {
+    if (scoreDebounceTimers[key]) {
+      clearTimeout(scoreDebounceTimers[key]);
+      delete scoreDebounceTimers[key];
+      if (live.active && live.role === "captain" && !live.ended) {
+        const val = draftScores[key] ?? "";
+        pushLivePatch({ ["public/draftScores/" + key]: val === "" ? null : String(val) }, false);
+      }
+    }
+  }
+
+  function flushAllScoreDebounces() {
+    Object.keys(scoreDebounceTimers).forEach(k => {
+      clearTimeout(scoreDebounceTimers[k]);
+      delete scoreDebounceTimers[k];
+    });
+  }
+
+  function detachLiveListeners() {
+    flushAllScoreDebounces();
+    if (fbPublicRef) {
+      try { fbPublicRef.off(); } catch {}
+      fbPublicRef = null;
+    }
+  }
+
+  function applyRemotePublic(pub) {
+    if (!pub || !pub.stateJson) return;
+    let parsedState;
+    try {
+      parsedState = JSON.parse(pub.stateJson);
+    } catch {
+      return;
+    }
+    const migrated = RiverCore.migrateSession({ state: parsedState });
+    if (!migrated) return;
+    const remoteState = migrated.state;
+
+    let remoteHistory = [];
+    try { if (pub.historyJson) remoteHistory = JSON.parse(pub.historyJson); } catch {}
+    if (!Array.isArray(remoteHistory)) remoteHistory = [];
+
+    const remoteDrafts = {};
+    if (pub.draftScores && typeof pub.draftScores === "object") {
+      Object.keys(pub.draftScores).forEach(k => {
+        if (pub.draftScores[k] !== null && pub.draftScores[k] !== undefined) {
+          remoteDrafts[k] = String(pub.draftScores[k]);
+        }
+      });
+    }
+
+    const remoteDnp = {};
+    if (pub.dnpMap && typeof pub.dnpMap === "object") {
+      Object.keys(pub.dnpMap).forEach(k => { if (pub.dnpMap[k]) remoteDnp[k] = true; });
+    }
+
+    const remoteManual = RiverSyncUtils.unflattenManualMoves(pub.manualMoves || {});
+
+    let remotePendingOut = [];
+    let remotePendingLate = [];
+    try { if (pub.pendingOutJson) remotePendingOut = JSON.parse(pub.pendingOutJson); } catch {}
+    try { if (pub.pendingLateJson) remotePendingLate = JSON.parse(pub.pendingLateJson); } catch {}
+    if (!Array.isArray(remotePendingOut)) remotePendingOut = [];
+    if (!Array.isArray(remotePendingLate)) remotePendingLate = [];
+
+    const remoteVersion = Number(pub.stateVersion) || 1;
+    const remoteEnded = !!pub.ended;
+    const prevRound = state ? state.round : null;
+    const structuralChange = !state ||
+      pub.stateJson !== lastAppliedStateJson ||
+      remoteVersion !== live.stateVersion ||
+      remoteEnded !== live.ended ||
+      JSON.stringify(remoteDnp) !== JSON.stringify(dnpMap);
+
+    lastAppliedStateJson = pub.stateJson;
+    live.stateVersion = remoteVersion;
+    live.ended = remoteEnded;
+    state = remoteState;
+    history = remoteHistory;
+    dnpMap = remoteDnp;
+    manualMoves = remoteManual;
+    pendingOut = remotePendingOut;
+    pendingLate = remotePendingLate;
+
+    // Sync timer from remote
+    if (pub.timer && typeof pub.timer === "object") {
+      timerSync = {
+        totalSec: Number(pub.timer.totalSec) || 720,
+        running: !!pub.timer.running,
+        baseRemainingSec: Number(pub.timer.baseRemainingSec ?? pub.timer.totalSec ?? 720),
+        startedAt: pub.timer.startedAt ? Number(pub.timer.startedAt) : null
+      };
+      const mins = Math.round(timerSync.totalSec / 60);
+      const presetEl = $("timerPreset");
+      if (presetEl && [...presetEl.options].some(o => Number(o.value) === mins)) {
+        presetEl.value = String(mins);
+      }
+      ensureTimerTicker();
+    }
+
+    if (structuralChange) {
+      draftScores = remoteDrafts;
+      localInputTouched = {};
+      render();
+      if (prevRound !== null && state.round !== prevRound) {
+        showToast("🏓 Synced to Round " + state.round + "!");
+      }
+    } else {
+      // Zero-flicker in-place score update so active iPhone typing isn't interrupted
+      const activeEl = document.activeElement;
+      const activeId = activeEl && activeEl.id ? activeEl.id : "";
+      const now = Date.now();
+      const merged = Object.assign({}, remoteDrafts);
+      Object.keys(draftScores).forEach(k => {
+        if (activeId === "score-" + k && localInputTouched[k] && (now - localInputTouched[k]) < 2000) {
+          merged[k] = draftScores[k];
+        }
+      });
+      draftScores = merged;
+
+      state.games.forEach((games, c) => {
+        games.forEach((_, g) => {
+          ["a", "b"].forEach(side => {
+            const k = c + "-" + g + "-" + side;
+            const inputEl = $("score-" + k);
+            if (!inputEl) return;
+            if (activeEl === inputEl && localInputTouched[k] && (now - localInputTouched[k]) < 2000) return;
+            const targetVal = draftScores[k] ?? "";
+            if (inputEl.value !== targetVal) inputEl.value = targetVal;
+          });
+        });
+        const shufBtn = $("shuffle-" + c);
+        if (shufBtn) shufBtn.disabled = courtHasScores(c);
+      });
+      renderManagePlayers();
+      updateLiveDisplays();
+      applyLiveUiState();
+    }
+    save();
+  }
+
+  function attachPublicListener(db, code) {
+    detachLiveListeners();
+    fbPublicRef = db.ref("sessions/" + code + "/public");
+    fbPublicRef.on("value", snap => {
+      const val = snap.val();
+      if (val) applyRemotePublic(val);
+    }, err => {
+      showToast("⚠️ Live listener error: " + formatFirebaseError(err), 4500);
+    });
+  }
+
+  async function startLiveSession(dbUrl, pin) {
+    const cleanPin = String(pin || "").trim();
+    if (cleanPin.length < 4) throw new Error("Captain PIN must be at least 4 characters.");
+    const normUrl = RiverSyncUtils.normalizeFirebaseDbUrl(dbUrl);
+    if (!normUrl) throw new Error("Enter a valid Firebase Realtime Database URL (ending in .firebaseio.com or .firebasedatabase.app).");
+    if (!RiverSyncUtils.normalizeFirebaseDbUrl(LIVE_SYNC_CONFIG.databaseURL)) saveCustomDbUrl(normUrl);
+
+    const db = await withTimeout(getFirebaseDb(normUrl), 10000, "Could not connect to Firebase.");
+    let createdCode = "";
+    let pinHash = "";
+    let lastErr = null;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const code = RiverSyncUtils.makeSessionCode(6);
+      pinHash = RiverSyncUtils.sha256Hex(code + ":" + cleanPin);
+      const initialPublic = buildInitialPublicPayload();
+      try {
+        await withTimeout(
+          db.ref("sessions/" + code).update({
+            "secret/pinHash": pinHash,
+            "public": initialPublic
+          }),
+          10000,
+          "Timed out creating live session — check your Firebase URL & Rules."
+        );
+        createdCode = code;
+        break;
+      } catch (err) {
+        lastErr = err;
+        // Retry only if rare code collision; if rules aren't published, fail fast on 3rd try
+      }
+    }
+    if (!createdCode) throw lastErr || new Error("Could not create live session.");
+
+    live = {
+      active: true,
+      code: createdCode,
+      dbUrl: normUrl,
+      role: "captain",
+      pin: cleanPin,
+      pinHash,
+      stateVersion: 1,
+      connected: true,
+      ended: false
+    };
+    viewerStandingsMode = null;
+    saveLiveMeta();
+    syncUrlQuery(createdCode);
+    attachPublicListener(db, createdCode);
+    applyLiveUiState();
+    showToast("🟢 Live session started · Code " + createdCode);
+    openShareModal();
+  }
+
+  async function joinLiveSession(dbUrl, rawCode, optionalPin = "") {
+    const code = RiverSyncUtils.normalizeCode(rawCode);
+    if (!code) throw new Error("Enter a valid Session Code (4–12 letters/numbers).");
+    const normUrl = RiverSyncUtils.normalizeFirebaseDbUrl(dbUrl);
+    if (!normUrl) throw new Error("Firebase Realtime Database URL is required to join.");
+    if (!RiverSyncUtils.normalizeFirebaseDbUrl(LIVE_SYNC_CONFIG.databaseURL)) saveCustomDbUrl(normUrl);
+
+    const db = await withTimeout(getFirebaseDb(normUrl), 10000, "Could not connect to Firebase.");
+    const snap = await withTimeout(
+      db.ref("sessions/" + code + "/public").once("value"),
+      10000,
+      "Timed out looking up session — check your internet connection."
+    );
+    if (!snap.exists()) {
+      throw new Error('Session "' + code + '" was not found. Double-check the code with the host.');
+    }
+
+    let role = "viewer";
+    let pin = "";
+    let pinHash = "";
+    const cleanPin = String(optionalPin || "").trim();
+    if (cleanPin) {
+      const candidateHash = RiverSyncUtils.sha256Hex(code + ":" + cleanPin);
+      const verifyRev = "v-" + RiverSyncUtils.makeRev();
+      try {
+        await withTimeout(
+          db.ref("sessions/" + code + "/nonces/" + verifyRev).set(candidateHash),
+          8000,
+          "Timed out verifying Captain PIN."
+        );
+        role = "captain";
+        pin = cleanPin;
+        pinHash = candidateHash;
+      } catch {
+        throw new Error("Incorrect Captain PIN — leave PIN blank to join in view-only mode, or check the PIN with the host.");
+      }
+    }
+
+    live = {
+      active: true,
+      code,
+      dbUrl: normUrl,
+      role,
+      pin,
+      pinHash,
+      stateVersion: 0,
+      connected: true,
+      ended: false
+    };
+    viewerStandingsMode = null;
+    saveLiveMeta();
+    syncUrlQuery(code);
+    applyRemotePublic(snap.val());
+    attachPublicListener(db, code);
+    applyLiveUiState();
+    showToast(role === "captain" ? "👑 Joined " + code + " as Captain" : "👀 Watching " + code + " live");
+  }
+
+  async function unlockCaptainMode(rawPin) {
+    const cleanPin = String(rawPin || "").trim();
+    if (!cleanPin) throw new Error("Enter the Captain PIN.");
+    if (!live.active || !fbDb) throw new Error("Not connected to a live session.");
+    const candidateHash = RiverSyncUtils.sha256Hex(live.code + ":" + cleanPin);
+    const verifyRev = "v-" + RiverSyncUtils.makeRev();
+    try {
+      await withTimeout(
+        fbDb.ref("sessions/" + live.code + "/nonces/" + verifyRev).set(candidateHash),
+        8000,
+        "Timed out verifying PIN."
+      );
+    } catch {
+      throw new Error("Incorrect Captain PIN — try again.");
+    }
+    live.role = "captain";
+    live.pin = cleanPin;
+    live.pinHash = candidateHash;
+    viewerStandingsMode = null;
+    saveLiveMeta();
+    render();
+    showToast("👑 Captain mode unlocked — you can now enter scores & advance rounds!");
+  }
+
+  function lockToViewOnly() {
+    if (!live.active) return;
+    flushAllScoreDebounces();
+    live.role = "viewer";
+    live.pin = "";
+    live.pinHash = "";
+    saveLiveMeta();
+    render();
+    showToast("🔒 Switched to View-Only mode.");
+  }
+
+  function leaveLiveSession(keepLocalCopy) {
+    const wasViewer = live.role !== "captain";
+    detachLiveListeners();
+    clearLiveMeta();
+    syncUrlQuery("");
+    live = {
+      active: false, code: "", dbUrl: "", role: "viewer",
+      pin: "", pinHash: "", stateVersion: 0, connected: false, ended: false
+    };
+    lastAppliedStateJson = "";
+    viewerStandingsMode = null;
+    if (keepLocalCopy && state) {
+      save();
+      render();
+      showToast("Disconnected from Live Sync (kept local copy).");
+    } else {
+      state = null;
+      history = [];
+      draftScores = {};
+      dnpMap = {};
+      pendingOut = [];
+      pendingLate = [];
+      manualMoves = {};
+      if (!wasViewer) {
+        try {
+          localStorage.removeItem(STORAGE_KEY_V3);
+          localStorage.removeItem(STORAGE_KEY_V2);
+        } catch {}
+      }
+      $("tvOverlay").classList.add("hidden");
+      $("session").classList.add("hidden");
+      $("seedPreview").classList.add("hidden");
+      $("setup").classList.remove("hidden");
+      applyLiveUiState();
+      updateSetupCountPill();
+    }
+  }
+
+  function applyLiveUiState() {
+    const showEntry = !state && !live.active;
+    $("liveEntryBar").classList.toggle("hidden", !showEntry);
+    $("liveBanner").classList.toggle("hidden", !live.active);
+    $("goLiveBtn").classList.toggle("hidden", live.active);
+    $("newGameLiveBtn").classList.toggle("hidden", !(live.active && live.role === "captain" && !live.ended));
+    $("liveEndedBanner").classList.toggle("hidden", !(live.active && live.ended));
+    $("viewerHint").classList.toggle("hidden", !(live.active && live.role !== "captain" && !live.ended));
+
+    const ro = isReadOnly();
+    $("session").classList.toggle("is-readonly", ro);
+    document.querySelectorAll("#courts input.score").forEach(el => {
+      el.readOnly = ro;
+    });
+
+    if (live.active) {
+      const dot = $("liveDot");
+      dot.classList.remove("connecting", "offline");
+      if (live.ended) {
+        $("liveStatusText").textContent = "Ended";
+      } else if (live.connected) {
+        $("liveStatusText").textContent = "Live";
+      } else {
+        dot.classList.add("connecting");
+        $("liveStatusText").textContent = "Reconnecting…";
+      }
+      $("liveCodeBadge").textContent = live.code;
+      const roleEl = $("liveRolePill");
+      if (live.role === "captain") {
+        roleEl.textContent = "👑 Captain";
+        roleEl.classList.add("captain");
+      } else {
+        roleEl.textContent = "👀 View-Only";
+        roleEl.classList.remove("captain");
+      }
+      $("unlockCaptainBtn").classList.toggle("hidden", live.role === "captain" || live.ended);
+      $("lockViewerBtn").classList.toggle("hidden", live.role !== "captain" || live.ended);
+    }
+
+    // Sync TV Mode controls
+    $("tvLiveBadge").classList.toggle("hidden", !live.active);
+    if (live.active) $("tvLiveBadge").textContent = (live.ended ? "🏁 ENDED · " : "🟢 LIVE · ") + live.code;
+    $("tvQrBtn").classList.toggle("hidden", !live.active);
+    $("tvTimerStartBtn").classList.toggle("hidden", ro);
+  }
+
+  /* ---------- Live Sync Modals ---------- */
+  function openShareModal() {
+    if (!live.active) return;
+    const joinUrl = buildJoinUrl(live.code, live.dbUrl);
+    $("shareCodeBig").textContent = live.code;
+    $("shareUrlText").textContent = joinUrl;
+    const svg = RiverSyncUtils.QRLite.makeSvg(joinUrl, 220);
+    $("shareQrContainer").innerHTML = svg || '<p class="note">Share the code or link below.</p>';
+    const isCap = live.role === "captain" && !!live.pin;
+    $("shareCaptainBox").classList.toggle("hidden", !isCap);
+    if (isCap) $("sharePinValue").textContent = live.pin;
+    $("shareLiveModal").classList.remove("hidden");
+  }
+
+  $("openJoinModalBtn").addEventListener("click", () => {
+    $("joinLiveError").classList.add("hidden");
+    $("joinCodeInput").value = "";
+    $("joinPinInput").value = "";
+    const fixedUrl = RiverSyncUtils.normalizeFirebaseDbUrl(LIVE_SYNC_CONFIG.databaseURL);
+    $("joinDbUrlGroup").classList.toggle("hidden", !!fixedUrl);
+    if (!fixedUrl) $("joinDbUrlInput").value = getConfiguredDbUrl();
+    $("joinLiveModal").classList.remove("hidden");
+    $("joinCodeInput").focus();
+  });
+  $("joinLiveCancelBtn").addEventListener("click", () => $("joinLiveModal").classList.add("hidden"));
+  $("joinLiveModal").addEventListener("click", e => { if (e.target === $("joinLiveModal")) $("joinLiveModal").classList.add("hidden"); });
+  $("joinLiveConfirmBtn").addEventListener("click", async () => {
+    const errEl = $("joinLiveError");
+    errEl.classList.add("hidden");
+    const btn = $("joinLiveConfirmBtn");
+    const dbUrl = RiverSyncUtils.normalizeFirebaseDbUrl(LIVE_SYNC_CONFIG.databaseURL) || $("joinDbUrlInput").value.trim();
+    btn.disabled = true;
+    btn.textContent = "Joining…";
+    try {
+      await joinLiveSession(dbUrl, $("joinCodeInput").value, $("joinPinInput").value);
+      $("joinLiveModal").classList.add("hidden");
+    } catch (err) {
+      errEl.textContent = formatFirebaseError(err);
+      errEl.classList.remove("hidden");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Join Live";
+    }
+  });
+  ["joinCodeInput", "joinPinInput"].forEach(id => {
+    $(id).addEventListener("keydown", e => { if (e.key === "Enter") $("joinLiveConfirmBtn").click(); });
+  });
+
+  $("goLiveBtn").addEventListener("click", () => {
+    if (!state) return;
+    $("goLiveError").classList.add("hidden");
+    $("goLivePinInput").value = RiverSyncUtils.makeCaptainPin();
+    const fixedUrl = RiverSyncUtils.normalizeFirebaseDbUrl(LIVE_SYNC_CONFIG.databaseURL);
+    $("goLiveDbUrlGroup").classList.toggle("hidden", !!fixedUrl);
+    if (!fixedUrl) $("goLiveDbUrlInput").value = getConfiguredDbUrl();
+    $("goLiveModal").classList.remove("hidden");
+  });
+  $("regenPinBtn").addEventListener("click", () => { $("goLivePinInput").value = RiverSyncUtils.makeCaptainPin(); });
+  $("copyRulesBtn").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(RiverSyncUtils.FIREBASE_RULES_JSON);
+      showToast("📋 Copied Firebase Security Rules JSON!");
+    } catch {
+      prompt("Copy Firebase Security Rules JSON:", RiverSyncUtils.FIREBASE_RULES_JSON);
+    }
+  });
+  $("goLiveCancelBtn").addEventListener("click", () => $("goLiveModal").classList.add("hidden"));
+  $("goLiveModal").addEventListener("click", e => { if (e.target === $("goLiveModal")) $("goLiveModal").classList.add("hidden"); });
+  $("goLiveConfirmBtn").addEventListener("click", async () => {
+    const errEl = $("goLiveError");
+    errEl.classList.add("hidden");
+    const btn = $("goLiveConfirmBtn");
+    const dbUrl = RiverSyncUtils.normalizeFirebaseDbUrl(LIVE_SYNC_CONFIG.databaseURL) || $("goLiveDbUrlInput").value.trim();
+    btn.disabled = true;
+    btn.textContent = "Starting…";
+    try {
+      await startLiveSession(dbUrl, $("goLivePinInput").value);
+      $("goLiveModal").classList.add("hidden");
+    } catch (err) {
+      errEl.textContent = formatFirebaseError(err);
+      errEl.classList.remove("hidden");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Start Live Session";
+    }
+  });
+
+  $("shareLiveBtn").addEventListener("click", openShareModal);
+  $("tvQrBtn").addEventListener("click", openShareModal);
+  $("shareCloseBtn").addEventListener("click", () => $("shareLiveModal").classList.add("hidden"));
+  $("shareLiveModal").addEventListener("click", e => { if (e.target === $("shareLiveModal")) $("shareLiveModal").classList.add("hidden"); });
+  $("copyViewerLinkBtn").addEventListener("click", async () => {
+    const url = buildJoinUrl(live.code, live.dbUrl);
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast("📋 Viewer link copied!");
+    } catch {
+      prompt("Copy Viewer Link:", url);
+    }
+  });
+  $("copyCaptainInviteBtn").addEventListener("click", async () => {
+    const url = buildJoinUrl(live.code, live.dbUrl);
+    const msg = "🏓 Kanata River Court — Court Captain Access\nCode: " + live.code + "\nCaptain PIN: " + live.pin + "\nLink: " + url;
+    try {
+      await navigator.clipboard.writeText(msg);
+      showToast("📋 Captain invite copied!");
+    } catch {
+      prompt("Copy Captain Invite:", msg);
+    }
+  });
+
+  $("unlockCaptainBtn").addEventListener("click", () => {
+    $("captainPinError").classList.add("hidden");
+    $("unlockPinInput").value = "";
+    $("captainPinModal").classList.remove("hidden");
+    $("unlockPinInput").focus();
+  });
+  $("captainPinCancelBtn").addEventListener("click", () => $("captainPinModal").classList.add("hidden"));
+  $("captainPinModal").addEventListener("click", e => { if (e.target === $("captainPinModal")) $("captainPinModal").classList.add("hidden"); });
+  $("captainPinConfirmBtn").addEventListener("click", async () => {
+    const errEl = $("captainPinError");
+    errEl.classList.add("hidden");
+    const btn = $("captainPinConfirmBtn");
+    btn.disabled = true;
+    btn.textContent = "Verifying…";
+    try {
+      await unlockCaptainMode($("unlockPinInput").value);
+      $("captainPinModal").classList.add("hidden");
+    } catch (err) {
+      errEl.textContent = formatFirebaseError(err);
+      errEl.classList.remove("hidden");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Unlock Editing";
+    }
+  });
+  $("unlockPinInput").addEventListener("keydown", e => { if (e.key === "Enter") $("captainPinConfirmBtn").click(); });
+
+  $("lockViewerBtn").addEventListener("click", lockToViewOnly);
+  $("leaveLiveBtn").addEventListener("click", () => {
+    if (live.role === "captain" && !live.ended) {
+      if (!confirm("Leave this live session? Other players & captains can still continue. Your current local copy will stay on screen.")) return;
+      leaveLiveSession(true);
+    } else {
+      leaveLiveSession(false);
+    }
+  });
+  $("endedLeaveBtn").addEventListener("click", () => leaveLiveSession(false));
 
   function autoFillManualFromScores() {
     if (!state || state.courts.length < 2) return;
@@ -1523,17 +3009,28 @@ if (typeof document !== "undefined") {
 
   /* ---------- Session Actions ---------- */
   $("courts").addEventListener("input", e => {
+    if (isReadOnly()) return;
     const m = e.target.id.match(/^score-(\d+)-(\d+)-([ab])$/);
     if (!m) return;
-    draftScores[m[1] + "-" + m[2] + "-" + m[3]] = e.target.value;
+    const key = m[1] + "-" + m[2] + "-" + m[3];
+    draftScores[key] = e.target.value;
+    localInputTouched[key] = Date.now();
     const c = parseInt(m[1], 10);
     const shufBtn = $("shuffle-" + c);
     if (shufBtn) shufBtn.disabled = courtHasScores(c);
     save();
     updateLiveDisplays();
+    scheduleLiveScoreSync(key, e.target.value);
+  });
+
+  $("courts").addEventListener("focusout", e => {
+    if (isReadOnly()) return;
+    const m = e.target.id && e.target.id.match(/^score-(\d+)-(\d+)-([ab])$/);
+    if (m) flushLiveScoreSync(m[1] + "-" + m[2] + "-" + m[3]);
   });
 
   $("courts").addEventListener("click", e => {
+    if (isReadOnly()) return;
     const dnpBtn = e.target.closest("button[data-dnp]");
     if (dnpBtn) {
       const key = dnpBtn.dataset.dnp;
@@ -1541,6 +3038,7 @@ if (typeof document !== "undefined") {
       else dnpMap[key] = true;
       save();
       render();
+      pushLivePatch({ ["public/dnpMap/" + key]: dnpMap[key] ? true : null }, false);
       return;
     }
 
@@ -1551,6 +3049,7 @@ if (typeof document !== "undefined") {
       state.games[c] = RiverCore.makeCourtGames(state.courts[c], state.round, state.settings.games5 || 5, true);
       save();
       render();
+      pushLivePatch({ "public/stateJson": JSON.stringify(state) }, true);
       return;
     }
 
@@ -1565,39 +3064,54 @@ if (typeof document !== "undefined") {
       const cycle = c === 0 ? ["stay", "down"]
         : c === C - 1 ? ["stay", "up"]
         : ["stay", "up", "down"];
-      manualMoves[c][id] = cycle[(cycle.indexOf(cur) + 1) % cycle.length];
+      const nextDir = cycle[(cycle.indexOf(cur) + 1) % cycle.length];
+      manualMoves[c][id] = nextDir;
       save();
       renderCourtLiveRanks();
+      pushLivePatch({ ["public/manualMoves/" + c + "-" + id]: nextDir }, false);
     }
   });
 
   $("livePromoToggle").addEventListener("click", e => {
+    if (isReadOnly()) return;
     const btn = e.target.closest("button[data-promo]");
     if (!btn || !state) return;
     state.settings.promoMode = btn.dataset.promo;
+    const patch = { "public/stateJson": JSON.stringify(state) };
     if (state.settings.promoMode === "manual" && Object.keys(manualMoves).length === 0) {
       autoFillManualFromScores();
+      patch["public/manualMoves"] = RiverSyncUtils.flattenManualMoves(manualMoves);
     }
     save();
     updateLiveDisplays();
+    pushLivePatch(patch, true);
   });
 
   $("autoFillManualBtn").addEventListener("click", () => {
+    if (isReadOnly()) return;
     autoFillManualFromScores();
     save();
     renderCourtLiveRanks();
+    pushLivePatch({ "public/manualMoves": RiverSyncUtils.flattenManualMoves(manualMoves) }, false);
   });
 
   $("liveModeToggle").addEventListener("click", e => {
     const btn = e.target.closest("button[data-mode]");
     if (!btn || !state) return;
+    if (isReadOnly()) {
+      viewerStandingsMode = btn.dataset.mode;
+      updateLiveDisplays();
+      return;
+    }
     state.settings.standingsMode = btn.dataset.mode;
     save();
     updateLiveDisplays();
+    pushLivePatch({ "public/stateJson": JSON.stringify(state) }, true);
   });
 
   /* Between-round roster management */
   $("availabilityGrid").addEventListener("click", e => {
+    if (isReadOnly()) return;
     const btn = e.target.closest("button[data-toggle-out]");
     if (!btn) return;
     const id = parseInt(btn.dataset.toggleOut, 10);
@@ -1605,9 +3119,11 @@ if (typeof document !== "undefined") {
     else pendingOut.push(id);
     save();
     renderManagePlayers();
+    pushLivePatch({ "public/pendingOutJson": JSON.stringify(pendingOut) }, false);
   });
 
   $("addLateBtn").addEventListener("click", () => {
+    if (isReadOnly()) return;
     const name = $("lateName").value.trim();
     if (!name) return;
     const existingNames = new Set([
@@ -1638,17 +3154,21 @@ if (typeof document !== "undefined") {
     $("lateDuprId").value = "";
     save();
     renderManagePlayers();
+    pushLivePatch({ "public/pendingLateJson": JSON.stringify(pendingLate) }, false);
   });
 
   $("pendingLateList").addEventListener("click", e => {
+    if (isReadOnly()) return;
     const btn = e.target.closest("button[data-remove-late]");
     if (!btn) return;
     pendingLate.splice(parseInt(btn.dataset.removeLate, 10), 1);
     save();
     renderManagePlayers();
+    pushLivePatch({ "public/pendingLateJson": JSON.stringify(pendingLate) }, false);
   });
 
-  $("completeBtn").addEventListener("click", () => {
+  $("completeBtn").addEventListener("click", async () => {
+    if (isReadOnly() || completeInFlight) return;
     const err = $("roundError");
     err.classList.add("hidden");
 
@@ -1667,7 +3187,31 @@ if (typeof document !== "undefined") {
       return;
     }
 
-    history.push(snapshot);
+    flushAllScoreDebounces();
+    const nextHistory = history.concat([snapshot]).slice(-15);
+
+    if (live.active && live.role === "captain") {
+      completeInFlight = true;
+      $("completeBtn").disabled = true;
+      try {
+        const res = await pushLivePatch({
+          "public/stateJson": JSON.stringify(result.state),
+          "public/historyJson": JSON.stringify(nextHistory),
+          "public/draftScores": null,
+          "public/dnpMap": null,
+          "public/manualMoves": null,
+          "public/pendingOutJson": "[]",
+          "public/pendingLateJson": "[]"
+        }, true);
+        if (res.ok) window.scrollTo({ top: 0, behavior: "smooth" });
+      } finally {
+        completeInFlight = false;
+        $("completeBtn").disabled = false;
+      }
+      return;
+    }
+
+    history = nextHistory;
     state = result.state;
     draftScores = {};
     dnpMap = {};
@@ -1679,9 +3223,32 @@ if (typeof document !== "undefined") {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
-  $("undoBtn").addEventListener("click", () => {
-    if (!history.length) return;
-    state = JSON.parse(history.pop());
+  $("undoBtn").addEventListener("click", async () => {
+    if (isReadOnly() || !history.length || completeInFlight) return;
+    const prevHistory = history.slice(0, -1);
+    const prevState = JSON.parse(history[history.length - 1]);
+    flushAllScoreDebounces();
+
+    if (live.active && live.role === "captain") {
+      completeInFlight = true;
+      try {
+        await pushLivePatch({
+          "public/stateJson": JSON.stringify(prevState),
+          "public/historyJson": JSON.stringify(prevHistory),
+          "public/draftScores": null,
+          "public/dnpMap": null,
+          "public/manualMoves": null,
+          "public/pendingOutJson": "[]",
+          "public/pendingLateJson": "[]"
+        }, true);
+      } finally {
+        completeInFlight = false;
+      }
+      return;
+    }
+
+    history = prevHistory;
+    state = prevState;
     draftScores = {};
     dnpMap = {};
     pendingOut = [];
@@ -1691,8 +3258,43 @@ if (typeof document !== "undefined") {
     render();
   });
 
-  $("resetBtn").addEventListener("click", () => {
-    if (!confirm("End this session and clear all scores? (Saved club rosters are kept.)")) return;
+  $("newGameLiveBtn").addEventListener("click", async () => {
+    if (isReadOnly() || !live.active || !state || completeInFlight) return;
+    if (!confirm("Start a fresh Round 1 with these same players in room " + live.code + "? All current scores and standings will reset for everyone.")) return;
+    const freshState = RiverSyncUtils.buildFreshRound1State(state);
+    flushAllScoreDebounces();
+    completeInFlight = true;
+    try {
+      const res = await pushLivePatch({
+        "public/stateJson": JSON.stringify(freshState),
+        "public/historyJson": "[]",
+        "public/ended": false,
+        "public/draftScores": null,
+        "public/dnpMap": null,
+        "public/manualMoves": null,
+        "public/pendingOutJson": "[]",
+        "public/pendingLateJson": "[]"
+      }, true);
+      if (res.ok) {
+        showToast("🔄 Started fresh Round 1 in room " + live.code + "!");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    } finally {
+      completeInFlight = false;
+    }
+  });
+
+  $("resetBtn").addEventListener("click", async () => {
+    if (isReadOnly()) return;
+    const msg = live.active
+      ? "End this live session for everyone? Viewers will keep seeing the final standings, and your phone will return to Setup."
+      : "End this session and clear all scores? (Saved club rosters are kept.)";
+    if (!confirm(msg)) return;
+    if (live.active && live.role === "captain") {
+      await pushLivePatch({ "public/ended": true }, true);
+      leaveLiveSession(false);
+      return;
+    }
     state = null;
     history = [];
     draftScores = {};
@@ -1707,6 +3309,7 @@ if (typeof document !== "undefined") {
     $("session").classList.add("hidden");
     $("seedPreview").classList.add("hidden");
     $("setup").classList.remove("hidden");
+    applyLiveUiState();
     updateSetupCountPill();
   });
 
@@ -1747,13 +3350,16 @@ if (typeof document !== "undefined") {
   /* TV / Display Mode */
   $("tvModeBtn").addEventListener("click", () => {
     renderTvMode();
+    applyLiveUiState();
     $("tvOverlay").classList.remove("hidden");
   });
   $("exitTvBtn").addEventListener("click", () => $("tvOverlay").classList.add("hidden"));
   document.addEventListener("keydown", e => {
     if (e.key === "Escape") {
-      $("tvOverlay").classList.add("hidden");
-      $("csvModal").classList.add("hidden");
+      ["tvOverlay", "csvModal", "joinLiveModal", "goLiveModal", "shareLiveModal", "captainPinModal"].forEach(id => {
+        const el = $(id);
+        if (el) el.classList.add("hidden");
+      });
     }
   });
 
@@ -1775,11 +3381,12 @@ if (typeof document !== "undefined") {
     const C = state.courts.length;
     const K = state.settings.move;
     const promoMode = state.settings.promoMode || "winPct";
+    const ro = isReadOnly();
 
     // Sync promotion bar visibility and active button
-    $("promoBar").classList.toggle("hidden", C === 1);
+    $("promoBar").classList.toggle("hidden", C === 1 || ro);
     [...$("livePromoToggle").children].forEach(b => b.classList.toggle("on", b.dataset.promo === promoMode));
-    $("autoFillManualBtn").classList.toggle("hidden", C === 1 || promoMode !== "manual");
+    $("autoFillManualBtn").classList.toggle("hidden", C === 1 || promoMode !== "manual" || ro);
 
     const previews = RiverCore.computeCourtPreview(state, draftScores, dnpMap, manualMoves);
     previews.forEach((pv, c) => {
@@ -1789,7 +3396,7 @@ if (typeof document !== "undefined") {
         box.innerHTML = '<span style="color:var(--muted);">Round live rank preview appears as mini-game scores are entered.</span>';
         return;
       }
-      const isManual = C > 1 && promoMode === "manual";
+      const isManual = C > 1 && promoMode === "manual" && !ro;
       const hintHtml = isManual
         ? (() => {
             const ups = pv.projected.filter(x => x.dir === "up").length;
@@ -1832,11 +3439,19 @@ if (typeof document !== "undefined") {
     });
   }
 
+  function effectiveStandingsMode() {
+    if (isReadOnly() && viewerStandingsMode) return viewerStandingsMode;
+    return (state && state.settings && state.settings.standingsMode) || "winPct";
+  }
+
   function renderStandings() {
-    const mode = state.settings.standingsMode || "winPct";
+    const mode = effectiveStandingsMode();
     [...$("liveModeToggle").children].forEach(b => b.classList.toggle("on", b.dataset.mode === mode));
 
-    const { rows, hasLiveDrafts } = RiverCore.computeStandings(state, draftScores, dnpMap);
+    const viewState = mode === (state.settings.standingsMode || "winPct")
+      ? state
+      : Object.assign({}, state, { settings: Object.assign({}, state.settings, { standingsMode: mode }) });
+    const { rows, hasLiveDrafts } = RiverCore.computeStandings(viewState, draftScores, dnpMap);
     $("liveBadge").classList.toggle("hidden", !hasLiveDrafts);
     $("standingsNote").textContent = mode === "weighted"
       ? "Tiebreak order: Court-Weighted Avg (Court 1 = " + state.courts.length + " pts/win down to 1 pt) → Avg Point Diff → Point % → DUPR. ▲ moved up · ▼ moved down · ● stayed."
@@ -1878,8 +3493,11 @@ if (typeof document !== "undefined") {
       return '<div class="tv-court"><h3><span>Court ' + (c + 1) + '</span><span style="font-size:.9rem;opacity:.85;">' + state.games[c].length + ' games</span></h3>' + gamesHtml + '</div>';
     }).join("");
 
-    const { rows } = RiverCore.computeStandings(state, draftScores, dnpMap);
-    const mode = state.settings.standingsMode || "winPct";
+    const mode = effectiveStandingsMode();
+    const viewState = mode === (state.settings.standingsMode || "winPct")
+      ? state
+      : Object.assign({}, state, { settings: Object.assign({}, state.settings, { standingsMode: mode }) });
+    const { rows } = RiverCore.computeStandings(viewState, draftScores, dnpMap);
     $("tvStandingsTitle").textContent = "Live Standings (" + (mode === "weighted" ? "Court-Weighted Avg" : "Win %") + ")";
     $("tvStandingsList").innerHTML = rows.slice(0, 16).map((r, i) => {
       const m = r.metrics;
@@ -1938,6 +3556,7 @@ if (typeof document !== "undefined") {
     $("session").classList.remove("hidden");
 
     const C = state.courts.length;
+    const ro = isReadOnly();
     $("roundTitle").textContent = "Round " + state.round;
     $("roundSubtitle").textContent = C === 1
       ? "1 court · round-robin mini-games"
@@ -1961,6 +3580,7 @@ if (typeof document !== "undefined") {
       const gamesHtml = state.games[c].map((game, g) => {
         const key = c + "-" + g;
         const isDnp = !!dnpMap[key];
+        const roAttr = ro ? "readonly " : "";
         return '<div class="game' + (isDnp ? " is-dnp" : "") + '">' +
           '<span class="glabel">Game ' + (g + 1) + '</span>' +
           '<span class="teams">' + game.teams[0].map(nameHtml).join(" + ") +
@@ -1969,8 +3589,8 @@ if (typeof document !== "undefined") {
           '</span>' +
           '<span class="game-controls">' +
           '<span id="tie-' + key + '" class="tie-flag hidden">Tied</span>' +
-          '<input class="score" id="score-' + key + '-a" type="number" min="0" inputmode="numeric" placeholder="0" ' + (isDnp ? "disabled " : "") + 'value="' + esc(String(draftScores[key + "-a"] ?? "")) + '">' +
-          '<input class="score" id="score-' + key + '-b" type="number" min="0" inputmode="numeric" placeholder="0" ' + (isDnp ? "disabled " : "") + 'value="' + esc(String(draftScores[key + "-b"] ?? "")) + '">' +
+          '<input class="score" id="score-' + key + '-a" type="number" min="0" inputmode="numeric" placeholder="' + (ro ? "—" : "0") + '" ' + (isDnp ? "disabled " : "") + roAttr + 'value="' + esc(String(draftScores[key + "-a"] ?? "")) + '">' +
+          '<input class="score" id="score-' + key + '-b" type="number" min="0" inputmode="numeric" placeholder="' + (ro ? "—" : "0") + '" ' + (isDnp ? "disabled " : "") + roAttr + 'value="' + esc(String(draftScores[key + "-b"] ?? "")) + '">' +
           '<button type="button" class="dnp-btn' + (isDnp ? " on" : "") + '" data-dnp="' + key + '" title="Mark Did Not Play">DNP</button>' +
           '</span></div>';
       }).join("");
@@ -1988,11 +3608,12 @@ if (typeof document !== "undefined") {
 
     renderManagePlayers();
     updateLiveDisplays();
+    applyLiveUiState();
   }
 
   /* ---------- Persistence ---------- */
   function save() {
-    if (state) {
+    if (state && !(live.active && live.role === "viewer")) {
       try {
         localStorage.setItem(STORAGE_KEY_V3, JSON.stringify({
           state, history, draftScores, dnpMap, pendingOut, pendingLate, manualMoves
@@ -2005,6 +3626,47 @@ if (typeof document !== "undefined") {
     refreshRosterDropdown();
     for (let i = 0; i < 12; i++) addPlayerRow();
     updateTimerDisplay();
+
+    // Check URL ?join=CODE (and optional &db=HOST) first
+    const params = new URLSearchParams(window.location.search);
+    const urlJoinCode = RiverSyncUtils.normalizeCode(params.get("join"));
+    const urlDbParam = RiverSyncUtils.normalizeFirebaseDbUrl(params.get("db"));
+    if (urlDbParam && !RiverSyncUtils.normalizeFirebaseDbUrl(LIVE_SYNC_CONFIG.databaseURL)) {
+      saveCustomDbUrl(urlDbParam);
+    }
+
+    const savedLive = loadLiveMeta();
+    if (urlJoinCode) {
+      const dbUrl = urlDbParam || getConfiguredDbUrl() || (savedLive && savedLive.dbUrl) || "";
+      const reusePin = savedLive && savedLive.code === urlJoinCode ? savedLive.pin : "";
+      if (dbUrl) {
+        showToast("📡 Connecting to live session " + urlJoinCode + "…", 4000);
+        joinLiveSession(dbUrl, urlJoinCode, reusePin).catch(err => {
+          showToast("⚠️ " + formatFirebaseError(err), 5000);
+          $("joinCodeInput").value = urlJoinCode;
+          const fixedUrl = RiverSyncUtils.normalizeFirebaseDbUrl(LIVE_SYNC_CONFIG.databaseURL);
+          $("joinDbUrlGroup").classList.toggle("hidden", !!fixedUrl);
+          if (!fixedUrl) $("joinDbUrlInput").value = dbUrl;
+          $("joinLiveError").textContent = formatFirebaseError(err);
+          $("joinLiveError").classList.remove("hidden");
+          $("joinLiveModal").classList.remove("hidden");
+        });
+        return;
+      } else {
+        $("joinCodeInput").value = urlJoinCode;
+        $("joinDbUrlGroup").classList.remove("hidden");
+        $("joinLiveError").textContent = "Paste your club's Firebase Realtime Database URL to join session " + urlJoinCode + ".";
+        $("joinLiveError").classList.remove("hidden");
+        $("joinLiveModal").classList.remove("hidden");
+      }
+    } else if (savedLive) {
+      showToast("📡 Reconnecting to live session " + savedLive.code + "…", 4000);
+      joinLiveSession(savedLive.dbUrl, savedLive.code, savedLive.pin).catch(err => {
+        clearLiveMeta();
+        showToast("⚠️ Could not reconnect to live session " + savedLive.code + ": " + formatFirebaseError(err), 5000);
+      });
+    }
+
     try {
       const rawStr = localStorage.getItem(STORAGE_KEY_V3) || localStorage.getItem(STORAGE_KEY_V2);
       if (rawStr) {
@@ -2023,6 +3685,7 @@ if (typeof document !== "undefined") {
       state = null;
     }
     if (state) render();
+    else applyLiveUiState();
   })();
 }
 </script>
