@@ -599,15 +599,17 @@
         <div id="roundSubtitle" class="note" style="margin:0;">Mini-games first · promotion &amp; demotion at end of round</div>
       </div>
       <div class="timer-box">
-        <span id="timerReadout" class="timer-readout">12:00</span>
+        <span id="timerReadout" class="timer-readout">10:00</span>
         <button class="secondary" id="timerStartBtn" type="button">Start</button>
         <button class="ghost-btn" id="timerResetBtn" type="button">Reset</button>
         <select id="timerPreset" aria-label="Timer minutes" style="padding:.34rem .45rem;font-size:.82rem;">
-          <option value="10">10m</option>
-          <option value="12" selected>12m</option>
+          <option value="9">9m</option>
+          <option value="10" selected>10m</option>
+          <option value="12">12m</option>
           <option value="15">15m</option>
           <option value="45">45m</option>
         </select>
+        <button class="ghost-btn" id="timerAlarmBtn" type="button" title="Test or stop timer alarm song">🔔</button>
         <button class="secondary" id="goLiveBtn" type="button">📡 Go Live</button>
         <button class="secondary" id="tvModeBtn" type="button">📺 Display Mode</button>
       </div>
@@ -812,7 +814,8 @@
       <span id="tvLiveBadge" class="hidden" style="font-size:.92rem;background:var(--kitchen);color:#fff;padding:.2rem .65rem;border-radius:999px;">🟢 LIVE</span>
     </div>
     <div style="display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;">
-      <span id="tvTimer" class="tv-timer">12:00</span>
+      <span id="tvTimer" class="tv-timer">10:00</span>
+      <button class="danger-btn hidden" id="tvStopAlarmBtn" type="button">🔇 Stop Alarm</button>
       <button class="secondary" id="tvTimerStartBtn" type="button">Start</button>
       <button class="secondary hidden" id="tvQrBtn" type="button">📱 QR Code</button>
       <button class="secondary" id="exitTvBtn" type="button">Exit Display Mode</button>
@@ -1967,7 +1970,7 @@ if (typeof document !== "undefined") {
   let showDuprIds = false;
 
   // Synced timer state
-  let timerSync = { totalSec: 12 * 60, running: false, baseRemainingSec: 12 * 60, startedAt: null };
+  let timerSync = { totalSec: 10 * 60, running: false, baseRemainingSec: 10 * 60, startedAt: null };
   let timerTickInterval = null;
   let timerChimedForStartedAt = null;
   let serverTimeOffset = 0;
@@ -2463,7 +2466,12 @@ if (typeof document !== "undefined") {
     return msg || "Live sync error — please try again.";
   }
 
-  /* ---------- Timer (Web Audio Chime + Live Sync) ---------- */
+  /* ---------- Timer (Web Audio Alarm Song + Live Sync) ---------- */
+  let alarmAudioCtx = null;
+  let alarmPlaying = false;
+  let alarmLoopTimer = null;
+  let alarmActiveNodes = [];
+
   function formatTime(sec) {
     const sClamped = Math.max(0, Math.round(sec));
     const m = Math.floor(sClamped / 60);
@@ -2471,21 +2479,126 @@ if (typeof document !== "undefined") {
     return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
   }
 
-  function playChime() {
+  function unlockAudio() {
     try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      [587.33, 880].forEach((freq, i) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.15, ctx.currentTime + i * 0.18);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.18 + 0.35);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(ctx.currentTime + i * 0.18);
-        osc.stop(ctx.currentTime + i * 0.18 + 0.36);
-      });
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!alarmAudioCtx) alarmAudioCtx = new AC();
+      if (alarmAudioCtx.state === "suspended") {
+        alarmAudioCtx.resume().catch(() => {});
+      }
+      return alarmAudioCtx;
+    } catch {
+      return null;
+    }
+  }
+
+  function updateAlarmButtons() {
+    const btn = $("timerAlarmBtn");
+    if (btn) {
+      btn.textContent = alarmPlaying ? "🔇 Stop" : "🔔";
+      btn.className = alarmPlaying ? "danger-btn" : "ghost-btn";
+      btn.title = alarmPlaying ? "Stop alarm song" : "Test timer alarm song";
+    }
+    const tvStop = $("tvStopAlarmBtn");
+    if (tvStop) tvStop.classList.toggle("hidden", !alarmPlaying);
+  }
+
+  function stopAlarmSong() {
+    alarmPlaying = false;
+    if (alarmLoopTimer) {
+      clearTimeout(alarmLoopTimer);
+      alarmLoopTimer = null;
+    }
+    alarmActiveNodes.forEach(n => {
+      try { n.stop(); } catch {}
+      try { n.disconnect(); } catch {}
+    });
+    alarmActiveNodes = [];
+    updateAlarmButtons();
+  }
+
+  function playAlarmSong(loops = 4) {
+    stopAlarmSong();
+    const ctx = unlockAudio();
+    if (!ctx) return;
+    alarmPlaying = true;
+    updateAlarmButtons();
+    try {
+      if (navigator.vibrate) navigator.vibrate([250, 120, 250, 120, 400]);
     } catch {}
+
+    // Upbeat courtside chime melody (freq Hz, start beat, duration beats, volume)
+    const BEAT = 0.21;
+    const melody = [
+      [523.25, 0, 0.9, 0.28], [659.25, 1, 0.9, 0.28], [783.99, 2, 0.9, 0.30], [1046.50, 3, 1.6, 0.34],
+      [880.00, 5, 0.9, 0.28], [783.99, 6, 0.9, 0.28], [659.25, 7, 0.9, 0.26], [783.99, 8, 1.4, 0.30],
+      [698.46, 10, 0.9, 0.28], [880.00, 11, 0.9, 0.30], [783.99, 12, 0.9, 0.28], [659.25, 13, 0.9, 0.26],
+      [587.33, 14, 0.85, 0.28], [783.99, 15, 0.85, 0.30], [1046.50, 16, 2.2, 0.36]
+    ];
+    const bass = [
+      [261.63, 0, 3.8, 0.14], [196.00, 5, 4.0, 0.14],
+      [174.61, 10, 3.5, 0.14], [261.63, 14, 4.0, 0.16]
+    ];
+    const loopSec = 19.5 * BEAT;
+
+    let remainingLoops = Math.max(1, loops);
+    function scheduleLoop() {
+      if (!alarmPlaying || !alarmAudioCtx) return;
+      const t0 = alarmAudioCtx.currentTime + 0.04;
+
+      melody.forEach(([freq, beat, dur, vol]) => {
+        const start = t0 + beat * BEAT;
+        const end = start + dur * BEAT;
+        // Main triangle tone + crisp bell overtone so it carries outdoors/indoors on phone speakers
+        [1, 2].forEach((mult, idx) => {
+          const osc = alarmAudioCtx.createOscillator();
+          const gain = alarmAudioCtx.createGain();
+          osc.type = idx === 0 ? "triangle" : "sine";
+          osc.frequency.setValueAtTime(freq * mult, start);
+          const peak = idx === 0 ? vol : vol * 0.28;
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.linearRampToValueAtTime(peak, start + 0.018);
+          gain.gain.exponentialRampToValueAtTime(0.0008, end);
+          osc.connect(gain);
+          gain.connect(alarmAudioCtx.destination);
+          osc.start(start);
+          osc.stop(end + 0.02);
+          alarmActiveNodes.push(osc);
+        });
+      });
+
+      bass.forEach(([freq, beat, dur, vol]) => {
+        const start = t0 + beat * BEAT;
+        const end = start + dur * BEAT;
+        const osc = alarmAudioCtx.createOscillator();
+        const gain = alarmAudioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.linearRampToValueAtTime(vol, start + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0008, end);
+        osc.connect(gain);
+        gain.connect(alarmAudioCtx.destination);
+        osc.start(start);
+        osc.stop(end + 0.02);
+        alarmActiveNodes.push(osc);
+      });
+
+      remainingLoops -= 1;
+      if (remainingLoops > 0) {
+        alarmLoopTimer = setTimeout(() => {
+          alarmActiveNodes = [];
+          scheduleLoop();
+        }, Math.round(loopSec * 1000));
+      } else {
+        alarmLoopTimer = setTimeout(() => {
+          stopAlarmSong();
+        }, Math.round(loopSec * 1000));
+      }
+    }
+
+    scheduleLoop();
   }
 
   function computeTimerRemaining() {
@@ -2512,7 +2625,8 @@ if (typeof document !== "undefined") {
       if (timerTickInterval) { clearInterval(timerTickInterval); timerTickInterval = null; }
       if (timerChimedForStartedAt !== timerSync.startedAt) {
         timerChimedForStartedAt = timerSync.startedAt;
-        playChime();
+        playAlarmSong(4);
+        showToast("🔔 Time's up! Round timer finished.", 6000);
       }
       $("timerStartBtn").textContent = "Start";
       $("tvTimerStartBtn").textContent = "Start";
@@ -2539,6 +2653,8 @@ if (typeof document !== "undefined") {
 
   function toggleTimer() {
     if (isReadOnly()) return;
+    unlockAudio();
+    stopAlarmSong();
     const rem = computeTimerRemaining();
     if (timerSync.running && rem > 0) {
       timerSync.running = false;
@@ -2556,7 +2672,9 @@ if (typeof document !== "undefined") {
 
   function resetTimer() {
     if (isReadOnly()) return;
-    const mins = parseInt($("timerPreset").value, 10) || 12;
+    unlockAudio();
+    stopAlarmSong();
+    const mins = parseInt($("timerPreset").value, 10) || 10;
     timerSync = {
       totalSec: mins * 60,
       running: false,
@@ -2572,6 +2690,11 @@ if (typeof document !== "undefined") {
   $("tvTimerStartBtn").addEventListener("click", toggleTimer);
   $("timerResetBtn").addEventListener("click", resetTimer);
   $("timerPreset").addEventListener("change", resetTimer);
+  $("timerAlarmBtn").addEventListener("click", () => {
+    if (alarmPlaying) stopAlarmSong();
+    else playAlarmSong(1);
+  });
+  $("tvStopAlarmBtn").addEventListener("click", stopAlarmSong);
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) updateTimerDisplay();
   });
@@ -2727,9 +2850,9 @@ if (typeof document !== "undefined") {
     // Sync timer from remote
     if (pub.timer && typeof pub.timer === "object") {
       timerSync = {
-        totalSec: Number(pub.timer.totalSec) || 720,
+        totalSec: Number(pub.timer.totalSec) || 600,
         running: !!pub.timer.running,
-        baseRemainingSec: Number(pub.timer.baseRemainingSec ?? pub.timer.totalSec ?? 720),
+        baseRemainingSec: Number(pub.timer.baseRemainingSec ?? pub.timer.totalSec ?? 600),
         startedAt: pub.timer.startedAt ? Number(pub.timer.startedAt) : null
       };
       const mins = Math.round(timerSync.totalSec / 60);
