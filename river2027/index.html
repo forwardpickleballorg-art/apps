@@ -555,7 +555,10 @@
 
   <!-- ==================== SEED PREVIEW ==================== -->
   <section id="seedPreview" class="hidden">
-    <h2>Seeded courts</h2>
+    <h2>
+      <span>Seeded courts</span>
+      <button class="ghost-btn hidden" id="shuffleSeedSizesBtn" type="button">🎲 Shuffle 5-player court</button>
+    </h2>
     <p class="note">Sorted by DUPR. Use ↑ ↓ to adjust anyone by hand before Round 1 starts.</p>
     <div id="seedCourts"></div>
     <div class="row">
@@ -871,13 +874,14 @@ const RiverCore = (() => {
     return null;
   }
 
-  /* Court sizes for C courts (4–5 players each); extras go to lower courts. */
-  function courtSizes(n, numCourts) {
+  /* Court sizes for C courts (4–5 players each); when randomize=true, extra players are assigned to random courts. */
+  function courtSizes(n, numCourts, randomize = false, rng = Math.random) {
     const c = resolveCourtCount(n, numCourts === undefined ? "auto" : numCourts);
     if (!c) return null;
     const base = Math.floor(n / c);
     const extra = n % c;
-    return Array.from({ length: c }, (_, i) => base + (i >= c - extra ? 1 : 0));
+    const sizes = Array.from({ length: c }, (_, i) => base + (i >= c - extra ? 1 : 0));
+    return (randomize && extra > 0 && c > 1) ? shuffleArray(sizes, rng) : sizes;
   }
 
   function shuffleArray(arr, rng = Math.random) {
@@ -1233,7 +1237,7 @@ const RiverCore = (() => {
           error: "Next round would have " + nextTotal + " active players, which can't split into 1–3 courts of 4–5 (valid counts: 4–5, 8–10, 12–15). Adjust dropouts or late arrivals before completing the round."
         };
       }
-      nextSizes = courtSizes(nextTotal, nextCourtsCount);
+      nextSizes = courtSizes(nextTotal, nextCourtsCount, true, rng);
     }
 
     // 3. Deep clone state so we remain pure and safe
@@ -1906,8 +1910,8 @@ const RiverSyncUtils = (() => {
     });
     const sorted = Object.keys(players).map(Number)
       .sort((a, b) => players[b].dupr - players[a].dupr || players[a].name.localeCompare(players[b].name));
-    const sizes = RiverCore.courtSizes(sorted.length, (curState.settings && curState.settings.courtSetting) || "auto")
-      || RiverCore.courtSizes(sorted.length, "auto");
+    const sizes = RiverCore.courtSizes(sorted.length, (curState.settings && curState.settings.courtSetting) || "auto", true)
+      || RiverCore.courtSizes(sorted.length, "auto", true);
     const courts = [];
     let at = 0;
     sizes.forEach(sz => { courts.push(sorted.slice(at, at + sz)); at += sz; });
@@ -1960,6 +1964,7 @@ if (typeof document !== "undefined") {
   let manualMoves = {};
 
   let seedOrder = [];
+  let seedSizes = [];
   let pendingPlayers = null;
   let courtSetting = "auto";
   let moveSetting = 2;
@@ -2054,7 +2059,9 @@ if (typeof document !== "undefined") {
     }
     if (sizes) {
       const cWord = sizes.length === 1 ? "court" : "courts";
-      pill.textContent = count + " players → " + sizes.length + " " + cWord + " (" + sizes.join("+") + ")";
+      const mixed = Math.min(...sizes) !== Math.max(...sizes);
+      const splitLabel = mixed ? "4/5 · random" : sizes.join("+");
+      pill.textContent = count + " players → " + sizes.length + " " + cWord + " (" + splitLabel + ")";
       pill.classList.remove("invalid");
     } else {
       const cNum = parseInt(courtSetting, 10);
@@ -2219,11 +2226,14 @@ if (typeof document !== "undefined") {
     seedOrder = entries.map((_, i) => i)
       .sort((a, b) => pendingPlayers[b].dupr - pendingPlayers[a].dupr ||
                       pendingPlayers[a].name.localeCompare(pendingPlayers[b].name));
+    seedSizes = RiverCore.courtSizes(entries.length, courtSetting, true);
     renderSeedPreview();
   });
 
   function courtsFromSeed() {
-    const sizes = RiverCore.courtSizes(seedOrder.length, courtSetting);
+    const sizes = (seedSizes && seedSizes.reduce((s, n) => s + n, 0) === seedOrder.length)
+      ? seedSizes
+      : RiverCore.courtSizes(seedOrder.length, courtSetting, true);
     const courts = [];
     let at = 0;
     sizes.forEach(size => { courts.push(seedOrder.slice(at, at + size)); at += size; });
@@ -2234,6 +2244,8 @@ if (typeof document !== "undefined") {
     $("setup").classList.add("hidden");
     $("seedPreview").classList.remove("hidden");
     const courts = courtsFromSeed();
+    const hasMixedSizes = courts.length > 1 && Math.min(...courts.map(m => m.length)) !== Math.max(...courts.map(m => m.length));
+    $("shuffleSeedSizesBtn").classList.toggle("hidden", !hasMixedSizes);
     $("seedCourts").innerHTML = courts.map((members, c) => {
       const tag = courts.length === 1 ? "Single court" : "";
       const rows = members.map(id => {
@@ -2248,6 +2260,18 @@ if (typeof document !== "undefined") {
         ' <span class="dupr">(' + members.length + ' players)</span></span><span class="tag">' + tag + '</span></div>' + rows + '</div>';
     }).join("");
   }
+
+  $("shuffleSeedSizesBtn").addEventListener("click", () => {
+    const prevKey = seedSizes.join("+");
+    let next = RiverCore.courtSizes(seedOrder.length, courtSetting, true);
+    for (let tries = 0; tries < 8 && next && next.join("+") === prevKey; tries++) {
+      next = RiverCore.courtSizes(seedOrder.length, courtSetting, true);
+    }
+    if (next) {
+      seedSizes = next;
+      renderSeedPreview();
+    }
+  });
 
   $("seedCourts").addEventListener("click", e => {
     const btn = e.target.closest("button[data-swap]");
