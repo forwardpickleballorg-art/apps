@@ -522,15 +522,9 @@
       </div>
     </div>
 
-    <div id="promoBar" class="promo-bar">
-      <span style="font-weight:700;color:var(--court-deep);">Promotion rule:</span>
-      <span class="toggle" id="livePromoToggle">
-        <button type="button" data-promo="winPct" class="on">Win % → Avg Diff</button>
-        <button type="button" data-promo="wins">Wins → Diff</button>
-        <button type="button" data-promo="points">Points</button>
-        <button type="button" data-promo="manual">Manual Pick</button>
-      </span>
-      <button class="ghost-btn hidden" id="autoFillManualBtn" type="button">Auto-fill from scores</button>
+    <div id="promoBar" class="promo-bar hidden">
+      <span style="font-weight:700;color:var(--court-deep);">Manual Pick</span>
+      <button class="ghost-btn" id="autoFillManualBtn" type="button">Auto-fill from scores</button>
     </div>
 
     <div class="summary hidden" id="roundSummary"></div>
@@ -3181,21 +3175,6 @@ if (typeof document !== "undefined") {
     }
   });
 
-  $("livePromoToggle").addEventListener("click", e => {
-    if (isReadOnly()) return;
-    const btn = e.target.closest("button[data-promo]");
-    if (!btn || !state) return;
-    state.settings.promoMode = btn.dataset.promo;
-    const patch = { "public/stateJson": JSON.stringify(state) };
-    if (state.settings.promoMode === "manual" && Object.keys(manualMoves).length === 0) {
-      autoFillManualFromScores();
-      patch["public/manualMoves"] = RiverSyncUtils.flattenManualMoves(manualMoves);
-    }
-    save();
-    updateLiveDisplays();
-    pushLivePatch(patch, true);
-  });
-
   $("autoFillManualBtn").addEventListener("click", () => {
     if (isReadOnly()) return;
     autoFillManualFromScores();
@@ -3497,10 +3476,8 @@ if (typeof document !== "undefined") {
     const promoMode = state.settings.promoMode || "winPct";
     const ro = isReadOnly();
 
-    // Sync promotion bar visibility and active button
-    $("promoBar").classList.toggle("hidden", C === 1 || ro);
-    [...$("livePromoToggle").children].forEach(b => b.classList.toggle("on", b.dataset.promo === promoMode));
-    $("autoFillManualBtn").classList.toggle("hidden", C === 1 || promoMode !== "manual" || ro);
+    // Show Manual Pick helper bar only if Manual Pick was selected at setup
+    $("promoBar").classList.toggle("hidden", C === 1 || promoMode !== "manual" || ro);
 
     const previews = RiverCore.computeCourtPreview(state, draftScores, dnpMap, manualMoves);
     previews.forEach((pv, c) => {
