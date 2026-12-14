@@ -3483,7 +3483,8 @@ if (typeof document !== "undefined") {
   }
   function nameHtml(id) {
     const p = state.players[id];
-    return esc(p.name) + ' <span class="dupr">' + p.dupr.toFixed(2) + '</span> ' + moveBadge(p);
+    const badge = moveBadge(p);
+    return esc(p.name) + (badge ? " " + badge : "");
   }
 
   function renderCourtLiveRanks() {
