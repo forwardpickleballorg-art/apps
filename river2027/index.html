@@ -89,7 +89,7 @@
     border-radius: 999px; padding: .08rem .5rem; font-size: .8rem; white-space: nowrap;
   }
   .game-controls { display: flex; align-items: center; gap: .35rem; margin-left: auto; }
-  .vs { color: var(--muted); font-size: .82rem; font-weight: 700; }
+  .vs { color: var(--muted); font-size: .68rem; font-weight: 600; margin: 0 .08rem; }
   .dupr { color: var(--muted); font-size: .82rem; }
   .move { font-size: .78rem; font-weight: 700; }
   .move.up { color: var(--kitchen); }
@@ -3610,7 +3610,7 @@ if (typeof document !== "undefined") {
         else if (draftScores[key + "-a"] !== undefined && draftScores[key + "-a"] !== "" && draftScores[key + "-b"] !== undefined && draftScores[key + "-b"] !== "") {
           scoreTxt = esc(draftScores[key + "-a"]) + "–" + esc(draftScores[key + "-b"]);
         }
-        return '<div class="tv-game"><div><strong>G' + (g + 1) + '</strong> ' + t1 + ' vs ' + t2 + sit + '</div><div class="tv-score">' + scoreTxt + '</div></div>';
+        return '<div class="tv-game"><div><strong>G' + (g + 1) + '</strong> ' + t1 + ' <span style="opacity:.7;font-size:.78rem;">vs</span> ' + t2 + sit + '</div><div class="tv-score">' + scoreTxt + '</div></div>';
       }).join("");
       return '<div class="tv-court"><h3><span>Court ' + (c + 1) + '</span><span style="font-size:.9rem;opacity:.85;">' + state.games[c].length + ' games</span></h3>' + gamesHtml + '</div>';
     }).join("");
