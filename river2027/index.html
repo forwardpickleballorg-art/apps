@@ -83,8 +83,8 @@
   .move.up { color: var(--kitchen); }
   .move.down { color: var(--danger); }
   .tie-flag {
-    font-size: .75rem; font-weight: 700; color: var(--warn);
-    background: var(--warn-soft); border-radius: .35rem; padding: .1rem .4rem;
+    font-size: .75rem; font-weight: 700; color: var(--court);
+    background: #E8F0F7; border-radius: .35rem; padding: .1rem .4rem;
   }
 
   input[type="number"], input[type="text"], input[type="url"], select, textarea {
@@ -92,7 +92,7 @@
     border-radius: .5rem; background: #fff; color: var(--ink); font-family: inherit;
   }
   .score { width: 3.5rem; text-align: center; font-size: 1.1rem; font-weight: 700; padding: .38rem .25rem; }
-  .score.is-tied { border-color: var(--warn); background: var(--warn-soft); }
+  .score.is-tied { border-color: #9BB7D0; background: #F2F7FB; }
   button {
     font-size: .95rem; font-weight: 700; border: 0; border-radius: .55rem;
     padding: .62rem 1rem; cursor: pointer; font-family: inherit;
@@ -559,7 +559,7 @@
             <th>#</th>
             <th>Player</th>
             <th class="num">DUPR</th>
-            <th class="num">W–L</th>
+            <th class="num" id="recordColHead">W–L</th>
             <th class="num">Win %</th>
             <th class="num">Avg Diff</th>
             <th class="num">Pt %</th>
@@ -856,14 +856,16 @@ const RiverCore = (() => {
   function calcMetrics(stats) {
     const played = stats.played || 0;
     const wins = stats.wins || 0;
+    const losses = stats.losses || 0;
+    const ties = stats.ties || 0;
     const pf = stats.pf || 0;
     const pa = stats.pa || 0;
     const wPts = stats.wPts || 0;
-    const winPct = played > 0 ? wins / played : 0;
+    const winPct = played > 0 ? (wins + 0.5 * ties) / played : 0;
     const avgDiff = played > 0 ? (pf - pa) / played : 0;
     const ptPct = (pf + pa) > 0 ? pf / (pf + pa) : 0;
     const wtdAvg = played > 0 ? wPts / played : 0;
-    return { played, wins, losses: stats.losses || 0, pf, pa, diff: pf - pa, wPts, winPct, avgDiff, ptPct, wtdAvg };
+    return { played, wins, losses, ties, pf, pa, diff: pf - pa, wPts, winPct, avgDiff, ptPct, wtdAvg };
   }
 
   function compareStats(a, b, mode, duprA, duprB, nameA, nameB) {
@@ -879,14 +881,16 @@ const RiverCore = (() => {
 
   /* Within-court ranking for promotions/demotions according to selected promoMode. */
   function compareCourtRank(a, b, promoMode, duprA, duprB, nameA, nameB) {
+    const aWinPts = a.wins + 0.5 * (a.ties || 0);
+    const bWinPts = b.wins + 0.5 * (b.ties || 0);
     if (promoMode === "wins") {
-      if (b.wins !== a.wins) return b.wins - a.wins;
+      if (Math.abs(bWinPts - aWinPts) > 1e-9) return bWinPts - aWinPts;
       if (b.diff !== a.diff) return b.diff - a.diff;
       if (b.pf !== a.pf) return b.pf - a.pf;
     } else if (promoMode === "points") {
       if (b.pf !== a.pf) return b.pf - a.pf;
       if (b.diff !== a.diff) return b.diff - a.diff;
-      if (b.wins !== a.wins) return b.wins - a.wins;
+      if (Math.abs(bWinPts - aWinPts) > 1e-9) return bWinPts - aWinPts;
     } else {
       // "winPct" (default & fair when 5-player courts play 3 games) or "manual" display sort
       if (Math.abs(b.winPct - a.winPct) > 1e-9) return b.winPct - a.winPct;
@@ -897,7 +901,7 @@ const RiverCore = (() => {
     return String(nameA).localeCompare(String(nameB));
   }
 
-  /* Parse a single game's draft score pair. Returns [a, b] if valid & non-tied, else null. */
+  /* Parse a single game's draft score pair. Returns [a, b] if valid (ties allowed), else null. */
   function validDraftPair(draftScores, dnpMap, c, g) {
     const key = c + "-" + g;
     if (dnpMap && dnpMap[key]) return null;
@@ -906,7 +910,7 @@ const RiverCore = (() => {
     if (rawA === undefined || rawA === "" || rawB === undefined || rawB === "") return null;
     const a = parseInt(rawA, 10);
     const b = parseInt(rawB, 10);
-    if (isNaN(a) || isNaN(b) || a < 0 || b < 0 || a === b) return null;
+    if (isNaN(a) || isNaN(b) || a < 0 || b < 0) return null;
     return [a, b];
   }
 
@@ -922,6 +926,7 @@ const RiverCore = (() => {
       totals[p.id] = {
         wins: p.wins || 0,
         losses: p.losses || 0,
+        ties: p.ties || 0,
         pf: p.pf || 0,
         pa: p.pa || 0,
         played: p.played || 0,
@@ -940,15 +945,15 @@ const RiverCore = (() => {
         game.teams.forEach((team, t) => {
           const mine = t === 0 ? a : b;
           const theirs = t === 0 ? b : a;
-          const won = mine > theirs;
           team.forEach(id => {
             const st = totals[id];
             if (!st) return;
             st.played++;
             st.pf += mine;
             st.pa += theirs;
-            if (won) { st.wins++; st.wPts += courtWeight; }
-            else { st.losses++; }
+            if (mine > theirs) { st.wins++; st.wPts += courtWeight; }
+            else if (mine < theirs) { st.losses++; }
+            else { st.ties++; st.wPts += courtWeight * 0.5; }
           });
         });
       });
@@ -974,7 +979,7 @@ const RiverCore = (() => {
     const promoMode = (state.settings && state.settings.promoMode) || "winPct";
     return state.courts.map((members, c) => {
       const stats = {};
-      members.forEach(id => { stats[id] = { wins: 0, losses: 0, pf: 0, pa: 0, played: 0, wPts: 0 }; });
+      members.forEach(id => { stats[id] = { wins: 0, losses: 0, ties: 0, pf: 0, pa: 0, played: 0, wPts: 0 }; });
       let scoredCount = 0;
       state.games[c].forEach((game, g) => {
         const pair = validDraftPair(draftScores, dnpMap, c, g);
@@ -989,7 +994,8 @@ const RiverCore = (() => {
             stats[id].pf += mine;
             stats[id].pa += theirs;
             if (mine > theirs) stats[id].wins++;
-            else stats[id].losses++;
+            else if (mine < theirs) stats[id].losses++;
+            else stats[id].ties++;
           });
         });
       });
@@ -1017,14 +1023,14 @@ const RiverCore = (() => {
     });
   }
 
-  /* Execute round completion: validate scores, commit stats & matchLog, rank within court,
+  /* Execute round completion: validate scores (ties allowed), commit stats & matchLog, rank within court,
      promote/demote (or stay on 1 court), and apply optional between-round roster changes. */
   function applyCompleteRound(state, allScores, dnpMap = {}, pendingOutIds = [], pendingLateList = [], manualMoves = {}, rng = Math.random) {
     const C = state.courts.length;
     const K = state.settings.move;
     const promoMode = (state.settings && state.settings.promoMode) || "winPct";
 
-    // 1. Validate all non-DNP games
+    // 1. Validate all non-DNP games (ties are allowed)
     for (let c = 0; c < state.games.length; c++) {
       for (let g = 0; g < state.games[c].length; g++) {
         if (dnpMap[c + "-" + g]) continue;
@@ -1033,9 +1039,6 @@ const RiverCore = (() => {
         const b = pair ? pair[1] : NaN;
         if (isNaN(a) || isNaN(b) || a < 0 || b < 0) {
           return { error: "Enter both scores (or mark DNP) for Court " + (c + 1) + ", game " + (g + 1) + "." };
-        }
-        if (a === b) {
-          return { error: "Court " + (c + 1) + ", game " + (g + 1) + " is tied " + a + "–" + b + " — mini-games are win by 1, so one more rally decides it." };
         }
       }
     }
@@ -1083,7 +1086,7 @@ const RiverCore = (() => {
     const ranked = next.courts.map((members, c) => {
       const courtWeight = C - c;
       const rStats = {};
-      members.forEach(id => { rStats[id] = { wins: 0, losses: 0, pf: 0, pa: 0, played: 0, wPts: 0 }; });
+      members.forEach(id => { rStats[id] = { wins: 0, losses: 0, ties: 0, pf: 0, pa: 0, played: 0, wPts: 0 }; });
 
       next.games[c].forEach((game, g) => {
         if (dnpMap[c + "-" + g]) return;
@@ -1102,21 +1105,27 @@ const RiverCore = (() => {
         game.teams.forEach((team, t) => {
           const mine = t === 0 ? a : b;
           const theirs = t === 0 ? b : a;
-          const won = mine > theirs;
           team.forEach(id => {
             const p = P[id];
             p.played = (p.played || 0) + 1;
             p.pf = (p.pf || 0) + mine;
             p.pa = (p.pa || 0) + theirs;
-            p.wPts = (p.wPts || 0) + (won ? courtWeight : 0);
-            if (won) p.wins = (p.wins || 0) + 1;
-            else p.losses = (p.losses || 0) + 1;
+            if (mine > theirs) {
+              p.wins = (p.wins || 0) + 1;
+              p.wPts = (p.wPts || 0) + courtWeight;
+            } else if (mine < theirs) {
+              p.losses = (p.losses || 0) + 1;
+            } else {
+              p.ties = (p.ties || 0) + 1;
+              p.wPts = (p.wPts || 0) + courtWeight * 0.5;
+            }
 
             rStats[id].played++;
             rStats[id].pf += mine;
             rStats[id].pa += theirs;
-            if (won) rStats[id].wins++;
-            else rStats[id].losses++;
+            if (mine > theirs) rStats[id].wins++;
+            else if (mine < theirs) rStats[id].losses++;
+            else rStats[id].ties++;
           });
         });
       });
@@ -1204,7 +1213,7 @@ const RiverCore = (() => {
           name: entry.name,
           dupr: entry.dupr,
           duprId: entry.duprId || "",
-          wins: 0, losses: 0, pf: 0, pa: 0, played: 0, wPts: 0,
+          wins: 0, losses: 0, ties: 0, pf: 0, pa: 0, played: 0, wPts: 0,
           lastMove: "stay",
           active: true
         };
@@ -1235,6 +1244,7 @@ const RiverCore = (() => {
     const st = raw.state ? raw.state : raw;
     if (!st || !st.players || !st.courts || !st.games) return null;
     Object.values(st.players).forEach(p => {
+      if (p.ties === undefined) p.ties = 0;
       if (p.wPts === undefined) p.wPts = 0;
       if (p.duprId === undefined) p.duprId = "";
       if (p.active === undefined) p.active = true;
@@ -1261,7 +1271,7 @@ const RiverCore = (() => {
 
   function buildStandingsCsv(state, draftScores = {}, dnpMap = {}) {
     const { rows } = computeStandings(state, draftScores, dnpMap);
-    const header = ["Rank", "Player", "DUPR", "DUPR_ID", "Wins", "Losses", "Win_Pct", "Points_For", "Points_Against", "Avg_Diff", "Point_Pct", "Weighted_Avg", "Court"];
+    const header = ["Rank", "Player", "DUPR", "DUPR_ID", "Wins", "Losses", "Ties", "Win_Pct", "Points_For", "Points_Against", "Avg_Diff", "Point_Pct", "Weighted_Avg", "Court"];
     const lines = [header.map(csvCell).join(",")];
     rows.forEach((r, i) => {
       const m = r.metrics;
@@ -1272,6 +1282,7 @@ const RiverCore = (() => {
         r.player.duprId || "",
         m.wins,
         m.losses,
+        m.ties,
         (m.winPct * 100).toFixed(1) + "%",
         m.pf,
         m.pa,
@@ -1318,10 +1329,11 @@ const RiverCore = (() => {
     ];
     rows.forEach((r, i) => {
       const m = r.metrics;
+      const rec = m.ties > 0 ? m.wins + "–" + m.losses + "–" + m.ties : m.wins + "–" + m.losses;
       const pct = Math.round(m.winPct * 100) + "%";
       const diff = (m.avgDiff >= 0 ? "+" : "") + m.avgDiff.toFixed(1);
       const extra = state.settings.standingsMode === "weighted" ? " · Wtd " + m.wtdAvg.toFixed(2) : "";
-      lines.push((i + 1) + ". " + r.player.name + " (" + m.wins + "–" + m.losses + ", " + pct + ", Avg " + diff + extra + ")");
+      lines.push((i + 1) + ". " + r.player.name + " (" + rec + ", " + pct + ", Avg " + diff + extra + ")");
     });
     return lines.join("\n");
   }
@@ -1710,7 +1722,7 @@ const RiverSyncUtils = (() => {
       if (!p) return;
       players[id] = {
         id: p.id, name: p.name, dupr: p.dupr, duprId: p.duprId || "",
-        wins: 0, losses: 0, pf: 0, pa: 0, played: 0, wPts: 0, lastMove: "", active: true
+        wins: 0, losses: 0, ties: 0, pf: 0, pa: 0, played: 0, wPts: 0, lastMove: "", active: true
       };
     });
     const sorted = Object.keys(players).map(Number)
@@ -2020,7 +2032,7 @@ if (typeof document !== "undefined") {
     entries.forEach((e, i) => {
       pendingPlayers[i] = {
         id: i, name: e.name, dupr: e.dupr, duprId: e.duprId || "",
-        wins: 0, losses: 0, pf: 0, pa: 0, played: 0, wPts: 0, lastMove: "", active: true
+        wins: 0, losses: 0, ties: 0, pf: 0, pa: 0, played: 0, wPts: 0, lastMove: "", active: true
       };
     });
     seedOrder = entries.map((_, i) => i)
@@ -3411,9 +3423,12 @@ if (typeof document !== "undefined") {
         const p = state.players[item.id];
         const cls = (item.dir === "up" ? " proj-up" : item.dir === "down" ? " proj-down" : "") + (isManual ? " is-manual" : "");
         const icon = C === 1 ? "#" + (idx + 1) : item.dir === "up" ? "▲" : item.dir === "down" ? "▼" : "●";
+        const recText = item.stats.ties > 0
+          ? item.stats.wins + "–" + item.stats.losses + "–" + item.stats.ties
+          : item.stats.wins + "–" + item.stats.losses;
         const statText = promoMode === "points"
           ? item.stats.pf + " pts"
-          : item.stats.wins + "–" + item.stats.losses + " (" + (item.stats.diff > 0 ? "+" + item.stats.diff : item.stats.diff) + ")";
+          : recText + " (" + (item.stats.diff > 0 ? "+" + item.stats.diff : item.stats.diff) + ")";
         const dataAttr = isManual ? ' data-manual-pick="' + c + ":" + item.id + '" title="Tap to toggle Up / Down / Stay"' : "";
         return '<span class="court-rank-chip' + cls + '"' + dataAttr + '><span>' + icon + '</span><strong>' + esc(p.name) +
           '</strong> <span style="color:var(--muted);">' + statText + '</span></span>';
@@ -3451,20 +3466,23 @@ if (typeof document !== "undefined") {
       ? state
       : Object.assign({}, state, { settings: Object.assign({}, state.settings, { standingsMode: mode }) });
     const { rows, hasLiveDrafts } = RiverCore.computeStandings(viewState, draftScores, dnpMap);
+    const anyTies = rows.some(r => r.metrics.ties > 0);
+    $("recordColHead").textContent = anyTies ? "W–L–T" : "W–L";
     $("liveBadge").classList.toggle("hidden", !hasLiveDrafts);
     $("standingsNote").textContent = mode === "weighted"
-      ? "Tiebreak order: Court-Weighted Avg (Court 1 = " + state.courts.length + " pts/win down to 1 pt) → Avg Point Diff → Point % → DUPR. ▲ moved up · ▼ moved down · ● stayed."
-      : "Tiebreak order: Win % → Avg Point Diff → Point % → DUPR (KPC default). ▲ moved up · ▼ moved down · ● stayed.";
+      ? "Tiebreak order: Court-Weighted Avg (Court 1 = " + state.courts.length + " pts/win, half for ties) → Avg Point Diff → Point % → DUPR. ▲ moved up · ▼ moved down · ● stayed."
+      : "Tiebreak order: Win % (ties = ½ win) → Avg Point Diff → Point % → DUPR (KPC default). ▲ moved up · ▼ moved down · ● stayed.";
 
     $("standingsBody").innerHTML = rows.map((r, i) => {
       const m = r.metrics;
+      const rec = anyTies ? (m.wins + "–" + m.losses + "–" + m.ties) : (m.wins + "–" + m.losses);
       const pct = m.played > 0 ? Math.round(m.winPct * 100) + "%" : "—";
       const avgDiff = m.played > 0 ? (m.avgDiff >= 0 ? "+" : "") + m.avgDiff.toFixed(1) : "—";
       const ptPct = (m.pf + m.pa) > 0 ? Math.round(m.ptPct * 100) + "%" : "—";
       const wtd = m.played > 0 ? m.wtdAvg.toFixed(2) : "—";
       return '<tr class="' + (r.court ? "" : "row-out") + '"><td>' + (i + 1) + '</td><td>' + esc(r.player.name) + '</td>' +
         '<td class="num">' + r.player.dupr.toFixed(2) + '</td>' +
-        '<td class="num">' + m.wins + '–' + m.losses + '</td>' +
+        '<td class="num">' + rec + '</td>' +
         '<td class="num"><strong>' + pct + '</strong></td>' +
         '<td class="num">' + avgDiff + '</td>' +
         '<td class="num">' + ptPct + '</td>' +
@@ -3500,8 +3518,9 @@ if (typeof document !== "undefined") {
     $("tvStandingsTitle").textContent = "Live Standings (" + (mode === "weighted" ? "Court-Weighted Avg" : "Win %") + ")";
     $("tvStandingsList").innerHTML = rows.slice(0, 16).map((r, i) => {
       const m = r.metrics;
+      const rec = m.ties > 0 ? (m.wins + "–" + m.losses + "–" + m.ties) : (m.wins + "–" + m.losses);
       const metric = mode === "weighted" ? m.wtdAvg.toFixed(2) + " wtd" : Math.round(m.winPct * 100) + "%";
-      return '<div class="tv-st-row"><span>' + (i + 1) + '. ' + esc(r.player.name) + '</span><span>' + m.wins + '–' + m.losses + ' · ' + metric + '</span></div>';
+      return '<div class="tv-st-row"><span>' + (i + 1) + '. ' + esc(r.player.name) + '</span><span>' + rec + ' · ' + metric + '</span></div>';
     }).join("");
   }
 
@@ -3587,7 +3606,7 @@ if (typeof document !== "undefined") {
           (game.sit !== null ? ' <span class="sit">(rest: ' + esc(state.players[game.sit].name) + ')</span>' : '') +
           '</span>' +
           '<span class="game-controls">' +
-          '<span id="tie-' + key + '" class="tie-flag hidden">Tied</span>' +
+          '<span id="tie-' + key + '" class="tie-flag hidden">Tie</span>' +
           '<input class="score" id="score-' + key + '-a" type="number" min="0" inputmode="numeric" placeholder="' + (ro ? "—" : "0") + '" ' + (isDnp ? "disabled " : "") + roAttr + 'value="' + esc(String(draftScores[key + "-a"] ?? "")) + '">' +
           '<input class="score" id="score-' + key + '-b" type="number" min="0" inputmode="numeric" placeholder="' + (ro ? "—" : "0") + '" ' + (isDnp ? "disabled " : "") + roAttr + 'value="' + esc(String(draftScores[key + "-b"] ?? "")) + '">' +
           '<button type="button" class="dnp-btn' + (isDnp ? " on" : "") + '" data-dnp="' + key + '" title="Mark Did Not Play">DNP</button>' +
@@ -3595,8 +3614,8 @@ if (typeof document !== "undefined") {
       }).join("");
 
       const modeDesc = (members.length === 5 && state.games[c].length === 3)
-        ? "3 random mini-games · win by 1"
-        : state.games[c].length + " mini-games · win by 1 · everyone partners everyone";
+        ? "3 random mini-games · ties allowed"
+        : state.games[c].length + " mini-games · everyone partners everyone · ties allowed";
       return '<div class="card"><div class="court-head"><span class="name">Court ' + (c + 1) +
         '</span><span style="display:flex;align-items:center;gap:.45rem;"><span class="tag">' + tag + '</span>' +
         '<button type="button" class="ghost-btn" id="shuffle-' + c + '" data-shuffle="' + c + '" ' + (hasScores ? "disabled " : "") + 'style="padding:.22rem .55rem;font-size:.78rem;" title="Shuffle random matchups before entering scores">🔀 Shuffle</button></span></div>' +
