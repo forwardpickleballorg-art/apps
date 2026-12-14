@@ -1354,9 +1354,8 @@ if (typeof window !== "undefined") window.RiverCore = RiverCore;
    LIVE SYNC CONFIG & PURE UTILITIES (exposed as window.RiverSyncUtils)
    ============================================================================ */
 const LIVE_SYNC_CONFIG = {
-  // Paste your Firebase Realtime Database URL here to enable 1-tap Live Sync for all club players
-  // Example: "https://forward-pickleball-river-default-rtdb.firebaseio.com"
-  databaseURL: ""
+  // Club Firebase Realtime Database URL — enables 1-tap Live Sync for all players & court captains
+  databaseURL: "https://kanata-river-court-default-rtdb.firebaseio.com"
 };
 
 const RiverSyncUtils = (() => {
