@@ -2147,7 +2147,7 @@ if (typeof document !== "undefined") {
     $("seedPreview").classList.remove("hidden");
     const courts = courtsFromSeed();
     $("seedCourts").innerHTML = courts.map((members, c) => {
-      const tag = courts.length === 1 ? "Single court" : c === 0 ? "Top court" : c === courts.length - 1 ? "Bottom court" : "";
+      const tag = courts.length === 1 ? "Single court" : "";
       const rows = members.map(id => {
         const p = pendingPlayers[id];
         const idx = seedOrder.indexOf(id);
@@ -3502,9 +3502,11 @@ if (typeof document !== "undefined") {
       const box = $("court-rank-" + c);
       if (!box) return;
       if (pv.scoredCount === 0 && !(C > 1 && promoMode === "manual")) {
-        box.innerHTML = '<span style="color:var(--muted);">Round live rank preview appears as mini-game scores are entered.</span>';
+        box.classList.add("hidden");
+        box.innerHTML = "";
         return;
       }
+      box.classList.remove("hidden");
       const isManual = C > 1 && promoMode === "manual" && !ro;
       const hintHtml = isManual
         ? (() => {
@@ -3691,7 +3693,7 @@ if (typeof document !== "undefined") {
     }
 
     $("courts").innerHTML = state.courts.map((members, c) => {
-      const tag = C === 1 ? "Single court" : c === 0 ? "Top court" : c === C - 1 ? "Bottom court" : "";
+      const tag = C === 1 ? "Single court" : "";
       const hasScores = courtHasScores(c);
       const sitItems = [];
       const gamesHtml = state.games[c].map((game, g) => {
