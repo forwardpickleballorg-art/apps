@@ -884,6 +884,53 @@ const RiverCore = (() => {
     return (randomize && extra > 0 && c > 1) ? shuffleArray(sizes, rng) : sizes;
   }
 
+  /* Choose which court(s) take the extra (5th) player(s) next round to keep total sit-outs
+     as fair as possible across all players, instead of leaving the same court with 5 players all session. */
+  function chooseFairCourtSizes(linearOrder, numCourts, players, prevSizes = [], games5 = 3, rng = Math.random) {
+    const n = linearOrder.length;
+    const c = resolveCourtCount(n, numCourts === undefined ? "auto" : numCourts);
+    if (!c) return null;
+    const base = Math.floor(n / c);
+    const extra = n % c;
+    if (extra === 0 || c <= 1) return Array(c).fill(base);
+
+    const splits = [];
+    (function gen(idx, left, cur) {
+      if (idx === c) { if (left === 0) splits.push(cur.slice()); return; }
+      if (left > 0) { cur.push(base + 1); gen(idx + 1, left - 1, cur); cur.pop(); }
+      if (c - idx > left) { cur.push(base); gen(idx + 1, left, cur); cur.pop(); }
+    })(0, extra, []);
+
+    const sitCount = games5 === 5 ? 5 : 3;
+    const maxSit = Math.max(0, ...linearOrder.map(id => (players && players[id] && players[id].sitOuts) || 0));
+    let best = splits[0];
+    let bestScore = Infinity;
+
+    for (const sp of splits) {
+      let pos = 0;
+      let score = 0;
+      for (let ci = 0; ci < c; ci++) {
+        const slice = linearOrder.slice(pos, pos + sp[ci]);
+        pos += sp[ci];
+        if (sp[ci] === 5) {
+          const sits = slice.map(id => (players && players[id] && players[id].sitOuts) || 0);
+          const sumSits = sits.reduce((a, b) => a + b, 0);
+          const sortedSits = sits.slice().sort((a, b) => a - b);
+          const nextSitSum = sortedSits.slice(0, sitCount).reduce((a, b) => a + b, 0);
+          const maxPen = sortedSits.slice(0, sitCount).filter(v => v >= maxSit && maxSit > 0).length * 4;
+          const repeatPen = prevSizes[ci] === 5 ? 0.5 : 0;
+          score += nextSitSum * 10 + sumSits + maxPen + repeatPen;
+        }
+      }
+      score += rng() * 0.01;
+      if (score < bestScore) {
+        bestScore = score;
+        best = sp;
+      }
+    }
+    return best;
+  }
+
   function shuffleArray(arr, rng = Math.random) {
     const out = arr.slice();
     for (let i = out.length - 1; i > 0; i--) {
@@ -1349,32 +1396,35 @@ const RiverCore = (() => {
         const top = order.slice(0, K);
         const bottom = order.slice(order.length - K);
         const middle = order.slice(K, order.length - K);
-        let members = [...middle];
+        let members = [];
         if (c === 0) {
-          members = [...top, ...middle];
+          members = members.concat(top);
         } else {
           const fromAbove = ranked[c - 1].slice(ranked[c - 1].length - K);
           members = members.concat(fromAbove);
           fromAbove.forEach(id => { P[id].lastMove = "down"; });
           summary.push("▼ " + fromAbove.map(id => P[id].name).join(", ") + " → Court " + (c + 1));
         }
-        if (c === C - 1) {
-          members = members.concat(bottom);
-        } else {
+        if (c < C - 1) {
           const fromBelow = ranked[c + 1].slice(0, K);
           members = members.concat(fromBelow);
           fromBelow.forEach(id => { P[id].lastMove = "up"; });
           summary.push("▲ " + fromBelow.map(id => P[id].name).join(", ") + " → Court " + (c + 1));
         }
+        members = members.concat(middle);
+        if (c === C - 1) {
+          members = members.concat(bottom);
+        }
         return members;
       });
     }
 
-    // 6. Apply between-round roster changes if any
-    let finalCourts = promotedCourts;
+    // 6. Apply between-round roster changes & fair 5-player court rotation
+    const prevSizes = state.courts.map(m => m.length);
+    let courtBuckets = promotedCourts;
     if (hasRosterChange) {
       let nextId = Math.max(-1, ...Object.keys(P).map(Number)) + 1;
-      const courtBuckets = promotedCourts.map(m => m.filter(id => !outSet.has(id)));
+      courtBuckets = promotedCourts.map(m => m.filter(id => !outSet.has(id)));
       outSet.forEach(id => {
         if (P[id]) {
           P[id].active = false;
@@ -1398,14 +1448,30 @@ const RiverCore = (() => {
         courtBuckets[targetIdx].push(id);
         summary.push("➕ " + entry.name + " joined on Court " + (targetIdx + 1));
       });
+    }
 
+    let finalCourts = courtBuckets;
+    const targetCourtsCount = hasRosterChange ? resolveCourtCount(nextTotal, "auto") : C;
+    const shouldRebalanceForFairness = hasRosterChange || (
+      promoMode !== "manual" && targetCourtsCount > 1 && (nextTotal % targetCourtsCount !== 0)
+    );
+    if (shouldRebalanceForFairness && targetCourtsCount) {
       const linearOrder = courtBuckets.flat();
-      finalCourts = [];
-      let at = 0;
-      nextSizes.forEach(sz => {
-        finalCourts.push(linearOrder.slice(at, at + sz));
-        at += sz;
-      });
+      const fairSizes = chooseFairCourtSizes(linearOrder, targetCourtsCount, P, prevSizes, next.settings.games5 || 3, rng);
+      if (fairSizes) {
+        finalCourts = [];
+        let at = 0;
+        fairSizes.forEach(sz => {
+          finalCourts.push(linearOrder.slice(at, at + sz));
+          at += sz;
+        });
+        if (!hasRosterChange && fairSizes.join("+") !== prevSizes.join("+")) {
+          const fiveCourts = fairSizes.map((sz, idx) => sz === 5 ? (idx + 1) : null).filter(Boolean);
+          if (fiveCourts.length) {
+            summary.push("⚖️ 5-player court rotated to Court " + fiveCourts.join(" & ") + " for fair sit-outs");
+          }
+        }
+      }
     }
 
     next.courts = finalCourts;
@@ -1523,6 +1589,7 @@ const RiverCore = (() => {
     PATTERNS,
     resolveCourtCount,
     courtSizes,
+    chooseFairCourtSizes,
     shuffleArray,
     makeCourtGames,
     makeGames,
