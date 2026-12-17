@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="St. Gabriel Clinic">
+<meta name="theme-color" content="#0A111A" id="themeColorMeta">
+<meta property="og:type" content="website">
+<meta property="og:title" content="St. Gabriel Pickleball Coaching Clinic — Forward Pickleball">
+<meta property="og:description" content="45-minute small-group pickleball coaching sessions (1–4 players) at St. Gabriel School, Kanata. Pick a time slot and register online.">
+<meta property="og:url" content="https://forwardpickleball.org/apps/clinic/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3CradialGradient id='pb3d' cx='35%25' cy='30%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%23F2FF8A'/%3E%3Cstop offset='55%25' stop-color='%23D9EA4E'/%3E%3Cstop offset='100%25' stop-color='%238FA820'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='12' cy='12' r='10.6' fill='url(%23pb3d)'/%3E%3Cellipse cx='12' cy='5.6' rx='1.55' ry='1.05' fill='%23183249'/%3E%3Cellipse cx='6.7' cy='9.2' rx='1.2' ry='1.55' transform='rotate(-20 6.7 9.2)' fill='%23183249'/%3E%3Cellipse cx='17.3' cy='9.2' rx='1.2' ry='1.55' transform='rotate(20 17.3 9.2)' fill='%23183249'/%3E%3Ccircle cx='12' cy='11.8' r='1.65' fill='%23183249'/%3E%3Cellipse cx='7.2' cy='15.4' rx='1.25' ry='1.4' transform='rotate(22 7.2 15.4)' fill='%23183249'/%3E%3Cellipse cx='16.8' cy='15.4' rx='1.25' ry='1.4' transform='rotate(-22 16.8 15.4)' fill='%23183249'/%3E%3Cellipse cx='12' cy='18.3' rx='1.5' ry='1.0' fill='%23183249'/%3E%3C/svg%3E">
+<title>St. Gabriel Pickleball Coaching Clinic — Forward Pickleball</title>
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem("fp-clinic-theme-v1") === "soft" ? "soft" : "dark";
+    document.documentElement.dataset.theme = t;
+    var m = document.getElementById("themeColorMeta");
+    if (m) m.setAttribute("content", t === "soft" ? "#1B3650" : "#0A111A");
+  } catch (e) {}
+})();
+</script>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0D1520;
+    --card: #152232;
+    --surface: #1B2C40;
+    --surface-2: #22364D;
+    --input-bg: #0F1A28;
+    --border: #26394E;
+    --input-border: #344C66;
+    --ink: #E6EDF5;
+    --heading: #F1F6FA;
+    --muted: #93A7BC;
+    --header-bg: #0A111A;
+    --header-text: #EAF0F6;
+    --header-sub: #9FB3C8;
+    --court: #285C8A;
+    --kitchen: #3F8C63;
+    --kitchen-soft: #173327;
+    --kitchen-border: #2E6248;
+    --sit-fg: #9BE6BC;
+    --ball: #D9EA4E;
+    --ball-ink: #102030;
+    --danger: #F07C67;
+    --danger-soft: #3A1D1B;
+    --danger-border: #6D342E;
+    --warn: #F0B45B;
+    --warn-soft: #332714;
+    --warn-border: #664D22;
+    --link: #7EC0F5;
+    --backdrop: rgba(4, 10, 18, .72);
+  }
+  html[data-theme="soft"] {
+    color-scheme: light;
+    --bg: #DDE3DA;
+    --card: #E8EDE5;
+    --surface: #DCE3D9;
+    --surface-2: #D0D9CC;
+    --input-bg: #E4EAE1;
+    --border: #C1CBBB;
+    --input-border: #A9B6A3;
+    --ink: #1B2632;
+    --heading: #142F48;
+    --muted: #4A5866;
+    --header-bg: #1B3650;
+    --header-text: #EDF2EC;
+    --header-sub: #C8D6E2;
+    --court: #1D4466;
+    --kitchen: #397554;
+    --kitchen-soft: #D4E4D9;
+    --kitchen-border: #9FC5AE;
+    --sit-fg: #235339;
+    --ball: #D9EA4E;
+    --ball-ink: #142F48;
+    --danger: #A83B26;
+    --danger-soft: #ECD6D0;
+    --danger-border: #D4A89E;
+    --warn: #8B5211;
+    --warn-soft: #EDE2CC;
+    --warn-border: #D4BC93;
+    --link: #1D4466;
+    --backdrop: rgba(20, 47, 72, .55);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 1rem; line-height: 1.5;
+  }
+  header {
+    background: var(--header-bg); color: var(--header-text);
+    border-bottom: 1px solid var(--border);
+    padding: 1.25rem 1rem 1rem; text-align: center;
+  }
+  header h1 {
+    margin: 0 0 .25rem; font-size: 1.55rem;
+    display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  }
+  .pb-icon { width: 1.05em; height: 1.05em; vertical-align: -0.16em; flex-shrink: 0; }
+  header p { margin: 0; color: var(--header-sub); font-size: .92rem; }
+  .header-controls {
+    display: flex; align-items: center; justify-content: center; gap: .5rem;
+    margin-top: .7rem; flex-wrap: wrap;
+  }
+  .theme-switch {
+    display: inline-flex; align-items: center; gap: .2rem;
+    padding: .18rem; border-radius: 999px;
+    background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .16);
+  }
+  .theme-switch button {
+    background: transparent; color: var(--header-sub);
+    padding: .24rem .68rem; font-size: .78rem; font-weight: 700; border-radius: 999px;
+  }
+  .theme-switch button.on { background: rgba(255, 255, 255, .2); color: #fff; }
+  .hdr-btn {
+    background: rgba(255, 255, 255, .12); color: #fff; border: 1px solid rgba(255, 255, 255, .2);
+    padding: .28rem .72rem; font-size: .78rem; font-weight: 700; border-radius: 999px;
+  }
+  .hdr-btn.active { background: var(--ball); color: var(--ball-ink); border-color: var(--ball); }
+
+  main { max-width: 52rem; margin: 0 auto; padding: 1.15rem 1rem 3rem; }
+  h2 {
+    color: var(--heading); font-size: 1.15rem; margin: 1.35rem 0 .6rem;
+    display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: .8rem; padding: 1rem; margin-bottom: .9rem;
+  }
+  .info-strip {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .55rem;
+    margin-bottom: 1rem;
+  }
+  .info-box {
+    background: var(--card); border: 1px solid var(--border); border-radius: .7rem;
+    padding: .65rem .8rem;
+  }
+  .info-box .lbl { font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
+  .info-box .val { font-size: .95rem; font-weight: 700; color: var(--heading); margin-top: .1rem; }
+
+  .status-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap;
+    background: var(--surface); border: 1px solid var(--border); border-radius: .65rem;
+    padding: .5rem .8rem; margin-bottom: 1rem; font-size: .84rem;
+  }
+  .dot { display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; margin-right: .35rem; vertical-align: middle; }
+  .dot.live { background: #4ADE80; box-shadow: 0 0 0 3px rgba(74, 222, 128, .22); }
+  .dot.demo { background: #FBBF24; box-shadow: 0 0 0 3px rgba(251, 191, 36, .22); }
+
+  .date-heading {
+    font-size: .9rem; font-weight: 800; color: var(--sit-fg); text-transform: uppercase;
+    letter-spacing: .06em; margin: 1.2rem 0 .5rem; display: flex; align-items: center; gap: .45rem;
+  }
+  .slot-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: .8rem;
+    padding: .95rem 1rem; margin-bottom: .75rem;
+    display: flex; flex-direction: column; gap: .55rem;
+  }
+  .slot-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .6rem; flex-wrap: wrap; }
+  .slot-time { font-size: 1.08rem; font-weight: 800; color: var(--heading); }
+  .slot-topic { font-size: .94rem; color: var(--ink); font-weight: 600; margin-top: .1rem; }
+  .slot-meta { font-size: .84rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: .45rem .85rem; }
+  .pill {
+    display: inline-flex; align-items: center; gap: .3rem;
+    padding: .18rem .6rem; border-radius: 999px; font-size: .78rem; font-weight: 700; white-space: nowrap;
+  }
+  .pill.open { background: var(--kitchen-soft); color: var(--sit-fg); border: 1px solid var(--kitchen-border); }
+  .pill.low { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn-border); }
+  .pill.full { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-border); }
+
+  .booked-list {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .35rem;
+    font-size: .82rem; color: var(--muted);
+  }
+  .booked-chip {
+    background: var(--surface); border: 1px solid var(--border); color: var(--ink);
+    border-radius: 999px; padding: .12rem .55rem; font-weight: 600;
+  }
+  .slot-actions { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-top: .15rem; }
+
+  button {
+    font-size: .92rem; font-weight: 700; border: 0; border-radius: .55rem;
+    padding: .56rem .95rem; cursor: pointer; font-family: inherit;
+  }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .primary { background: var(--kitchen); color: #fff; }
+  .secondary { background: var(--surface-2); color: var(--heading); }
+  .ghost-btn { background: transparent; border: 1px solid var(--border); color: var(--heading); padding: .42rem .75rem; font-size: .84rem; }
+  .danger-btn { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-border); }
+  .sm-btn { padding: .36rem .68rem; font-size: .8rem; }
+
+  input, select, textarea {
+    font-size: .96rem; padding: .5rem .65rem; border: 1px solid var(--input-border);
+    border-radius: .5rem; background: var(--input-bg); color: var(--ink); font-family: inherit;
+    width: 100%;
+  }
+  .field { margin-bottom: .75rem; }
+  .field label { display: block; font-size: .84rem; font-weight: 700; color: var(--heading); margin-bottom: .25rem; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .65rem; }
+  .row { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .row > button { flex: 1; min-width: 8rem; }
+
+  .coach-panel {
+    background: var(--card); border: 2px solid var(--kitchen-border); border-radius: .85rem;
+    padding: 1rem; margin-bottom: 1.15rem;
+  }
+  .coach-roster-row {
+    display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap;
+    padding: .45rem .6rem; border-radius: .5rem; background: var(--surface); border: 1px solid var(--border);
+    margin-top: .4rem; font-size: .86rem;
+  }
+  .coach-roster-row.waitlist { border-color: var(--warn-border); background: var(--warn-soft); }
+  .paid-tag { font-size: .74rem; font-weight: 700; padding: .1rem .45rem; border-radius: 999px; }
+  .paid-tag.yes { background: var(--kitchen-soft); color: var(--sit-fg); }
+  .paid-tag.no { background: var(--surface-2); color: var(--muted); }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: var(--backdrop);
+    display: flex; align-items: center; justify-content: center; padding: 1rem; z-index: 100;
+  }
+  .modal {
+    background: var(--card); border: 1px solid var(--border); border-radius: .85rem;
+    padding: 1.15rem; max-width: 30rem; width: 100%; max-height: 92vh; overflow-y: auto;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .38);
+  }
+  .modal h3 { margin: 0 0 .35rem; color: var(--heading); }
+  .note { color: var(--muted); font-size: .86rem; margin: .25rem 0; }
+  .error { color: var(--danger); font-weight: 700; font-size: .88rem; margin: .45rem 0; }
+  .hidden { display: none !important; }
+  .toast {
+    position: fixed; bottom: 1.2rem; left: 50%; transform: translateX(-50%);
+    background: var(--header-bg); color: #fff; border: 1px solid var(--border);
+    padding: .58rem 1.05rem; border-radius: 999px; font-size: .88rem; font-weight: 600;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .38); z-index: 300; max-width: calc(100vw - 2rem); text-align: center;
+  }
+  footer { text-align: center; color: var(--muted); font-size: .84rem; padding: 0 1rem 2rem; }
+  footer a { color: var(--link); }
+</style>
+</head>
+<body>
+<header>
+  <h1>
+    <svg class="pb-icon" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="pb3d-hdr" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#F2FF8A"/><stop offset="55%" stop-color="#D9EA4E"/><stop offset="100%" stop-color="#8FA820"/></radialGradient></defs><circle cx="12" cy="12" r="10.6" fill="url(#pb3d-hdr)"/><ellipse cx="12" cy="5.6" rx="1.55" ry="1.05" fill="#183249"/><ellipse cx="6.7" cy="9.2" rx="1.2" ry="1.55" transform="rotate(-20 6.7 9.2)" fill="#183249"/><ellipse cx="17.3" cy="9.2" rx="1.2" ry="1.55" transform="rotate(20 17.3 9.2)" fill="#183249"/><circle cx="12" cy="11.8" r="1.65" fill="#183249"/><ellipse cx="7.2" cy="15.4" rx="1.25" ry="1.4" transform="rotate(22 7.2 15.4)" fill="#183249"/><ellipse cx="16.8" cy="15.4" rx="1.25" ry="1.4" transform="rotate(-22 16.8 15.4)" fill="#183249"/><ellipse cx="12" cy="18.3" rx="1.5" ry="1.0" fill="#183249"/></svg>
+    <span id="hdrTitle">St. Gabriel Pickleball Clinic</span>
+  </h1>
+  <p id="hdrSubtitle">45-min small-group coaching · 1–4 players per session · St. Gabriel School, Kanata</p>
+  <div class="header-controls">
+    <div class="theme-switch" role="group" aria-label="Display theme">
+      <button type="button" id="themeDarkBtn" class="on" aria-pressed="true">🌙 Dark</button>
+      <button type="button" id="themeSoftBtn" aria-pressed="false">🌤 Soft</button>
+    </div>
+    <button type="button" id="coachModeBtn" class="hdr-btn">🔐 Coach Mode</button>
+  </div>
+</header>
+
+<main>
+  <!-- Clinic Info Strip -->
+  <div class="info-strip">
+    <div class="info-box">
+      <div class="lbl">Location</div>
+      <div class="val" id="infoLocation">St. Gabriel School · Kanata</div>
+    </div>
+    <div class="info-box">
+      <div class="lbl">Session Length</div>
+      <div class="val">45 minutes · 1–4 players</div>
+    </div>
+    <div class="info-box">
+      <div class="lbl">Registration</div>
+      <div class="val">Pick a slot · Instant spot hold</div>
+    </div>
+  </div>
+
+  <!-- Live Firebase Status -->
+  <div class="status-bar">
+    <span id="syncStatusText"><span class="dot demo"></span>Connecting to Firebase…</span>
+    <div style="display:flex;gap:.4rem;flex-wrap:wrap;">
+      <button type="button" id="copyLinkBtn" class="ghost-btn sm-btn">🔗 Copy Share Link</button>
+    </div>
+  </div>
+
+  <!-- Coach Admin Panel (Hidden until PIN unlocked) -->
+  <section id="coachPanel" class="coach-panel hidden">
+    <h2 style="margin-top:0;">
+      <span>👑 Coach Dashboard</span>
+      <div style="display:flex;gap:.4rem;flex-wrap:wrap;">
+        <button type="button" id="copyFbPostBtn" class="secondary sm-btn">📋 Copy Facebook Post</button>
+        <button type="button" id="exportCsvBtn" class="secondary sm-btn">⬇ Export CSV</button>
+        <button type="button" id="copyRulesBtn" class="ghost-btn sm-btn">🔑 Firebase Rules</button>
+        <button type="button" id="lockCoachBtn" class="ghost-btn sm-btn">🔒 Lock</button>
+      </div>
+    </h2>
+
+    <div id="rulesNotice" class="note hidden" style="background:var(--warn-soft);border:1px solid var(--warn-border);color:var(--ink);padding:.6rem .75rem;border-radius:.55rem;margin-bottom:.8rem;">
+      <strong>Firebase note:</strong> Your database hasn't enabled <code>/clinics</code> rules yet, so changes are currently saved on this device as a draft preview. Click <strong>🔑 Firebase Rules</strong> above and paste into Firebase Console → Realtime Database → Rules to enable live multi-player sign-ups.
+    </div>
+
+    <div class="card" style="background:var(--surface);margin-bottom:.85rem;">
+      <strong style="color:var(--heading);display:block;margin-bottom:.55rem;">+ Add 45-Minute Clinic Session</strong>
+      <div class="grid-2">
+        <div class="field">
+          <label for="newDate">Date</label>
+          <input type="date" id="newDate">
+        </div>
+        <div class="field">
+          <label for="newTime">Start Time (45 min)</label>
+          <input type="time" id="newTime" value="18:00">
+        </div>
+        <div class="field">
+          <label for="newMax">Max Players (1–4)</label>
+          <select id="newMax">
+            <option value="1">1 player (Private)</option>
+            <option value="2">Up to 2 players</option>
+            <option value="3">Up to 3 players</option>
+            <option value="4" selected>Up to 4 players</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="newLevel">Skill Level</label>
+          <input type="text" id="newLevel" value="All Levels (2.5–4.0)" placeholder="e.g. 3.0–3.5">
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="newTopic">Clinic Focus / Topic</label>
+          <input type="text" id="newTopic" value="3rd Shot Drop &amp; Kitchen Play" placeholder="e.g. Serves, Returns &amp; Dinks">
+        </div>
+        <div class="field">
+          <label for="newPrice">Fee / Pricing Note</label>
+          <input type="text" id="newPrice" value="$25/player (or $70 private)" placeholder="Optional pricing note">
+        </div>
+      </div>
+      <div class="row">
+        <button type="button" id="addSlotBtn" class="primary">+ Add Single 45m Slot</button>
+        <button type="button" id="addEveningBtn" class="secondary">+ Add 3 Evening Slots (6:00 / 6:50 / 7:40)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- My Registrations (saved on this phone) -->
+  <section id="myBookingsSection" class="card hidden" style="border-left:4px solid var(--kitchen);">
+    <h2 style="margin-top:0;font-size:1rem;">✅ Your Registered Sessions</h2>
+    <div id="myBookingsList"></div>
+  </section>
+
+  <!-- Public Clinic Schedule -->
+  <h2>
+    <span>Upcoming 45-Min Sessions</span>
+    <span id="totalSlotsBadge" class="pill open">0 sessions</span>
+  </h2>
+  <div id="slotsContainer"></div>
+</main>
+
+<!-- Register Modal -->
+<div id="regModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="regModalTitle">
+  <div class="modal">
+    <h3 id="regModalTitle">Register for Clinic</h3>
+    <p id="regSlotSummary" class="note" style="margin-bottom:.75rem;"></p>
+    <div class="field">
+      <label for="regName">Your Name *</label>
+      <input type="text" id="regName" placeholder="First name (and last initial)" maxlength="60" autocomplete="name">
+    </div>
+    <div class="field">
+      <label for="regContact">Phone or Email * <span class="note" style="font-weight:400;">(private — coach only)</span></label>
+      <input type="text" id="regContact" placeholder="e.g. 613-555-0123 or name@email.com" maxlength="80">
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="regPlayers">How many players?</label>
+        <select id="regPlayers"></select>
+      </div>
+      <div class="field">
+        <label for="regLevel">Approx. Level / DUPR</label>
+        <select id="regLevel">
+          <option value="Beginner (2.0–2.5)">Beginner (2.0–2.5)</option>
+          <option value="Novice (2.5–3.0)">Novice (2.5–3.0)</option>
+          <option value="Intermediate (3.0–3.5)" selected>Intermediate (3.0–3.5)</option>
+          <option value="Upper Int. (3.5–4.0)">Upper Int. (3.5–4.0)</option>
+          <option value="Advanced (4.0+)">Advanced (4.0+)</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="regNotes">Note for Coach (optional)</label>
+      <input type="text" id="regNotes" placeholder="e.g. Partner's name, or skills you want to work on" maxlength="140">
+    </div>
+    <p id="regError" class="error hidden"></p>
+    <div class="row">
+      <button type="button" id="regCancelBtn" class="secondary">Cancel</button>
+      <button type="button" id="regConfirmBtn" class="primary">Confirm Registration</button>
+    </div>
+  </div>
+</div>
+
+<!-- Coach PIN Modal -->
+<div id="pinModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+  <div class="modal">
+    <h3 id="pinModalTitle">🔐 Coach Dashboard</h3>
+    <p class="note">Enter the Coach PIN to add/remove 45-minute clinic slots, view contact details, mark payments, or copy a Facebook post.</p>
+    <div class="field">
+      <label for="coachPinInput">Coach PIN</label>
+      <input type="password" id="coachPinInput" inputmode="numeric" placeholder="Enter PIN (default 1234)" autocomplete="off">
+    </div>
+    <p id="pinError" class="error hidden"></p>
+    <div class="row">
+      <button type="button" id="pinCancelBtn" class="secondary">Cancel</button>
+      <button type="button" id="pinConfirmBtn" class="primary">Unlock</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<footer>
+  Forward Pickleball · St. Gabriel School, Kanata · <a href="../">All Apps</a>
+</footer>
+
+<script>
+(() => {
+  const CLINIC_CONFIG = {
+    databaseURL: "https://kanata-river-court-default-rtdb.firebaseio.com",
+    clinicId: "st-gabriel-2027",
+    coachPin: "1234",
+    shareUrl: "https://forwardpickleball.org/apps/clinic/"
+  };
+
+  const LOCAL_SLOTS_KEY = "fp-clinic-slots-v1";
+  const LOCAL_REGS_KEY = "fp-clinic-regs-v1";
+  const MY_REGS_KEY = "fp-clinic-my-regs-v1";
+  const THEME_KEY = "fp-clinic-theme-v1";
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+
+  // Default late-March draft slots at St. Gabriel School, Kanata
+  const DEFAULT_SLOTS = {
+    "slot-mar25-1800": {
+      id: "slot-mar25-1800",
+      date: "2027-03-25",
+      startTime: "18:00",
+      durationMin: 45,
+      maxPlayers: 4,
+      topic: "3rd Shot Drop & Kitchen Reset",
+      level: "3.0–3.5",
+      price: "$25/player · Private $70",
+      location: "St. Gabriel School, Kanata"
+    },
+    "slot-mar25-1850": {
+      id: "slot-mar25-1850",
+      date: "2027-03-25",
+      startTime: "18:50",
+      durationMin: 45,
+      maxPlayers: 4,
+      topic: "Dinking Strategy & Volley Defense",
+      level: "3.5+",
+      price: "$25/player · Private $70",
+      location: "St. Gabriel School, Kanata"
+    },
+    "slot-mar25-1940": {
+      id: "slot-mar25-1940",
+      date: "2027-03-25",
+      startTime: "19:40",
+      durationMin: 45,
+      maxPlayers: 3,
+      topic: "Small-Group Custom Focus (1–3 players)",
+      level: "All Levels",
+      price: "1p $65 · 2p $35 ea · 3p $25 ea",
+      location: "St. Gabriel School, Kanata"
+    },
+    "slot-mar28-1000": {
+      id: "slot-mar28-1000",
+      date: "2027-03-28",
+      startTime: "10:00",
+      durationMin: 45,
+      maxPlayers: 4,
+      topic: "Serve, Return & Transition Footwork",
+      level: "2.5–3.5",
+      price: "$25/player · Private $70",
+      location: "St. Gabriel School, Kanata"
+    },
+    "slot-mar28-1050": {
+      id: "slot-mar28-1050",
+      date: "2027-03-28",
+      startTime: "10:50",
+      durationMin: 45,
+      maxPlayers: 4,
+      topic: "Doubles Positioning & Attacking",
+      level: "3.0–4.0",
+      price: "$25/player · Private $70",
+      location: "St. Gabriel School, Kanata"
+    }
+  };
+
+  let slotsMap = {};
+  let regsMap = {};
+  let myRegIds = [];
+  let isCoach = false;
+  let fbConnected = false;
+  let fbDb = null;
+  let activeModalSlotId = null;
+  let toastTimer = null;
+
+  function showToast(msg, ms = 3200) {
+    const el = $("toast");
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add("hidden"), ms);
+  }
+
+  function applyTheme(theme) {
+    const t = theme === "soft" ? "soft" : "dark";
+    document.documentElement.dataset.theme = t;
+    $("themeColorMeta").setAttribute("content", t === "soft" ? "#1B3650" : "#0A111A");
+    $("themeDarkBtn").classList.toggle("on", t === "dark");
+    $("themeDarkBtn").setAttribute("aria-pressed", String(t === "dark"));
+    $("themeSoftBtn").classList.toggle("on", t === "soft");
+    $("themeSoftBtn").setAttribute("aria-pressed", String(t === "soft"));
+    try { localStorage.setItem(THEME_KEY, t); } catch {}
+  }
+
+  function loadLocalData() {
+    try {
+      const s = localStorage.getItem(LOCAL_SLOTS_KEY);
+      const r = localStorage.getItem(LOCAL_REGS_KEY);
+      const m = localStorage.getItem(MY_REGS_KEY);
+      slotsMap = s ? JSON.parse(s) : JSON.parse(JSON.stringify(DEFAULT_SLOTS));
+      regsMap = r ? JSON.parse(r) : {};
+      myRegIds = m ? JSON.parse(m) : [];
+    } catch {
+      slotsMap = JSON.parse(JSON.stringify(DEFAULT_SLOTS));
+      regsMap = {};
+      myRegIds = [];
+    }
+  }
+
+  function saveLocalData() {
+    try {
+      localStorage.setItem(LOCAL_SLOTS_KEY, JSON.stringify(slotsMap));
+      localStorage.setItem(LOCAL_REGS_KEY, JSON.stringify(regsMap));
+      localStorage.setItem(MY_REGS_KEY, JSON.stringify(myRegIds));
+    } catch {}
+  }
+
+  function formatTime12(hhmm) {
+    const [hStr, mStr] = String(hhmm || "18:00").split(":");
+    const h = parseInt(hStr, 10) || 0;
+    const m = parseInt(mStr, 10) || 0;
+    const suffix = h >= 12 ? "PM" : "AM";
+    const h12 = (h % 12) || 12;
+    return h12 + ":" + String(m).padStart(2, "0") + " " + suffix;
+  }
+
+  function addMinutes(hhmm, mins) {
+    const [hStr, mStr] = String(hhmm || "18:00").split(":");
+    const total = ((parseInt(hStr, 10) || 0) * 60 + (parseInt(mStr, 10) || 0) + mins) % 1440;
+    return String(Math.floor(total / 60)).padStart(2, "0") + ":" + String(total % 60).padStart(2, "0");
+  }
+
+  function formatDateHeading(isoDate) {
+    try {
+      const [y, m, d] = isoDate.split("-").map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.toLocaleDateString("en-CA", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+    } catch {
+      return isoDate;
+    }
+  }
+
+  function firstNameOnly(fullName) {
+    return String(fullName || "").trim().split(/\s+/)[0] || "Player";
+  }
+
+  function getSlotRegs(slotId) {
+    return Object.values(regsMap || {})
+      .filter(r => r && r.slotId === slotId)
+      .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  }
+
+  function computeSlotOccupancy(slot) {
+    const regs = getSlotRegs(slot.id);
+    const max = Number(slot.maxPlayers) || 4;
+    let confirmedSpots = 0;
+    const confirmed = [];
+    const waitlist = [];
+    regs.forEach(r => {
+      const count = Math.max(1, Math.min(4, Number(r.players) || 1));
+      if (!r.waitlist && confirmedSpots + count <= max) {
+        confirmedSpots += count;
+        confirmed.push(r);
+      } else {
+        waitlist.push(r);
+      }
+    });
+    return { confirmed, waitlist, confirmedSpots, spotsLeft: Math.max(0, max - confirmedSpots), max };
+  }
+
+  function render() {
+    $("coachPanel").classList.toggle("hidden", !isCoach);
+    $("coachModeBtn").classList.toggle("active", isCoach);
+    $("coachModeBtn").textContent = isCoach ? "👑 Coach Mode ON" : "🔐 Coach Mode";
+    $("rulesNotice").classList.toggle("hidden", !isCoach || fbConnected);
+
+    const statusEl = $("syncStatusText");
+    if (fbConnected) {
+      statusEl.innerHTML = '<span class="dot live"></span><strong>Live Sync Active</strong> · Spots update in real time';
+    } else {
+      statusEl.innerHTML = '<span class="dot demo"></span><strong>Draft Preview Mode</strong> · Ready to connect Firebase rules';
+    }
+
+    // My Registrations section
+    const myRegs = myRegIds
+      .map(id => regsMap[id])
+      .filter(r => r && slotsMap[r.slotId]);
+    $("myBookingsSection").classList.toggle("hidden", myRegs.length === 0);
+    $("myBookingsList").innerHTML = myRegs.map(r => {
+      const slot = slotsMap[r.slotId];
+      const occ = computeSlotOccupancy(slot);
+      const isWait = occ.waitlist.some(w => w.id === r.id);
+      const endT = addMinutes(slot.startTime, slot.durationMin || 45);
+      return '<div class="coach-roster-row' + (isWait ? " waitlist" : "") + '">' +
+        '<div><strong>' + esc(formatDateHeading(slot.date)) + '</strong> · ' +
+        esc(formatTime12(slot.startTime)) + '–' + esc(formatTime12(endT)) +
+        '<div class="note" style="margin:0;">' + esc(slot.topic) + ' · ' + esc(r.name) +
+        ' (' + r.players + (r.players === 1 ? ' player' : ' players') + ')' +
+        (isWait ? ' · <strong>Waitlist</strong>' : ' · Confirmed') + '</div></div>' +
+        '<button type="button" class="danger-btn sm-btn" data-cancel-reg="' + esc(r.id) + '">Cancel</button>' +
+      '</div>';
+    }).join("");
+
+    // Group slots by date
+    const sortedSlots = Object.values(slotsMap || {})
+      .filter(Boolean)
+      .sort((a, b) => (a.date + " " + a.startTime).localeCompare(b.date + " " + b.startTime));
+    $("totalSlotsBadge").textContent = sortedSlots.length + (sortedSlots.length === 1 ? " session" : " sessions");
+
+    if (sortedSlots.length === 0) {
+      $("slotsContainer").innerHTML = '<div class="card note">No clinic sessions scheduled yet. Unlock <strong>Coach Mode</strong> above to add 45-minute sessions.</div>';
+      return;
+    }
+
+    const byDate = {};
+    sortedSlots.forEach(s => {
+      if (!byDate[s.date]) byDate[s.date] = [];
+      byDate[s.date].push(s);
+    });
+
+    $("slotsContainer").innerHTML = Object.keys(byDate).sort().map(date => {
+      const cards = byDate[date].map(slot => {
+        const occ = computeSlotOccupancy(slot);
+        const endT = addMinutes(slot.startTime, slot.durationMin || 45);
+        const pillCls = occ.spotsLeft === 0 ? "full" : (occ.spotsLeft === 1 ? "low" : "open");
+        const pillTxt = occ.spotsLeft === 0
+          ? "Full" + (occ.waitlist.length ? " · " + occ.waitlist.length + " waitlist" : "")
+          : occ.spotsLeft + " of " + occ.max + (occ.spotsLeft === 1 ? " spot left" : " spots left");
+
+        const bookedHtml = occ.confirmed.length
+          ? '<div class="booked-list"><span>Registered:</span>' +
+            occ.confirmed.map(r => '<span class="booked-chip">' + esc(firstNameOnly(r.name)) + (r.players > 1 ? ' ×' + r.players : '') + '</span>').join("") +
+            '</div>'
+          : '<div class="booked-list"><span>No registrations yet — be the first to book!</span></div>';
+
+        let coachHtml = "";
+        if (isCoach) {
+          const allRegs = occ.confirmed.concat(occ.waitlist);
+          coachHtml = '<div style="margin-top:.45rem;padding-top:.55rem;border-top:1px dashed var(--border);">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.25rem;">' +
+              '<strong style="font-size:.82rem;color:var(--sit-fg);">Coach Roster (' + occ.confirmedSpots + '/' + occ.max + ' confirmed' + (occ.waitlist.length ? ', ' + occ.waitlist.length + ' waitlist' : '') + ')</strong>' +
+              '<button type="button" class="danger-btn sm-btn" data-delete-slot="' + esc(slot.id) + '">Delete Slot</button>' +
+            '</div>' +
+            (allRegs.length === 0 ? '<div class="note">No sign-ups yet.</div>' : allRegs.map(r => {
+              const isW = occ.waitlist.some(w => w.id === r.id);
+              return '<div class="coach-roster-row' + (isW ? " waitlist" : "") + '">' +
+                '<div><strong>' + esc(r.name) + '</strong> (' + r.players + 'p · ' + esc(r.level || "—") + ')' +
+                (isW ? ' <span class="pill low" style="padding:.05rem .4rem;font-size:.7rem;">Waitlist</span>' : '') +
+                '<div class="note" style="margin:0;">📞 ' + esc(r.contact || "—") + (r.notes ? ' · 📝 ' + esc(r.notes) : '') + '</div></div>' +
+                '<div style="display:flex;gap:.35rem;align-items:center;">' +
+                  '<button type="button" class="ghost-btn sm-btn" data-toggle-paid="' + esc(r.id) + '">' +
+                    (r.paid ? '✅ Paid' : '💲 Mark Paid') +
+                  '</button>' +
+                  '<button type="button" class="danger-btn sm-btn" data-cancel-reg="' + esc(r.id) + '">✕</button>' +
+                '</div>' +
+              '</div>';
+            }).join("")) +
+          '</div>';
+        }
+
+        return '<div class="slot-card">' +
+          '<div class="slot-top">' +
+            '<div>' +
+              '<div class="slot-time">' + esc(formatTime12(slot.startTime)) + ' – ' + esc(formatTime12(endT)) + ' <span class="note" style="font-weight:600;">(' + (slot.durationMin || 45) + ' min)</span></div>' +
+              '<div class="slot-topic">' + esc(slot.topic || "Pickleball Coaching Clinic") + '</div>' +
+            '</div>' +
+            '<span class="pill ' + pillCls + '">' + esc(pillTxt) + '</span>' +
+          '</div>' +
+          '<div class="slot-meta">' +
+            '<span>🎯 ' + esc(slot.level || "All Levels") + '</span>' +
+            '<span>👥 Max ' + occ.max + ' players</span>' +
+            (slot.price ? '<span>💵 ' + esc(slot.price) + '</span>' : '') +
+          '</div>' +
+          bookedHtml +
+          '<div class="slot-actions">' +
+            '<span class="note" style="margin:0;">📍 ' + esc(slot.location || "St. Gabriel School, Kanata") + '</span>' +
+            '<button type="button" class="' + (occ.spotsLeft > 0 ? "primary" : "secondary") + ' sm-btn" data-open-reg="' + esc(slot.id) + '">' +
+              (occ.spotsLeft > 0 ? "Register Now" : "Join Waitlist") +
+            '</button>' +
+          '</div>' +
+          coachHtml +
+        '</div>';
+      }).join("");
+
+      return '<div class="date-heading">📅 ' + esc(formatDateHeading(date)) + '</div>' + cards;
+    }).join("");
+  }
+
+  /* ---------- Firebase Sync ---------- */
+  function loadScript(src) {
+    return new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = src; s.async = true;
+      s.onload = resolve;
+      s.onerror = () => reject(new Error("Failed to load " + src));
+      document.head.appendChild(s);
+    });
+  }
+
+  async function initFirebase() {
+    try {
+      if (!window.firebase) {
+        await loadScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js");
+        await loadScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js");
+      }
+      const app = firebase.apps.length
+        ? firebase.app()
+        : firebase.initializeApp({ databaseURL: CLINIC_CONFIG.databaseURL });
+      fbDb = app.database();
+      const baseRef = fbDb.ref("clinics/" + CLINIC_CONFIG.clinicId);
+
+      // Probe read access
+      const snap = await baseRef.child("slots").once("value");
+      fbConnected = true;
+
+      if (!snap.exists()) {
+        // Seed initial late-March St. Gabriel draft slots on first run
+        try {
+          await baseRef.child("slots").set(DEFAULT_SLOTS);
+        } catch {}
+      }
+
+      baseRef.child("slots").on("value", s => {
+        slotsMap = s.val() || {};
+        saveLocalData();
+        render();
+      });
+      baseRef.child("registrations").on("value", s => {
+        regsMap = s.val() || {};
+        saveLocalData();
+        render();
+      });
+    } catch {
+      fbConnected = false;
+      render();
+    }
+  }
+
+  async function writeSlot(slot) {
+    slotsMap[slot.id] = slot;
+    saveLocalData();
+    if (fbConnected && fbDb) {
+      try {
+        await fbDb.ref("clinics/" + CLINIC_CONFIG.clinicId + "/slots/" + slot.id).set(slot);
+      } catch {
+        fbConnected = false;
+      }
+    }
+    render();
+  }
+
+  async function deleteSlot(slotId) {
+    delete slotsMap[slotId];
+    Object.keys(regsMap).forEach(rid => { if (regsMap[rid] && regsMap[rid].slotId === slotId) delete regsMap[rid]; });
+    saveLocalData();
+    if (fbConnected && fbDb) {
+      try {
+        await fbDb.ref("clinics/" + CLINIC_CONFIG.clinicId + "/slots/" + slotId).remove();
+      } catch {}
+    }
+    render();
+  }
+
+  async function writeReg(reg) {
+    regsMap[reg.id] = reg;
+    saveLocalData();
+    if (fbConnected && fbDb) {
+      try {
+        await fbDb.ref("clinics/" + CLINIC_CONFIG.clinicId + "/registrations/" + reg.id).set(reg);
+      } catch {
+        fbConnected = false;
+      }
+    }
+    render();
+  }
+
+  async function deleteReg(regId) {
+    delete regsMap[regId];
+    myRegIds = myRegIds.filter(id => id !== regId);
+    saveLocalData();
+    if (fbConnected && fbDb) {
+      try {
+        await fbDb.ref("clinics/" + CLINIC_CONFIG.clinicId + "/registrations/" + regId).remove();
+      } catch {}
+    }
+    render();
+  }
+
+  /* ---------- Modals & Actions ---------- */
+  function openRegisterModal(slotId) {
+    const slot = slotsMap[slotId];
+    if (!slot) return;
+    activeModalSlotId = slotId;
+    const occ = computeSlotOccupancy(slot);
+    const endT = addMinutes(slot.startTime, slot.durationMin || 45);
+    $("regModalTitle").textContent = occ.spotsLeft > 0 ? "Register for Clinic" : "Join Waitlist";
+    $("regSlotSummary").textContent = formatDateHeading(slot.date) + " · " +
+      formatTime12(slot.startTime) + "–" + formatTime12(endT) + " · " + slot.topic;
+
+    const maxBook = occ.spotsLeft > 0 ? occ.spotsLeft : Math.min(4, occ.max);
+    $("regPlayers").innerHTML = Array.from({ length: maxBook }, (_, i) => {
+      const n = i + 1;
+      return '<option value="' + n + '">' + n + (n === 1 ? " player" : " players") + '</option>';
+    }).join("");
+    $("regConfirmBtn").textContent = occ.spotsLeft > 0 ? "Confirm Registration" : "Join Waitlist";
+    $("regError").classList.add("hidden");
+    $("regModal").classList.remove("hidden");
+    $("regName").focus();
+  }
+
+  $("regCancelBtn").addEventListener("click", () => $("regModal").classList.add("hidden"));
+  $("regConfirmBtn").addEventListener("click", async () => {
+    const slot = slotsMap[activeModalSlotId];
+    if (!slot) return;
+    const name = $("regName").value.trim();
+    const contact = $("regContact").value.trim();
+    const players = parseInt($("regPlayers").value, 10) || 1;
+    const level = $("regLevel").value;
+    const notes = $("regNotes").value.trim();
+    const err = $("regError");
+    err.classList.add("hidden");
+    if (!name) { err.textContent = "Please enter your name."; err.classList.remove("hidden"); return; }
+    if (!contact) { err.textContent = "Please enter a phone number or email so the coach can reach you."; err.classList.remove("hidden"); return; }
+
+    const occ = computeSlotOccupancy(slot);
+    const isWait = occ.spotsLeft < players;
+    const id = "reg-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6);
+    const reg = {
+      id,
+      slotId: slot.id,
+      name,
+      contact,
+      players,
+      level,
+      notes,
+      waitlist: isWait,
+      paid: false,
+      createdAt: Date.now()
+    };
+    myRegIds.push(id);
+    await writeReg(reg);
+    $("regModal").classList.add("hidden");
+    $("regNotes").value = "";
+    showToast(isWait ? "⏳ Added to waitlist for " + formatTime12(slot.startTime) : "✅ Registered for " + formatTime12(slot.startTime) + "!");
+  });
+
+  // Delegated clicks on schedule & my bookings
+  document.addEventListener("click", async e => {
+    const regBtn = e.target.closest("[data-open-reg]");
+    if (regBtn) { openRegisterModal(regBtn.dataset.openReg); return; }
+
+    const cancelBtn = e.target.closest("[data-cancel-reg]");
+    if (cancelBtn) {
+      const reg = regsMap[cancelBtn.dataset.cancelReg];
+      if (!reg) return;
+      if (!confirm("Cancel registration for " + reg.name + "?")) return;
+      await deleteReg(reg.id);
+      showToast("Registration cancelled.");
+      return;
+    }
+
+    const paidBtn = e.target.closest("[data-toggle-paid]");
+    if (paidBtn && isCoach) {
+      const reg = regsMap[paidBtn.dataset.togglePaid];
+      if (!reg) return;
+      reg.paid = !reg.paid;
+      await writeReg(reg);
+      return;
+    }
+
+    const delSlotBtn = e.target.closest("[data-delete-slot]");
+    if (delSlotBtn && isCoach) {
+      if (!confirm("Delete this clinic slot and its registrations?")) return;
+      await deleteSlot(delSlotBtn.dataset.deleteSlot);
+      showToast("Clinic slot deleted.");
+    }
+  });
+
+  // Coach Mode PIN
+  $("coachModeBtn").addEventListener("click", () => {
+    if (isCoach) { isCoach = false; render(); return; }
+    $("coachPinInput").value = "";
+    $("pinError").classList.add("hidden");
+    $("pinModal").classList.remove("hidden");
+    $("coachPinInput").focus();
+  });
+  $("pinCancelBtn").addEventListener("click", () => $("pinModal").classList.add("hidden"));
+  $("lockCoachBtn").addEventListener("click", () => { isCoach = false; render(); });
+  $("pinConfirmBtn").addEventListener("click", () => {
+    if ($("coachPinInput").value.trim() === CLINIC_CONFIG.coachPin) {
+      isCoach = true;
+      $("pinModal").classList.add("hidden");
+      render();
+      showToast("👑 Coach Dashboard unlocked");
+    } else {
+      $("pinError").textContent = "Incorrect PIN.";
+      $("pinError").classList.remove("hidden");
+    }
+  });
+  $("coachPinInput").addEventListener("keydown", e => { if (e.key === "Enter") $("pinConfirmBtn").click(); });
+
+  // Add slots (Coach)
+  $("addSlotBtn").addEventListener("click", async () => {
+    const date = $("newDate").value;
+    const startTime = $("newTime").value;
+    if (!date || !startTime) { showToast("Please pick a date and start time."); return; }
+    const slot = {
+      id: "slot-" + date.replace(/-/g, "") + "-" + startTime.replace(":", "") + "-" + Math.random().toString(36).slice(2, 5),
+      date,
+      startTime,
+      durationMin: 45,
+      maxPlayers: parseInt($("newMax").value, 10) || 4,
+      topic: $("newTopic").value.trim() || "Pickleball Coaching Clinic",
+      level: $("newLevel").value.trim() || "All Levels",
+      price: $("newPrice").value.trim(),
+      location: "St. Gabriel School, Kanata"
+    };
+    await writeSlot(slot);
+    showToast("✅ Added 45-min clinic on " + date + " at " + formatTime12(startTime));
+  });
+
+  $("addEveningBtn").addEventListener("click", async () => {
+    const date = $("newDate").value;
+    if (!date) { showToast("Pick a date first."); return; }
+    const times = ["18:00", "18:50", "19:40"];
+    for (const startTime of times) {
+      await writeSlot({
+        id: "slot-" + date.replace(/-/g, "") + "-" + startTime.replace(":", "") + "-" + Math.random().toString(36).slice(2, 5),
+        date,
+        startTime,
+        durationMin: 45,
+        maxPlayers: parseInt($("newMax").value, 10) || 4,
+        topic: $("newTopic").value.trim() || "Pickleball Coaching Clinic",
+        level: $("newLevel").value.trim() || "All Levels",
+        price: $("newPrice").value.trim(),
+        location: "St. Gabriel School, Kanata"
+      });
+    }
+    showToast("✅ Added 3 evening 45-min slots on " + date);
+  });
+
+  // Share link & Facebook post generator
+  $("copyLinkBtn").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(CLINIC_CONFIG.shareUrl);
+      showToast("🔗 Clinic link copied — ready to paste in Facebook!");
+    } catch {
+      showToast(CLINIC_CONFIG.shareUrl, 5000);
+    }
+  });
+
+  $("copyFbPostBtn").addEventListener("click", async () => {
+    const sorted = Object.values(slotsMap || {}).sort((a, b) => (a.date + a.startTime).localeCompare(b.date + b.startTime));
+    const lines = [
+      "🟡 Pickleball Coaching Clinics at St. Gabriel School (Kanata)!",
+      "45-minute small-group sessions (1–4 players per slot) starting late March.",
+      ""
+    ];
+    sorted.forEach(s => {
+      const occ = computeSlotOccupancy(s);
+      const endT = addMinutes(s.startTime, s.durationMin || 45);
+      const status = occ.spotsLeft > 0 ? occ.spotsLeft + "/" + occ.max + " spots open" : "FULL (waitlist)";
+      lines.push("📅 " + formatDateHeading(s.date) + " · " + formatTime12(s.startTime) + "–" + formatTime12(endT) + " — " + s.topic + " (" + status + ")");
+    });
+    lines.push("", "👉 Register online here: " + CLINIC_CONFIG.shareUrl);
+    try {
+      await navigator.clipboard.writeText(lines.join("\n"));
+      showToast("📋 Facebook post copied to clipboard!");
+    } catch {
+      showToast("Could not copy automatically.");
+    }
+  });
+
+  $("exportCsvBtn").addEventListener("click", () => {
+    const rows = [["Date", "Time", "Topic", "Player", "Contact", "Players", "Level", "Status", "Paid", "Notes"]];
+    Object.values(regsMap || {}).forEach(r => {
+      const s = slotsMap[r.slotId] || {};
+      rows.push([s.date || "", s.startTime || "", s.topic || "", r.name || "", r.contact || "", r.players || 1, r.level || "", r.waitlist ? "Waitlist" : "Confirmed", r.paid ? "Yes" : "No", r.notes || ""]);
+    });
+    const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+    a.download = "st-gabriel-clinic-registrations.csv";
+    a.click();
+  });
+
+  $("copyRulesBtn").addEventListener("click", async () => {
+    const rules = JSON.stringify({
+      rules: {
+        ".read": false,
+        ".write": false,
+        clinics: {
+          "$clinicId": {
+            meta: { ".read": true, ".write": true },
+            slots: { ".read": true, ".write": true },
+            registrations: {
+              ".read": true,
+              "$regId": {
+                ".write": true,
+                ".validate": "!newData.exists() || (newData.child('slotId').isString() && newData.child('name').isString() && newData.child('players').isNumber() && newData.child('players').val() >= 1 && newData.child('players').val() <= 4)"
+              }
+            }
+          }
+        }
+      }
+    }, null, 2);
+    try {
+      await navigator.clipboard.writeText(rules);
+      showToast("🔑 Firebase rules JSON copied! Paste into Firebase Console → Rules.");
+    } catch {
+      showToast("See clinic/firebase.rules.json in GitHub.");
+    }
+  });
+
+  // Theme & Init
+  applyTheme(document.documentElement.dataset.theme || "dark");
+  $("themeDarkBtn").onclick = () => applyTheme("dark");
+  $("themeSoftBtn").onclick = () => applyTheme("soft");
+  $("newDate").value = "2027-03-25";
+
+  loadLocalData();
+  render();
+  initFirebase();
+})();
+</script>
+</body>
+</html>

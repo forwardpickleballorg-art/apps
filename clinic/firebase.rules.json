@@ -1,0 +1,52 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "sessions": {
+      "$code": {
+        ".validate": "$code.length >= 4 && $code.length <= 12",
+        "secret": {
+          ".read": false,
+          ".write": "!data.exists()",
+          ".validate": "newData.child('pinHash').isString() && newData.child('pinHash').val().length === 64"
+        },
+        "nonces": {
+          ".read": false,
+          "$rev": {
+            ".write": "!data.exists() && newData.isString() && newData.val() === root.child('sessions').child($code).child('secret').child('pinHash').val()"
+          }
+        },
+        "public": {
+          ".read": true,
+          ".write": "(!data.exists() && newData.parent().child('secret').child('pinHash').isString()) || (data.exists() && newData.child('rev').isString() && !data.parent().child('nonces').child(newData.child('rev').val()).exists() && newData.parent().child('nonces').child(newData.child('rev').val()).val() === root.child('sessions').child($code).child('secret').child('pinHash').val())",
+          ".validate": "newData.child('stateJson').isString() && newData.child('stateVersion').isNumber()",
+          "stateVersion": {
+            ".validate": "newData.isNumber() && (!data.exists() ? newData.val() === 1 : newData.val() === data.val() + 1)"
+          },
+          "stateJson": {
+            ".validate": "newData.isString() && (!data.exists() || newData.parent().child('stateVersion').val() === data.parent().child('stateVersion').val() + 1)"
+          }
+        }
+      }
+    },
+    "clinics": {
+      "$clinicId": {
+        "meta": {
+          ".read": true,
+          ".write": true
+        },
+        "slots": {
+          ".read": true,
+          ".write": true
+        },
+        "registrations": {
+          ".read": true,
+          "$regId": {
+            ".write": true,
+            ".validate": "!newData.exists() || (newData.child('slotId').isString() && newData.child('name').isString() && newData.child('name').val().length >= 1 && newData.child('name').val().length <= 80 && newData.child('players').isNumber() && newData.child('players').val() >= 1 && newData.child('players').val() <= 4)"
+          }
+        }
+      }
+    }
+  }
+}
