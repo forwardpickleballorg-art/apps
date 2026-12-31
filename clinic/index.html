@@ -545,11 +545,12 @@
 
 <script>
 (() => {
-  // Paste your Firebase Web App apiKey here once Google Auth is enabled in Firebase Console
   const CLINIC_CONFIG = {
-    apiKey: "",
+    apiKey: "AIzaSyAnDw0JeQf0IuugA21nH2HqoPcBQWAVdP0",
     authDomain: "kanata-river-court.firebaseapp.com",
     databaseURL: "https://kanata-river-court-default-rtdb.firebaseio.com",
+    projectId: "kanata-river-court",
+    appId: "1:176410482200:web:0720032b315f34fdcc156d",
     clinicId: "st-gabriel-2027",
     coachEmails: ["louie.kwan@gmail.com"],
     coachPin: "1234",
@@ -743,7 +744,7 @@
 
     const slotCount = Object.values(slotsMap || {}).filter(Boolean).length;
     $("loginSlotCount").textContent = slotCount + " upcoming 45-min " + (slotCount === 1 ? "session" : "sessions") + " available";
-    $("demoLoginSection").classList.toggle("hidden", fbAuthReady);
+    $("demoLoginSection").classList.toggle("hidden", !!CLINIC_CONFIG.apiKey || fbAuthReady);
 
     if (!signedIn) return;
 
@@ -939,6 +940,8 @@
       if (CLINIC_CONFIG.apiKey) {
         cfg.apiKey = CLINIC_CONFIG.apiKey;
         cfg.authDomain = CLINIC_CONFIG.authDomain;
+        if (CLINIC_CONFIG.projectId) cfg.projectId = CLINIC_CONFIG.projectId;
+        if (CLINIC_CONFIG.appId) cfg.appId = CLINIC_CONFIG.appId;
       }
       const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(cfg);
       fbDb = app.database();
