@@ -42,8 +42,8 @@
         "registrations": {
           ".read": "auth != null",
           "$regId": {
-            ".write": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid || root.child('clinics').child($clinicId).child('meta').child('coachEmails').child(auth.uid).exists())",
-            ".validate": "!newData.exists() || (newData.child('slotId').isString() && newData.child('uid').val() === auth.uid && newData.child('email').isString() && newData.child('name').isString() && newData.child('players').isNumber() && newData.child('players').val() >= 1 && newData.child('players').val() <= 4)"
+            ".write": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid || auth.token.email === 'louie.kwan@gmail.com')",
+            ".validate": "!newData.exists() || (newData.child('slotId').isString() && (newData.child('uid').val() === auth.uid || auth.token.email === 'louie.kwan@gmail.com') && newData.child('email').isString() && newData.child('name').isString() && newData.child('players').isNumber() && newData.child('players').val() >= 1 && newData.child('players').val() <= 4)"
           }
         }
       }
