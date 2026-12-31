@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0A111A" id="themeColorMeta">
 <meta property="og:type" content="website">
 <meta property="og:title" content="St. Gabriel Pickleball Coaching Clinic — Forward Pickleball">
-<meta property="og:description" content="45-minute small-group pickleball coaching sessions (1–4 players) at St. Gabriel School, Kanata. Pick a time slot and register online.">
+<meta property="og:description" content="45-minute small-group pickleball coaching sessions (1–4 players) at St. Gabriel School, Kanata. Sign in with Google to register.">
 <meta property="og:url" content="https://forwardpickleball.org/apps/clinic/">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3CradialGradient id='pb3d' cx='35%25' cy='30%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%23F2FF8A'/%3E%3Cstop offset='55%25' stop-color='%23D9EA4E'/%3E%3Cstop offset='100%25' stop-color='%238FA820'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='12' cy='12' r='10.6' fill='url(%23pb3d)'/%3E%3Cellipse cx='12' cy='5.6' rx='1.55' ry='1.05' fill='%23183249'/%3E%3Cellipse cx='6.7' cy='9.2' rx='1.2' ry='1.55' transform='rotate(-20 6.7 9.2)' fill='%23183249'/%3E%3Cellipse cx='17.3' cy='9.2' rx='1.2' ry='1.55' transform='rotate(20 17.3 9.2)' fill='%23183249'/%3E%3Ccircle cx='12' cy='11.8' r='1.65' fill='%23183249'/%3E%3Cellipse cx='7.2' cy='15.4' rx='1.25' ry='1.4' transform='rotate(22 7.2 15.4)' fill='%23183249'/%3E%3Cellipse cx='16.8' cy='15.4' rx='1.25' ry='1.4' transform='rotate(-22 16.8 15.4)' fill='%23183249'/%3E%3Cellipse cx='12' cy='18.3' rx='1.5' ry='1.0' fill='%23183249'/%3E%3C/svg%3E">
 <title>St. Gabriel Pickleball Coaching Clinic — Forward Pickleball</title>
@@ -132,6 +132,48 @@
     background: var(--card); border: 1px solid var(--border);
     border-radius: .8rem; padding: 1rem; margin-bottom: .9rem;
   }
+
+  /* Login Page */
+  .login-wrap { max-width: 28rem; margin: 1.2rem auto 0; }
+  .login-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 1rem;
+    padding: 1.5rem 1.35rem; text-align: center;
+  }
+  .login-card h2 { justify-content: center; margin: 0 0 .35rem; font-size: 1.3rem; }
+  .google-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .65rem;
+    width: 100%; padding: .78rem 1rem; border-radius: .65rem;
+    background: #FFFFFF; color: #1F2937; border: 1px solid #D1D5DB;
+    font-size: .98rem; font-weight: 700; cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .14); transition: opacity .15s;
+  }
+  .google-btn:hover { opacity: .94; }
+  .google-btn:disabled { opacity: .55; cursor: not-allowed; }
+  .fb-warn {
+    background: var(--warn-soft); border: 1px solid var(--warn-border); color: var(--ink);
+    border-radius: .65rem; padding: .65rem .8rem; margin: .85rem 0; font-size: .84rem; text-align: left;
+  }
+  .divider {
+    display: flex; align-items: center; gap: .6rem; margin: 1rem 0 .85rem;
+    color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .06em;
+  }
+  .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+  /* Signed-in User Bar */
+  .user-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: .65rem; flex-wrap: wrap;
+    background: var(--card); border: 1px solid var(--border); border-radius: .75rem;
+    padding: .65rem .9rem; margin-bottom: .9rem;
+  }
+  .user-info { display: flex; align-items: center; gap: .6rem; min-width: 0; }
+  .avatar {
+    width: 2.15rem; height: 2.15rem; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+    background: var(--court); color: #fff; font-weight: 800; font-size: .9rem;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .user-name { font-weight: 700; color: var(--heading); font-size: .95rem; line-height: 1.25; }
+  .user-email { color: var(--muted); font-size: .8rem; word-break: break-all; }
+
   .info-strip {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .55rem;
     margin-bottom: 1rem;
@@ -199,11 +241,17 @@
     border-radius: .5rem; background: var(--input-bg); color: var(--ink); font-family: inherit;
     width: 100%;
   }
-  .field { margin-bottom: .75rem; }
+  .field { margin-bottom: .75rem; text-align: left; }
   .field label { display: block; font-size: .84rem; font-weight: 700; color: var(--heading); margin-bottom: .25rem; }
   .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .65rem; }
   .row { display: flex; gap: .5rem; flex-wrap: wrap; }
   .row > button { flex: 1; min-width: 8rem; }
+
+  .account-pill {
+    display: flex; align-items: center; gap: .55rem; padding: .5rem .7rem;
+    background: var(--surface); border: 1px solid var(--border); border-radius: .55rem;
+    margin-bottom: .75rem; font-size: .86rem;
+  }
 
   .coach-panel {
     background: var(--card); border: 2px solid var(--kitchen-border); border-radius: .85rem;
@@ -215,9 +263,6 @@
     margin-top: .4rem; font-size: .86rem;
   }
   .coach-roster-row.waitlist { border-color: var(--warn-border); background: var(--warn-soft); }
-  .paid-tag { font-size: .74rem; font-weight: 700; padding: .1rem .45rem; border-radius: 999px; }
-  .paid-tag.yes { background: var(--kitchen-soft); color: var(--sit-fg); }
-  .paid-tag.no { background: var(--surface-2); color: var(--muted); }
 
   .modal-backdrop {
     position: fixed; inset: 0; background: var(--backdrop);
@@ -246,128 +291,189 @@
 <header>
   <h1>
     <svg class="pb-icon" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="pb3d-hdr" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#F2FF8A"/><stop offset="55%" stop-color="#D9EA4E"/><stop offset="100%" stop-color="#8FA820"/></radialGradient></defs><circle cx="12" cy="12" r="10.6" fill="url(#pb3d-hdr)"/><ellipse cx="12" cy="5.6" rx="1.55" ry="1.05" fill="#183249"/><ellipse cx="6.7" cy="9.2" rx="1.2" ry="1.55" transform="rotate(-20 6.7 9.2)" fill="#183249"/><ellipse cx="17.3" cy="9.2" rx="1.2" ry="1.55" transform="rotate(20 17.3 9.2)" fill="#183249"/><circle cx="12" cy="11.8" r="1.65" fill="#183249"/><ellipse cx="7.2" cy="15.4" rx="1.25" ry="1.4" transform="rotate(22 7.2 15.4)" fill="#183249"/><ellipse cx="16.8" cy="15.4" rx="1.25" ry="1.4" transform="rotate(-22 16.8 15.4)" fill="#183249"/><ellipse cx="12" cy="18.3" rx="1.5" ry="1.0" fill="#183249"/></svg>
-    <span id="hdrTitle">St. Gabriel Pickleball Clinic</span>
+    <span>St. Gabriel Pickleball Clinic</span>
   </h1>
-  <p id="hdrSubtitle">45-min small-group coaching · 1–4 players per session · St. Gabriel School, Kanata</p>
+  <p>45-min small-group coaching · 1–4 players per session · St. Gabriel School, Kanata</p>
   <div class="header-controls">
     <div class="theme-switch" role="group" aria-label="Display theme">
       <button type="button" id="themeDarkBtn" class="on" aria-pressed="true">🌙 Dark</button>
       <button type="button" id="themeSoftBtn" aria-pressed="false">🌤 Soft</button>
     </div>
-    <button type="button" id="coachModeBtn" class="hdr-btn">🔐 Coach Mode</button>
+    <button type="button" id="coachModeBtn" class="hdr-btn hidden">🔐 Coach Mode</button>
   </div>
 </header>
 
 <main>
-  <!-- Clinic Info Strip -->
-  <div class="info-strip">
-    <div class="info-box">
-      <div class="lbl">Location</div>
-      <div class="val" id="infoLocation">St. Gabriel School · Kanata</div>
-    </div>
-    <div class="info-box">
-      <div class="lbl">Session Length</div>
-      <div class="val">45 minutes · 1–4 players</div>
-    </div>
-    <div class="info-box">
-      <div class="lbl">Registration</div>
-      <div class="val">Pick a slot · Instant spot hold</div>
-    </div>
-  </div>
+  <!-- ==================== LOGIN PAGE ==================== -->
+  <section id="loginPage" class="login-wrap">
+    <div class="login-card">
+      <h2>Sign in to Register</h2>
+      <p class="note" style="margin-bottom:1rem;">Use your Google account so your name &amp; Gmail auto-fill and you can view or cancel your spots anytime.</p>
 
-  <!-- Live Firebase Status -->
-  <div class="status-bar">
-    <span id="syncStatusText"><span class="dot demo"></span>Connecting to Firebase…</span>
-    <div style="display:flex;gap:.4rem;flex-wrap:wrap;">
-      <button type="button" id="copyLinkBtn" class="ghost-btn sm-btn">🔗 Copy Share Link</button>
-    </div>
-  </div>
+      <div id="fbBrowserWarn" class="fb-warn hidden">
+        📱 <strong>Opened from Facebook?</strong> Facebook's built-in browser blocks Google Sign-In. Tap the <strong>⋯</strong> menu and choose <strong>Open in Safari / Chrome</strong> to sign in with Google.
+      </div>
 
-  <!-- Coach Admin Panel (Hidden until PIN unlocked) -->
-  <section id="coachPanel" class="coach-panel hidden">
-    <h2 style="margin-top:0;">
-      <span>👑 Coach Dashboard</span>
+      <button type="button" id="googleSignInBtn" class="google-btn">
+        <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>
+        <span>Continue with Google</span>
+      </button>
+
+      <p id="loginError" class="error hidden"></p>
+
+      <!-- Preview/Demo Gmail Sign-In (shown while Firebase apiKey is not yet configured) -->
+      <div id="demoLoginSection" class="hidden">
+        <div class="divider">or preview with Gmail</div>
+        <p class="note" style="margin-bottom:.65rem;">Google OAuth activates as soon as the coach adds the Firebase Web API key. Try the registration flow now:</p>
+        <div class="field">
+          <label for="demoName">Name</label>
+          <input type="text" id="demoName" placeholder="e.g. Alex" maxlength="60">
+        </div>
+        <div class="field">
+          <label for="demoEmail">Gmail Address</label>
+          <input type="email" id="demoEmail" placeholder="you@gmail.com" maxlength="80">
+        </div>
+        <button type="button" id="demoSignInBtn" class="primary" style="width:100%;">Continue with Gmail (Preview)</button>
+      </div>
+
+      <div style="margin-top:1.1rem;padding-top:.85rem;border-top:1px solid var(--border);font-size:.82rem;color:var(--muted);">
+        📍 St. Gabriel School, Kanata · 45-min clinics · 1–4 players<br>
+        <span id="loginSlotCount">Loading upcoming sessions…</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN CLINIC APP (SIGNED IN) ==================== -->
+  <section id="appContent" class="hidden">
+    <!-- Signed-in Google Account Bar -->
+    <div class="user-bar">
+      <div class="user-info">
+        <img id="userAvatarImg" class="avatar hidden" alt="">
+        <div id="userAvatarInitials" class="avatar">P</div>
+        <div>
+          <div class="user-name" id="userNameText">Player</div>
+          <div class="user-email" id="userEmailText">player@gmail.com</div>
+        </div>
+      </div>
       <div style="display:flex;gap:.4rem;flex-wrap:wrap;">
-        <button type="button" id="copyFbPostBtn" class="secondary sm-btn">📋 Copy Facebook Post</button>
-        <button type="button" id="exportCsvBtn" class="secondary sm-btn">⬇ Export CSV</button>
-        <button type="button" id="copyRulesBtn" class="ghost-btn sm-btn">🔑 Firebase Rules</button>
-        <button type="button" id="lockCoachBtn" class="ghost-btn sm-btn">🔒 Lock</button>
+        <button type="button" id="copyLinkBtn" class="ghost-btn sm-btn">🔗 Share Link</button>
+        <button type="button" id="signOutBtn" class="secondary sm-btn">Sign Out</button>
       </div>
+    </div>
+
+    <!-- Clinic Info Strip -->
+    <div class="info-strip">
+      <div class="info-box">
+        <div class="lbl">Location</div>
+        <div class="val">St. Gabriel School · Kanata</div>
+      </div>
+      <div class="info-box">
+        <div class="lbl">Session Length</div>
+        <div class="val">45 minutes · 1–4 players</div>
+      </div>
+      <div class="info-box">
+        <div class="lbl">Registration</div>
+        <div class="val">1-tap with your Gmail</div>
+      </div>
+    </div>
+
+    <!-- Live Firebase Status -->
+    <div class="status-bar">
+      <span id="syncStatusText"><span class="dot demo"></span>Connecting to Firebase…</span>
+    </div>
+
+    <!-- Coach Admin Panel (Hidden until PIN unlocked or Coach Gmail) -->
+    <section id="coachPanel" class="coach-panel hidden">
+      <h2 style="margin-top:0;">
+        <span>👑 Coach Dashboard</span>
+        <div style="display:flex;gap:.4rem;flex-wrap:wrap;">
+          <button type="button" id="copyFbPostBtn" class="secondary sm-btn">📋 Copy Facebook Post</button>
+          <button type="button" id="exportCsvBtn" class="secondary sm-btn">⬇ Export CSV</button>
+          <button type="button" id="copyRulesBtn" class="ghost-btn sm-btn">🔑 Firebase Rules</button>
+          <button type="button" id="lockCoachBtn" class="ghost-btn sm-btn">🔒 Lock</button>
+        </div>
+      </h2>
+
+      <div id="rulesNotice" class="note hidden" style="background:var(--warn-soft);border:1px solid var(--warn-border);color:var(--ink);padding:.6rem .75rem;border-radius:.55rem;margin-bottom:.8rem;">
+        <strong>Firebase setup needed:</strong> Add your Firebase Web <code>apiKey</code> to enable real Google Sign-In, and click <strong>🔑 Firebase Rules</strong> to paste the rules into Firebase Console → Realtime Database → Rules.
+      </div>
+
+      <div class="card" style="background:var(--surface);margin-bottom:.85rem;">
+        <strong style="color:var(--heading);display:block;margin-bottom:.55rem;">+ Add 45-Minute Clinic Session</strong>
+        <div class="grid-2">
+          <div class="field">
+            <label for="newDate">Date</label>
+            <input type="date" id="newDate">
+          </div>
+          <div class="field">
+            <label for="newTime">Start Time (45 min)</label>
+            <input type="time" id="newTime" value="18:00">
+          </div>
+          <div class="field">
+            <label for="newMax">Max Players (1–4)</label>
+            <select id="newMax">
+              <option value="1">1 player (Private)</option>
+              <option value="2">Up to 2 players</option>
+              <option value="3">Up to 3 players</option>
+              <option value="4" selected>Up to 4 players</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="newLevel">Skill Level</label>
+            <input type="text" id="newLevel" value="All Levels (2.5–4.0)" placeholder="e.g. 3.0–3.5">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="newTopic">Clinic Focus / Topic</label>
+            <input type="text" id="newTopic" value="3rd Shot Drop &amp; Kitchen Play" placeholder="e.g. Serves, Returns &amp; Dinks">
+          </div>
+          <div class="field">
+            <label for="newPrice">Fee / Pricing Note</label>
+            <input type="text" id="newPrice" value="$25/player (or $70 private)" placeholder="Optional pricing note">
+          </div>
+        </div>
+        <div class="row">
+          <button type="button" id="addSlotBtn" class="primary">+ Add Single 45m Slot</button>
+          <button type="button" id="addEveningBtn" class="secondary">+ Add 3 Evening Slots (6:00 / 6:50 / 7:40)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- My Registrations (tied to signed-in Google account) -->
+    <section id="myBookingsSection" class="card hidden" style="border-left:4px solid var(--kitchen);">
+      <h2 style="margin-top:0;font-size:1rem;">✅ Your Registered Sessions</h2>
+      <div id="myBookingsList"></div>
+    </section>
+
+    <!-- Public Clinic Schedule -->
+    <h2>
+      <span>Upcoming 45-Min Sessions</span>
+      <span id="totalSlotsBadge" class="pill open">0 sessions</span>
     </h2>
-
-    <div id="rulesNotice" class="note hidden" style="background:var(--warn-soft);border:1px solid var(--warn-border);color:var(--ink);padding:.6rem .75rem;border-radius:.55rem;margin-bottom:.8rem;">
-      <strong>Firebase note:</strong> Your database hasn't enabled <code>/clinics</code> rules yet, so changes are currently saved on this device as a draft preview. Click <strong>🔑 Firebase Rules</strong> above and paste into Firebase Console → Realtime Database → Rules to enable live multi-player sign-ups.
-    </div>
-
-    <div class="card" style="background:var(--surface);margin-bottom:.85rem;">
-      <strong style="color:var(--heading);display:block;margin-bottom:.55rem;">+ Add 45-Minute Clinic Session</strong>
-      <div class="grid-2">
-        <div class="field">
-          <label for="newDate">Date</label>
-          <input type="date" id="newDate">
-        </div>
-        <div class="field">
-          <label for="newTime">Start Time (45 min)</label>
-          <input type="time" id="newTime" value="18:00">
-        </div>
-        <div class="field">
-          <label for="newMax">Max Players (1–4)</label>
-          <select id="newMax">
-            <option value="1">1 player (Private)</option>
-            <option value="2">Up to 2 players</option>
-            <option value="3">Up to 3 players</option>
-            <option value="4" selected>Up to 4 players</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="newLevel">Skill Level</label>
-          <input type="text" id="newLevel" value="All Levels (2.5–4.0)" placeholder="e.g. 3.0–3.5">
-        </div>
-      </div>
-      <div class="grid-2">
-        <div class="field">
-          <label for="newTopic">Clinic Focus / Topic</label>
-          <input type="text" id="newTopic" value="3rd Shot Drop &amp; Kitchen Play" placeholder="e.g. Serves, Returns &amp; Dinks">
-        </div>
-        <div class="field">
-          <label for="newPrice">Fee / Pricing Note</label>
-          <input type="text" id="newPrice" value="$25/player (or $70 private)" placeholder="Optional pricing note">
-        </div>
-      </div>
-      <div class="row">
-        <button type="button" id="addSlotBtn" class="primary">+ Add Single 45m Slot</button>
-        <button type="button" id="addEveningBtn" class="secondary">+ Add 3 Evening Slots (6:00 / 6:50 / 7:40)</button>
-      </div>
-    </div>
+    <div id="slotsContainer"></div>
   </section>
-
-  <!-- My Registrations (saved on this phone) -->
-  <section id="myBookingsSection" class="card hidden" style="border-left:4px solid var(--kitchen);">
-    <h2 style="margin-top:0;font-size:1rem;">✅ Your Registered Sessions</h2>
-    <div id="myBookingsList"></div>
-  </section>
-
-  <!-- Public Clinic Schedule -->
-  <h2>
-    <span>Upcoming 45-Min Sessions</span>
-    <span id="totalSlotsBadge" class="pill open">0 sessions</span>
-  </h2>
-  <div id="slotsContainer"></div>
 </main>
 
-<!-- Register Modal -->
+<!-- 1-Tap Gmail Register Modal -->
 <div id="regModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="regModalTitle">
   <div class="modal">
     <h3 id="regModalTitle">Register for Clinic</h3>
     <p id="regSlotSummary" class="note" style="margin-bottom:.75rem;"></p>
-    <div class="field">
-      <label for="regName">Your Name *</label>
-      <input type="text" id="regName" placeholder="First name (and last initial)" maxlength="60" autocomplete="name">
+
+    <div class="account-pill">
+      <div id="regAvatarInitials" class="avatar" style="width:1.85rem;height:1.85rem;font-size:.8rem;">P</div>
+      <div>
+        <strong id="regAccountName" style="color:var(--heading);">Player</strong>
+        <div id="regAccountEmail" class="note" style="margin:0;font-size:.78rem;">player@gmail.com</div>
+      </div>
     </div>
-    <div class="field">
-      <label for="regContact">Phone or Email * <span class="note" style="font-weight:400;">(private — coach only)</span></label>
-      <input type="text" id="regContact" placeholder="e.g. 613-555-0123 or name@email.com" maxlength="80">
-    </div>
+
     <div class="grid-2">
       <div class="field">
         <label for="regPlayers">How many players?</label>
@@ -385,6 +491,10 @@
       </div>
     </div>
     <div class="field">
+      <label for="regPhone">Phone Number (optional — coach only)</label>
+      <input type="tel" id="regPhone" placeholder="e.g. 613-555-0123 (for last-minute updates)" maxlength="40">
+    </div>
+    <div class="field">
       <label for="regNotes">Note for Coach (optional)</label>
       <input type="text" id="regNotes" placeholder="e.g. Partner's name, or skills you want to work on" maxlength="140">
     </div>
@@ -400,7 +510,7 @@
 <div id="pinModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
   <div class="modal">
     <h3 id="pinModalTitle">🔐 Coach Dashboard</h3>
-    <p class="note">Enter the Coach PIN to add/remove 45-minute clinic slots, view contact details, mark payments, or copy a Facebook post.</p>
+    <p class="note">Enter the Coach PIN to add/remove 45-minute clinic slots, view Gmail/phone contacts, mark payments, or copy a Facebook post.</p>
     <div class="field">
       <label for="coachPinInput">Coach PIN</label>
       <input type="password" id="coachPinInput" inputmode="numeric" placeholder="Enter PIN (default 1234)" autocomplete="off">
@@ -421,22 +531,25 @@
 
 <script>
 (() => {
+  // Paste your Firebase Web App apiKey here once Google Auth is enabled in Firebase Console
   const CLINIC_CONFIG = {
+    apiKey: "",
+    authDomain: "kanata-river-court.firebaseapp.com",
     databaseURL: "https://kanata-river-court-default-rtdb.firebaseio.com",
     clinicId: "st-gabriel-2027",
+    coachEmails: [],
     coachPin: "1234",
     shareUrl: "https://forwardpickleball.org/apps/clinic/"
   };
 
   const LOCAL_SLOTS_KEY = "fp-clinic-slots-v1";
   const LOCAL_REGS_KEY = "fp-clinic-regs-v1";
-  const MY_REGS_KEY = "fp-clinic-my-regs-v1";
+  const DEMO_USER_KEY = "fp-clinic-demo-user-v1";
   const THEME_KEY = "fp-clinic-theme-v1";
 
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
 
-  // Default late-March draft slots at St. Gabriel School, Kanata
   const DEFAULT_SLOTS = {
     "slot-mar25-1800": {
       id: "slot-mar25-1800",
@@ -495,11 +608,12 @@
     }
   };
 
+  let currentUser = null; // { uid, displayName, email, photoURL, isDemo }
   let slotsMap = {};
   let regsMap = {};
-  let myRegIds = [];
   let isCoach = false;
-  let fbConnected = false;
+  let fbAuthReady = false;
+  let fbDbConnected = false;
   let fbDb = null;
   let activeModalSlotId = null;
   let toastTimer = null;
@@ -527,14 +641,11 @@
     try {
       const s = localStorage.getItem(LOCAL_SLOTS_KEY);
       const r = localStorage.getItem(LOCAL_REGS_KEY);
-      const m = localStorage.getItem(MY_REGS_KEY);
       slotsMap = s ? JSON.parse(s) : JSON.parse(JSON.stringify(DEFAULT_SLOTS));
       regsMap = r ? JSON.parse(r) : {};
-      myRegIds = m ? JSON.parse(m) : [];
     } catch {
       slotsMap = JSON.parse(JSON.stringify(DEFAULT_SLOTS));
       regsMap = {};
-      myRegIds = [];
     }
   }
 
@@ -542,7 +653,6 @@
     try {
       localStorage.setItem(LOCAL_SLOTS_KEY, JSON.stringify(slotsMap));
       localStorage.setItem(LOCAL_REGS_KEY, JSON.stringify(regsMap));
-      localStorage.setItem(MY_REGS_KEY, JSON.stringify(myRegIds));
     } catch {}
   }
 
@@ -550,9 +660,7 @@
     const [hStr, mStr] = String(hhmm || "18:00").split(":");
     const h = parseInt(hStr, 10) || 0;
     const m = parseInt(mStr, 10) || 0;
-    const suffix = h >= 12 ? "PM" : "AM";
-    const h12 = (h % 12) || 12;
-    return h12 + ":" + String(m).padStart(2, "0") + " " + suffix;
+    return ((h % 12) || 12) + ":" + String(m).padStart(2, "0") + " " + (h >= 12 ? "PM" : "AM");
   }
 
   function addMinutes(hhmm, mins) {
@@ -564,8 +672,7 @@
   function formatDateHeading(isoDate) {
     try {
       const [y, m, d] = isoDate.split("-").map(Number);
-      const dt = new Date(y, m - 1, d);
-      return dt.toLocaleDateString("en-CA", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+      return new Date(y, m - 1, d).toLocaleDateString("en-CA", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
     } catch {
       return isoDate;
     }
@@ -573,6 +680,12 @@
 
   function firstNameOnly(fullName) {
     return String(fullName || "").trim().split(/\s+/)[0] || "Player";
+  }
+
+  function getInitials(name, email) {
+    const src = (name || email || "P").trim();
+    const parts = src.split(/\s+/);
+    return (parts.length > 1 ? parts[0][0] + parts[1][0] : src.slice(0, 2)).toUpperCase();
   }
 
   function getSlotRegs(slotId) {
@@ -599,23 +712,56 @@
     return { confirmed, waitlist, confirmedSpots, spotsLeft: Math.max(0, max - confirmedSpots), max };
   }
 
+  function isMyReg(reg) {
+    if (!currentUser || !reg) return false;
+    if (reg.uid && currentUser.uid && reg.uid === currentUser.uid) return true;
+    if (reg.email && currentUser.email && reg.email.toLowerCase() === currentUser.email.toLowerCase()) return true;
+    return false;
+  }
+
   function render() {
+    const signedIn = !!currentUser;
+    $("loginPage").classList.toggle("hidden", signedIn);
+    $("appContent").classList.toggle("hidden", !signedIn);
+    $("coachModeBtn").classList.toggle("hidden", !signedIn);
+
+    const slotCount = Object.values(slotsMap || {}).filter(Boolean).length;
+    $("loginSlotCount").textContent = slotCount + " upcoming 45-min " + (slotCount === 1 ? "session" : "sessions") + " available";
+    $("demoLoginSection").classList.toggle("hidden", fbAuthReady);
+
+    if (!signedIn) return;
+
+    // User bar
+    $("userNameText").textContent = currentUser.displayName || firstNameOnly(currentUser.email);
+    $("userEmailText").textContent = currentUser.email + (currentUser.isDemo ? " (Preview)" : "");
+    if (currentUser.photoURL) {
+      $("userAvatarImg").src = currentUser.photoURL;
+      $("userAvatarImg").classList.remove("hidden");
+      $("userAvatarInitials").classList.add("hidden");
+    } else {
+      $("userAvatarImg").classList.add("hidden");
+      $("userAvatarInitials").textContent = getInitials(currentUser.displayName, currentUser.email);
+      $("userAvatarInitials").classList.remove("hidden");
+    }
+
     $("coachPanel").classList.toggle("hidden", !isCoach);
     $("coachModeBtn").classList.toggle("active", isCoach);
     $("coachModeBtn").textContent = isCoach ? "👑 Coach Mode ON" : "🔐 Coach Mode";
-    $("rulesNotice").classList.toggle("hidden", !isCoach || fbConnected);
+    $("rulesNotice").classList.toggle("hidden", !isCoach || (fbDbConnected && fbAuthReady));
 
     const statusEl = $("syncStatusText");
-    if (fbConnected) {
-      statusEl.innerHTML = '<span class="dot live"></span><strong>Live Sync Active</strong> · Spots update in real time';
+    if (fbDbConnected && fbAuthReady) {
+      statusEl.innerHTML = '<span class="dot live"></span><strong>Google Sign-In &amp; Live Sync Active</strong> · Spots update in real time';
+    } else if (fbDbConnected) {
+      statusEl.innerHTML = '<span class="dot live"></span><strong>Live Sync Active</strong> · Add Firebase API key to enable Google OAuth';
     } else {
-      statusEl.innerHTML = '<span class="dot demo"></span><strong>Draft Preview Mode</strong> · Ready to connect Firebase rules';
+      statusEl.innerHTML = '<span class="dot demo"></span><strong>Draft Preview Mode</strong> · Saved on this device until Firebase rules &amp; API key are set';
     }
 
-    // My Registrations section
-    const myRegs = myRegIds
-      .map(id => regsMap[id])
-      .filter(r => r && slotsMap[r.slotId]);
+    // My Registrations (by Google UID / Gmail)
+    const myRegs = Object.values(regsMap || {})
+      .filter(r => isMyReg(r) && slotsMap[r.slotId])
+      .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
     $("myBookingsSection").classList.toggle("hidden", myRegs.length === 0);
     $("myBookingsList").innerHTML = myRegs.map(r => {
       const slot = slotsMap[r.slotId];
@@ -625,14 +771,14 @@
       return '<div class="coach-roster-row' + (isWait ? " waitlist" : "") + '">' +
         '<div><strong>' + esc(formatDateHeading(slot.date)) + '</strong> · ' +
         esc(formatTime12(slot.startTime)) + '–' + esc(formatTime12(endT)) +
-        '<div class="note" style="margin:0;">' + esc(slot.topic) + ' · ' + esc(r.name) +
-        ' (' + r.players + (r.players === 1 ? ' player' : ' players') + ')' +
+        '<div class="note" style="margin:0;">' + esc(slot.topic) + ' · ' +
+        r.players + (r.players === 1 ? ' player' : ' players') +
         (isWait ? ' · <strong>Waitlist</strong>' : ' · Confirmed') + '</div></div>' +
         '<button type="button" class="danger-btn sm-btn" data-cancel-reg="' + esc(r.id) + '">Cancel</button>' +
       '</div>';
     }).join("");
 
-    // Group slots by date
+    // Schedule cards
     const sortedSlots = Object.values(slotsMap || {})
       .filter(Boolean)
       .sort((a, b) => (a.date + " " + a.startTime).localeCompare(b.date + " " + b.startTime));
@@ -657,6 +803,7 @@
         const pillTxt = occ.spotsLeft === 0
           ? "Full" + (occ.waitlist.length ? " · " + occ.waitlist.length + " waitlist" : "")
           : occ.spotsLeft + " of " + occ.max + (occ.spotsLeft === 1 ? " spot left" : " spots left");
+        const alreadyBooked = getSlotRegs(slot.id).some(isMyReg);
 
         const bookedHtml = occ.confirmed.length
           ? '<div class="booked-list"><span>Registered:</span>' +
@@ -677,7 +824,9 @@
               return '<div class="coach-roster-row' + (isW ? " waitlist" : "") + '">' +
                 '<div><strong>' + esc(r.name) + '</strong> (' + r.players + 'p · ' + esc(r.level || "—") + ')' +
                 (isW ? ' <span class="pill low" style="padding:.05rem .4rem;font-size:.7rem;">Waitlist</span>' : '') +
-                '<div class="note" style="margin:0;">📞 ' + esc(r.contact || "—") + (r.notes ? ' · 📝 ' + esc(r.notes) : '') + '</div></div>' +
+                '<div class="note" style="margin:0;">✉️ ' + esc(r.email || r.contact || "—") +
+                (r.phone ? ' · 📞 ' + esc(r.phone) : '') +
+                (r.notes ? ' · 📝 ' + esc(r.notes) : '') + '</div></div>' +
                 '<div style="display:flex;gap:.35rem;align-items:center;">' +
                   '<button type="button" class="ghost-btn sm-btn" data-toggle-paid="' + esc(r.id) + '">' +
                     (r.paid ? '✅ Paid' : '💲 Mark Paid') +
@@ -705,8 +854,8 @@
           bookedHtml +
           '<div class="slot-actions">' +
             '<span class="note" style="margin:0;">📍 ' + esc(slot.location || "St. Gabriel School, Kanata") + '</span>' +
-            '<button type="button" class="' + (occ.spotsLeft > 0 ? "primary" : "secondary") + ' sm-btn" data-open-reg="' + esc(slot.id) + '">' +
-              (occ.spotsLeft > 0 ? "Register Now" : "Join Waitlist") +
+            '<button type="button" class="' + (alreadyBooked ? "secondary" : (occ.spotsLeft > 0 ? "primary" : "secondary")) + ' sm-btn" data-open-reg="' + esc(slot.id) + '">' +
+              (alreadyBooked ? "Booked · Add More" : (occ.spotsLeft > 0 ? "Register with Gmail" : "Join Waitlist")) +
             '</button>' +
           '</div>' +
           coachHtml +
@@ -717,7 +866,7 @@
     }).join("");
   }
 
-  /* ---------- Firebase Sync ---------- */
+  /* ---------- Firebase Auth & Realtime DB ---------- */
   function loadScript(src) {
     return new Promise((resolve, reject) => {
       const s = document.createElement("script");
@@ -728,29 +877,25 @@
     });
   }
 
-  async function initFirebase() {
+  function applySignedInUser(user) {
+    currentUser = user;
+    if (user && user.email && CLINIC_CONFIG.coachEmails.some(e => e.toLowerCase() === user.email.toLowerCase())) {
+      isCoach = true;
+    }
+    if (!user) isCoach = false;
+    render();
+    if (user && fbDb && !fbDbConnected) attachDatabaseListeners();
+  }
+
+  async function attachDatabaseListeners() {
+    if (!fbDb) return;
     try {
-      if (!window.firebase) {
-        await loadScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js");
-        await loadScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js");
-      }
-      const app = firebase.apps.length
-        ? firebase.app()
-        : firebase.initializeApp({ databaseURL: CLINIC_CONFIG.databaseURL });
-      fbDb = app.database();
       const baseRef = fbDb.ref("clinics/" + CLINIC_CONFIG.clinicId);
-
-      // Probe read access
       const snap = await baseRef.child("slots").once("value");
-      fbConnected = true;
-
+      fbDbConnected = true;
       if (!snap.exists()) {
-        // Seed initial late-March St. Gabriel draft slots on first run
-        try {
-          await baseRef.child("slots").set(DEFAULT_SLOTS);
-        } catch {}
+        try { await baseRef.child("slots").set(DEFAULT_SLOTS); } catch {}
       }
-
       baseRef.child("slots").on("value", s => {
         slotsMap = s.val() || {};
         saveLocalData();
@@ -762,20 +907,112 @@
         render();
       });
     } catch {
-      fbConnected = false;
+      fbDbConnected = false;
       render();
     }
   }
 
+  async function initFirebase() {
+    try {
+      if (!window.firebase) {
+        await loadScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js");
+        await loadScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js");
+        await loadScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js");
+      }
+      const cfg = { databaseURL: CLINIC_CONFIG.databaseURL };
+      if (CLINIC_CONFIG.apiKey) {
+        cfg.apiKey = CLINIC_CONFIG.apiKey;
+        cfg.authDomain = CLINIC_CONFIG.authDomain;
+      }
+      const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(cfg);
+      fbDb = app.database();
+
+      if (CLINIC_CONFIG.apiKey) {
+        fbAuthReady = true;
+        firebase.auth().getRedirectResult().catch(() => {});
+        firebase.auth().onAuthStateChanged(u => {
+          if (u) {
+            applySignedInUser({
+              uid: u.uid,
+              displayName: u.displayName || firstNameOnly(u.email),
+              email: u.email || "",
+              photoURL: u.photoURL || "",
+              isDemo: false
+            });
+          } else {
+            applySignedInUser(null);
+          }
+        });
+      } else {
+        // Restore preview Gmail login if user signed in during draft testing
+        try {
+          const saved = localStorage.getItem(DEMO_USER_KEY);
+          if (saved) applySignedInUser(JSON.parse(saved));
+        } catch {}
+      }
+      attachDatabaseListeners();
+    } catch {
+      render();
+    }
+  }
+
+  $("googleSignInBtn").addEventListener("click", async () => {
+    const err = $("loginError");
+    err.classList.add("hidden");
+    if (!fbAuthReady || !window.firebase) {
+      err.textContent = "Google Sign-In needs the Firebase Web API key configured first. Use the Gmail Preview login below to test right now.";
+      err.classList.remove("hidden");
+      return;
+    }
+    const provider = new firebase.auth.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+    try {
+      await firebase.auth().signInWithPopup(provider);
+    } catch (e) {
+      const code = e && e.code || "";
+      if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
+        await firebase.auth().signInWithRedirect(provider);
+      } else if (code !== "auth/popup-closed-by-user") {
+        err.textContent = (e && e.message) ? e.message : "Could not sign in with Google.";
+        err.classList.remove("hidden");
+      }
+    }
+  });
+
+  $("demoSignInBtn").addEventListener("click", () => {
+    const name = $("demoName").value.trim();
+    const email = $("demoEmail").value.trim().toLowerCase();
+    const err = $("loginError");
+    err.classList.add("hidden");
+    if (!name) { err.textContent = "Please enter your name."; err.classList.remove("hidden"); return; }
+    if (!email || !email.includes("@")) { err.textContent = "Please enter a valid Gmail address."; err.classList.remove("hidden"); return; }
+    const demoUser = {
+      uid: "demo-" + email.replace(/[^a-z0-9]/g, ""),
+      displayName: name,
+      email,
+      photoURL: "",
+      isDemo: true
+    };
+    try { localStorage.setItem(DEMO_USER_KEY, JSON.stringify(demoUser)); } catch {}
+    applySignedInUser(demoUser);
+    showToast("Signed in as " + email);
+  });
+
+  $("signOutBtn").addEventListener("click", async () => {
+    try { localStorage.removeItem(DEMO_USER_KEY); } catch {}
+    if (fbAuthReady && window.firebase) {
+      try { await firebase.auth().signOut(); } catch {}
+    }
+    applySignedInUser(null);
+    showToast("Signed out");
+  });
+
   async function writeSlot(slot) {
     slotsMap[slot.id] = slot;
     saveLocalData();
-    if (fbConnected && fbDb) {
-      try {
-        await fbDb.ref("clinics/" + CLINIC_CONFIG.clinicId + "/slots/" + slot.id).set(slot);
-      } catch {
-        fbConnected = false;
-      }
+    if (fbDbConnected && fbDb) {
+      try { await fbDb.ref("clinics/" + CLINIC_CONFIG.clinicId + "/slots/" + slot.id).set(slot); }
+      catch { fbDbConnected = false; }
     }
     render();
   }
@@ -784,10 +1021,8 @@
     delete slotsMap[slotId];
     Object.keys(regsMap).forEach(rid => { if (regsMap[rid] && regsMap[rid].slotId === slotId) delete regsMap[rid]; });
     saveLocalData();
-    if (fbConnected && fbDb) {
-      try {
-        await fbDb.ref("clinics/" + CLINIC_CONFIG.clinicId + "/slots/" + slotId).remove();
-      } catch {}
+    if (fbDbConnected && fbDb) {
+      try { await fbDb.ref("clinics/" + CLINIC_CONFIG.clinicId + "/slots/" + slotId).remove(); } catch {}
     }
     render();
   }
@@ -795,30 +1030,25 @@
   async function writeReg(reg) {
     regsMap[reg.id] = reg;
     saveLocalData();
-    if (fbConnected && fbDb) {
-      try {
-        await fbDb.ref("clinics/" + CLINIC_CONFIG.clinicId + "/registrations/" + reg.id).set(reg);
-      } catch {
-        fbConnected = false;
-      }
+    if (fbDbConnected && fbDb) {
+      try { await fbDb.ref("clinics/" + CLINIC_CONFIG.clinicId + "/registrations/" + reg.id).set(reg); }
+      catch { fbDbConnected = false; }
     }
     render();
   }
 
   async function deleteReg(regId) {
     delete regsMap[regId];
-    myRegIds = myRegIds.filter(id => id !== regId);
     saveLocalData();
-    if (fbConnected && fbDb) {
-      try {
-        await fbDb.ref("clinics/" + CLINIC_CONFIG.clinicId + "/registrations/" + regId).remove();
-      } catch {}
+    if (fbDbConnected && fbDb) {
+      try { await fbDb.ref("clinics/" + CLINIC_CONFIG.clinicId + "/registrations/" + regId).remove(); } catch {}
     }
     render();
   }
 
   /* ---------- Modals & Actions ---------- */
   function openRegisterModal(slotId) {
+    if (!currentUser) return;
     const slot = slotsMap[slotId];
     if (!slot) return;
     activeModalSlotId = slotId;
@@ -827,6 +1057,9 @@
     $("regModalTitle").textContent = occ.spotsLeft > 0 ? "Register for Clinic" : "Join Waitlist";
     $("regSlotSummary").textContent = formatDateHeading(slot.date) + " · " +
       formatTime12(slot.startTime) + "–" + formatTime12(endT) + " · " + slot.topic;
+    $("regAvatarInitials").textContent = getInitials(currentUser.displayName, currentUser.email);
+    $("regAccountName").textContent = currentUser.displayName;
+    $("regAccountEmail").textContent = currentUser.email;
 
     const maxBook = occ.spotsLeft > 0 ? occ.spotsLeft : Math.min(4, occ.max);
     $("regPlayers").innerHTML = Array.from({ length: maxBook }, (_, i) => {
@@ -836,22 +1069,16 @@
     $("regConfirmBtn").textContent = occ.spotsLeft > 0 ? "Confirm Registration" : "Join Waitlist";
     $("regError").classList.add("hidden");
     $("regModal").classList.remove("hidden");
-    $("regName").focus();
   }
 
   $("regCancelBtn").addEventListener("click", () => $("regModal").classList.add("hidden"));
   $("regConfirmBtn").addEventListener("click", async () => {
     const slot = slotsMap[activeModalSlotId];
-    if (!slot) return;
-    const name = $("regName").value.trim();
-    const contact = $("regContact").value.trim();
+    if (!slot || !currentUser) return;
     const players = parseInt($("regPlayers").value, 10) || 1;
     const level = $("regLevel").value;
+    const phone = $("regPhone").value.trim();
     const notes = $("regNotes").value.trim();
-    const err = $("regError");
-    err.classList.add("hidden");
-    if (!name) { err.textContent = "Please enter your name."; err.classList.remove("hidden"); return; }
-    if (!contact) { err.textContent = "Please enter a phone number or email so the coach can reach you."; err.classList.remove("hidden"); return; }
 
     const occ = computeSlotOccupancy(slot);
     const isWait = occ.spotsLeft < players;
@@ -859,8 +1086,10 @@
     const reg = {
       id,
       slotId: slot.id,
-      name,
-      contact,
+      uid: currentUser.uid,
+      name: currentUser.displayName,
+      email: currentUser.email,
+      phone,
       players,
       level,
       notes,
@@ -868,14 +1097,12 @@
       paid: false,
       createdAt: Date.now()
     };
-    myRegIds.push(id);
     await writeReg(reg);
     $("regModal").classList.add("hidden");
     $("regNotes").value = "";
-    showToast(isWait ? "⏳ Added to waitlist for " + formatTime12(slot.startTime) : "✅ Registered for " + formatTime12(slot.startTime) + "!");
+    showToast(isWait ? "⏳ Added to waitlist for " + formatTime12(slot.startTime) : "✅ Registered with " + currentUser.email + "!");
   });
 
-  // Delegated clicks on schedule & my bookings
   document.addEventListener("click", async e => {
     const regBtn = e.target.closest("[data-open-reg]");
     if (regBtn) { openRegisterModal(regBtn.dataset.openReg); return; }
@@ -884,6 +1111,7 @@
     if (cancelBtn) {
       const reg = regsMap[cancelBtn.dataset.cancelReg];
       if (!reg) return;
+      if (!isCoach && !isMyReg(reg)) return;
       if (!confirm("Cancel registration for " + reg.name + "?")) return;
       await deleteReg(reg.id);
       showToast("Registration cancelled.");
@@ -953,8 +1181,7 @@
   $("addEveningBtn").addEventListener("click", async () => {
     const date = $("newDate").value;
     if (!date) { showToast("Pick a date first."); return; }
-    const times = ["18:00", "18:50", "19:40"];
-    for (const startTime of times) {
+    for (const startTime of ["18:00", "18:50", "19:40"]) {
       await writeSlot({
         id: "slot-" + date.replace(/-/g, "") + "-" + startTime.replace(":", "") + "-" + Math.random().toString(36).slice(2, 5),
         date,
@@ -970,7 +1197,6 @@
     showToast("✅ Added 3 evening 45-min slots on " + date);
   });
 
-  // Share link & Facebook post generator
   $("copyLinkBtn").addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(CLINIC_CONFIG.shareUrl);
@@ -993,7 +1219,7 @@
       const status = occ.spotsLeft > 0 ? occ.spotsLeft + "/" + occ.max + " spots open" : "FULL (waitlist)";
       lines.push("📅 " + formatDateHeading(s.date) + " · " + formatTime12(s.startTime) + "–" + formatTime12(endT) + " — " + s.topic + " (" + status + ")");
     });
-    lines.push("", "👉 Register online here: " + CLINIC_CONFIG.shareUrl);
+    lines.push("", "👉 Sign in with Google & register: " + CLINIC_CONFIG.shareUrl);
     try {
       await navigator.clipboard.writeText(lines.join("\n"));
       showToast("📋 Facebook post copied to clipboard!");
@@ -1003,10 +1229,10 @@
   });
 
   $("exportCsvBtn").addEventListener("click", () => {
-    const rows = [["Date", "Time", "Topic", "Player", "Contact", "Players", "Level", "Status", "Paid", "Notes"]];
+    const rows = [["Date", "Time", "Topic", "Player", "Gmail", "Phone", "Players", "Level", "Status", "Paid", "Notes"]];
     Object.values(regsMap || {}).forEach(r => {
       const s = slotsMap[r.slotId] || {};
-      rows.push([s.date || "", s.startTime || "", s.topic || "", r.name || "", r.contact || "", r.players || 1, r.level || "", r.waitlist ? "Waitlist" : "Confirmed", r.paid ? "Yes" : "No", r.notes || ""]);
+      rows.push([s.date || "", s.startTime || "", s.topic || "", r.name || "", r.email || "", r.phone || "", r.players || 1, r.level || "", r.waitlist ? "Waitlist" : "Confirmed", r.paid ? "Yes" : "No", r.notes || ""]);
     });
     const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\n");
     const a = document.createElement("a");
@@ -1022,13 +1248,13 @@
         ".write": false,
         clinics: {
           "$clinicId": {
-            meta: { ".read": true, ".write": true },
-            slots: { ".read": true, ".write": true },
+            meta: { ".read": true, ".write": "auth != null" },
+            slots: { ".read": true, ".write": "auth != null" },
             registrations: {
-              ".read": true,
+              ".read": "auth != null",
               "$regId": {
-                ".write": true,
-                ".validate": "!newData.exists() || (newData.child('slotId').isString() && newData.child('name').isString() && newData.child('players').isNumber() && newData.child('players').val() >= 1 && newData.child('players').val() <= 4)"
+                ".write": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid)",
+                ".validate": "!newData.exists() || (newData.child('slotId').isString() && newData.child('uid').val() === auth.uid && newData.child('email').isString() && newData.child('name').isString() && newData.child('players').isNumber() && newData.child('players').val() >= 1 && newData.child('players').val() <= 4)"
               }
             }
           }
@@ -1037,11 +1263,16 @@
     }, null, 2);
     try {
       await navigator.clipboard.writeText(rules);
-      showToast("🔑 Firebase rules JSON copied! Paste into Firebase Console → Rules.");
+      showToast("🔑 Firebase Auth rules copied! Paste into Firebase Console → Rules.");
     } catch {
       showToast("See clinic/firebase.rules.json in GitHub.");
     }
   });
+
+  // Detect Facebook/Instagram in-app browser (which blocks Google OAuth popups)
+  if (/FBAN|FBAV|Instagram/i.test(navigator.userAgent || "")) {
+    $("fbBrowserWarn").classList.remove("hidden");
+  }
 
   // Theme & Init
   applyTheme(document.documentElement.dataset.theme || "dark");
