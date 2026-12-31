@@ -443,6 +443,20 @@
           <button type="button" id="addEveningBtn" class="secondary">+ Add 3 Evening Slots (6:00 / 6:50 / 7:40)</button>
         </div>
       </div>
+
+      <div class="card" style="background:var(--surface);margin-bottom:0;">
+        <strong style="color:var(--heading);display:block;margin-bottom:.35rem;">📊 Google Sheet Auto-Sync</strong>
+        <p class="note" style="margin-bottom:.55rem;">Connect a Google Sheet via Apps Script so every new registration, payment toggle, or cancellation automatically updates a row in your spreadsheet.</p>
+        <div class="field" style="margin-bottom:.5rem;">
+          <label for="sheetsUrlInput">Google Apps Script Web App URL (ends with <code>/exec</code>)</label>
+          <input type="url" id="sheetsUrlInput" placeholder="https://script.google.com/macros/s/.../exec">
+        </div>
+        <div class="row">
+          <button type="button" id="saveSheetsUrlBtn" class="primary sm-btn">Save Sheet URL</button>
+          <button type="button" id="syncAllSheetBtn" class="secondary sm-btn">📊 Sync All Now</button>
+          <button type="button" id="copyAppsScriptBtn" class="ghost-btn sm-btn">📋 Copy Apps Script</button>
+        </div>
+      </div>
     </section>
 
     <!-- My Registrations (tied to signed-in Google account) -->
@@ -539,12 +553,14 @@
     clinicId: "st-gabriel-2027",
     coachEmails: [],
     coachPin: "1234",
+    sheetsWebhookUrl: "",
     shareUrl: "https://forwardpickleball.org/apps/clinic/"
   };
 
   const LOCAL_SLOTS_KEY = "fp-clinic-slots-v1";
   const LOCAL_REGS_KEY = "fp-clinic-regs-v1";
   const DEMO_USER_KEY = "fp-clinic-demo-user-v1";
+  const SHEETS_URL_KEY = "fp-clinic-sheets-url-v1";
   const THEME_KEY = "fp-clinic-theme-v1";
 
   const $ = id => document.getElementById(id);
@@ -1027,6 +1043,49 @@
     render();
   }
 
+  function getSheetsUrl() {
+    try {
+      const saved = (localStorage.getItem(SHEETS_URL_KEY) || "").trim();
+      if (saved) return saved;
+    } catch {}
+    return (CLINIC_CONFIG.sheetsWebhookUrl || "").trim();
+  }
+
+  function buildSheetRegPayload(reg) {
+    const slot = slotsMap[reg.slotId] || {};
+    const endT = slot.startTime ? addMinutes(slot.startTime, slot.durationMin || 45) : "";
+    return {
+      id: reg.id,
+      date: slot.date || "",
+      time: slot.startTime ? (formatTime12(slot.startTime) + "–" + formatTime12(endT)) : "",
+      topic: slot.topic || "",
+      name: reg.name || "",
+      email: reg.email || "",
+      phone: reg.phone || "",
+      players: reg.players || 1,
+      level: reg.level || "",
+      waitlist: !!reg.waitlist,
+      paid: !!reg.paid,
+      notes: reg.notes || ""
+    };
+  }
+
+  async function postToGoogleSheet(payload) {
+    const url = getSheetsUrl();
+    if (!url) return false;
+    try {
+      await fetch(url, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   async function writeReg(reg) {
     regsMap[reg.id] = reg;
     saveLocalData();
@@ -1034,6 +1093,7 @@
       try { await fbDb.ref("clinics/" + CLINIC_CONFIG.clinicId + "/registrations/" + reg.id).set(reg); }
       catch { fbDbConnected = false; }
     }
+    postToGoogleSheet({ action: "upsert", reg: buildSheetRegPayload(reg) });
     render();
   }
 
@@ -1043,6 +1103,7 @@
     if (fbDbConnected && fbDb) {
       try { await fbDb.ref("clinics/" + CLINIC_CONFIG.clinicId + "/registrations/" + regId).remove(); } catch {}
     }
+    postToGoogleSheet({ action: "cancel", id: regId });
     render();
   }
 
@@ -1269,6 +1330,41 @@
     }
   });
 
+  $("saveSheetsUrlBtn").addEventListener("click", () => {
+    const url = $("sheetsUrlInput").value.trim();
+    if (url && !/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/.test(url)) {
+      showToast("⚠️ URL should look like https://script.google.com/macros/s/.../exec");
+      return;
+    }
+    try {
+      if (url) localStorage.setItem(SHEETS_URL_KEY, url);
+      else localStorage.removeItem(SHEETS_URL_KEY);
+    } catch {}
+    showToast(url ? "📊 Google Sheet URL saved!" : "Google Sheet URL cleared.");
+  });
+
+  $("syncAllSheetBtn").addEventListener("click", async () => {
+    const url = getSheetsUrl();
+    if (!url) {
+      showToast("⚠️ Paste and save your Apps Script Web App URL first.");
+      return;
+    }
+    const regs = Object.values(regsMap || {}).filter(Boolean).map(buildSheetRegPayload);
+    const ok = await postToGoogleSheet({ action: "syncAll", regs });
+    showToast(ok ? "📊 Synced " + regs.length + " registration(s) to Google Sheet!" : "⚠️ Could not reach Google Sheet URL.");
+  });
+
+  $("copyAppsScriptBtn").addEventListener("click", async () => {
+    try {
+      const resp = await fetch("google-sheets-sync.gs");
+      const code = await resp.text();
+      await navigator.clipboard.writeText(code);
+      showToast("📋 Apps Script copied! Paste into Google Sheets → Extensions → Apps Script.");
+    } catch {
+      showToast("Open clinic/google-sheets-sync.gs in GitHub to copy the script.");
+    }
+  });
+
   // Detect Facebook/Instagram in-app browser (which blocks Google OAuth popups)
   if (/FBAN|FBAV|Instagram/i.test(navigator.userAgent || "")) {
     $("fbBrowserWarn").classList.remove("hidden");
@@ -1279,6 +1375,7 @@
   $("themeDarkBtn").onclick = () => applyTheme("dark");
   $("themeSoftBtn").onclick = () => applyTheme("soft");
   $("newDate").value = "2027-03-25";
+  $("sheetsUrlInput").value = getSheetsUrl();
 
   loadLocalData();
   render();
