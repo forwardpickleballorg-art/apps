@@ -300,6 +300,7 @@
       <button type="button" id="themeSoftBtn" aria-pressed="false">🌤 Soft</button>
     </div>
     <button type="button" id="coachModeBtn" class="hdr-btn hidden">🔐 Coach Mode</button>
+    <button type="button" id="hdrSignOffBtn" class="hdr-btn hidden">🚪 Sign Off</button>
   </div>
 </header>
 
@@ -362,7 +363,7 @@
       </div>
       <div style="display:flex;gap:.4rem;flex-wrap:wrap;">
         <button type="button" id="copyLinkBtn" class="ghost-btn sm-btn">🔗 Share Link</button>
-        <button type="button" id="signOutBtn" class="secondary sm-btn">Sign Out</button>
+        <button type="button" id="signOutBtn" class="secondary sm-btn">🚪 Sign Off</button>
       </div>
     </div>
 
@@ -741,6 +742,7 @@
     $("loginPage").classList.toggle("hidden", signedIn);
     $("appContent").classList.toggle("hidden", !signedIn);
     $("coachModeBtn").classList.toggle("hidden", !signedIn);
+    $("hdrSignOffBtn").classList.toggle("hidden", !signedIn);
 
     const slotCount = Object.values(slotsMap || {}).filter(Boolean).length;
     $("loginSlotCount").textContent = slotCount + " upcoming 45-min " + (slotCount === 1 ? "session" : "sessions") + " available";
@@ -1017,14 +1019,16 @@
     showToast("Signed in as " + email);
   });
 
-  $("signOutBtn").addEventListener("click", async () => {
+  async function signOffUser() {
     try { localStorage.removeItem(DEMO_USER_KEY); } catch {}
     if (fbAuthReady && window.firebase) {
       try { await firebase.auth().signOut(); } catch {}
     }
     applySignedInUser(null);
-    showToast("Signed out");
-  });
+    showToast("Signed off");
+  }
+  $("signOutBtn").addEventListener("click", signOffUser);
+  $("hdrSignOffBtn").addEventListener("click", signOffUser);
 
   async function writeSlot(slot) {
     slotsMap[slot.id] = slot;
