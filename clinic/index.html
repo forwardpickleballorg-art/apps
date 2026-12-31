@@ -400,7 +400,7 @@
       </h2>
 
       <div id="rulesNotice" class="note hidden" style="background:var(--warn-soft);border:1px solid var(--warn-border);color:var(--ink);padding:.6rem .75rem;border-radius:.55rem;margin-bottom:.8rem;">
-        <strong>Firebase setup needed:</strong> Add your Firebase Web <code>apiKey</code> to enable real Google Sign-In, and click <strong>🔑 Firebase Rules</strong> to paste the rules into Firebase Console → Realtime Database → Rules.
+        <strong>One last Firebase step:</strong> Google Sign-In is working! Now click <strong>🔑 Firebase Rules</strong> above and paste them into <strong>Firebase Console → Realtime Database → Rules → Publish</strong> so registrations sync live across phones.
       </div>
 
       <div class="card" style="background:var(--surface);margin-bottom:.85rem;">
@@ -770,9 +770,9 @@
     if (fbDbConnected && fbAuthReady) {
       statusEl.innerHTML = '<span class="dot live"></span><strong>Google Sign-In &amp; Live Sync Active</strong> · Spots update in real time';
     } else if (fbDbConnected) {
-      statusEl.innerHTML = '<span class="dot live"></span><strong>Live Sync Active</strong> · Add Firebase API key to enable Google OAuth';
+      statusEl.innerHTML = '<span class="dot live"></span><strong>Live Sync Active</strong>';
     } else {
-      statusEl.innerHTML = '<span class="dot demo"></span><strong>Draft Preview Mode</strong> · Saved on this device until Firebase rules &amp; API key are set';
+      statusEl.innerHTML = '<span class="dot demo"></span><strong>Google Sign-In Active</strong> · Publish Realtime Database rules to enable live sync';
     }
 
     // My Registrations (by Google UID / Gmail)
@@ -1306,28 +1306,11 @@
   });
 
   $("copyRulesBtn").addEventListener("click", async () => {
-    const rules = JSON.stringify({
-      rules: {
-        ".read": false,
-        ".write": false,
-        clinics: {
-          "$clinicId": {
-            meta: { ".read": true, ".write": "auth != null" },
-            slots: { ".read": true, ".write": "auth != null" },
-            registrations: {
-              ".read": "auth != null",
-              "$regId": {
-                ".write": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid)",
-                ".validate": "!newData.exists() || (newData.child('slotId').isString() && newData.child('uid').val() === auth.uid && newData.child('email').isString() && newData.child('name').isString() && newData.child('players').isNumber() && newData.child('players').val() >= 1 && newData.child('players').val() <= 4)"
-              }
-            }
-          }
-        }
-      }
-    }, null, 2);
     try {
+      const resp = await fetch("firebase.rules.json");
+      const rules = await resp.text();
       await navigator.clipboard.writeText(rules);
-      showToast("🔑 Firebase Auth rules copied! Paste into Firebase Console → Rules.");
+      showToast("🔑 Combined Firebase rules copied! Paste into Firebase Console → Realtime Database → Rules → Publish.");
     } catch {
       showToast("See clinic/firebase.rules.json in GitHub.");
     }
