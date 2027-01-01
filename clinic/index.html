@@ -343,7 +343,7 @@
       </div>
 
       <div style="margin-top:1.1rem;padding-top:.85rem;border-top:1px solid var(--border);font-size:.82rem;color:var(--muted);">
-        📍 St. Gabriel School, Kanata · 1.5 hrs (6:30–8:00 PM) · 1–4 players<br>
+        📍 St. Gabriel School, Kanata · 1.5 hrs (6:30–8:00 PM) · Up to 6 players<br>
         <span id="loginSlotCount">Loading clinic series…</span>
       </div>
     </div>
@@ -379,7 +379,7 @@
       </div>
       <div class="info-box">
         <div class="lbl">Group Size</div>
-        <div class="val">Small group · 1–4 players</div>
+        <div class="val">Small group · Up to 6 players</div>
       </div>
     </div>
 
@@ -416,12 +416,14 @@
             <input type="time" id="newTime" value="18:30">
           </div>
           <div class="field">
-            <label for="newMax">Max Players (1–4)</label>
+            <label for="newMax">Max Players (1–6)</label>
             <select id="newMax">
               <option value="1">1 player (Private)</option>
               <option value="2">Up to 2 players</option>
               <option value="3">Up to 3 players</option>
-              <option value="4" selected>Up to 4 players</option>
+              <option value="4">Up to 4 players</option>
+              <option value="5">Up to 5 players</option>
+              <option value="6" selected>Up to 6 players</option>
             </select>
           </div>
           <div class="field">
@@ -578,7 +580,7 @@
       datesLabel: "Mondays: March 22, April 5 & April 12, 2027",
       startTime: "18:30",
       durationMin: 90,
-      maxPlayers: 4,
+      maxPlayers: 6,
       topic: "Clinic 1 — 3-Week Monday Series",
       level: "All Levels",
       price: "",
@@ -590,7 +592,7 @@
       datesLabel: "Mondays: April 19, April 26 & May 3, 2027",
       startTime: "18:30",
       durationMin: 90,
-      maxPlayers: 4,
+      maxPlayers: 6,
       topic: "Clinic 2 — 3-Week Monday Series",
       level: "All Levels",
       price: "",
@@ -686,7 +688,7 @@
 
   function computeSlotOccupancy(slot) {
     const regs = getSlotRegs(slot.id);
-    const max = Number(slot.maxPlayers) || 4;
+    const max = Number(slot.maxPlayers) || 6;
     let confirmedSpots = 0;
     const confirmed = [];
     const waitlist = [];
@@ -909,6 +911,13 @@
 
       if (!snap.exists()) {
         try { await baseRef.child("slots").set(DEFAULT_SLOTS); } catch {}
+      } else {
+        const cur = snap.val() || {};
+        for (const id of ["clinic-1", "clinic-2"]) {
+          if (cur[id] && Number(cur[id].maxPlayers) === 4) {
+            try { await baseRef.child("slots/" + id + "/maxPlayers").set(6); } catch {}
+          }
+        }
       }
       attachedBaseRef = baseRef;
       baseRef.child("slots").on("value", s => {
@@ -1125,7 +1134,7 @@
     $("regAccountName").textContent = currentUser.displayName;
     $("regAccountEmail").textContent = currentUser.email;
 
-    const maxBook = occ.spotsLeft > 0 ? occ.spotsLeft : Math.min(4, occ.max);
+    const maxBook = Math.min(4, occ.spotsLeft > 0 ? occ.spotsLeft : occ.max);
     $("regPlayers").innerHTML = Array.from({ length: maxBook }, (_, i) => {
       const n = i + 1;
       return '<option value="' + n + '">' + n + (n === 1 ? " player" : " players") + '</option>';
@@ -1232,7 +1241,7 @@
       datesLabel,
       startTime,
       durationMin: 90,
-      maxPlayers: parseInt($("newMax").value, 10) || 4,
+      maxPlayers: parseInt($("newMax").value, 10) || 6,
       topic: $("newTopic").value.trim() || "Pickleball Coaching Clinic",
       level: $("newLevel").value.trim() || "All Levels",
       price: $("newPrice").value.trim(),
@@ -1256,7 +1265,7 @@
     const sorted = Object.values(slotsMap || {}).sort((a, b) => (a.date + a.startTime).localeCompare(b.date + b.startTime));
     const lines = [
       "🟡 Pickleball Coaching Clinics at St. Gabriel School (Kanata)!",
-      "3-Monday small-group series · 1.5 hours each (6:30–8:00 PM) · 1–4 players.",
+      "3-Monday small-group series · 1.5 hours each (6:30–8:00 PM) · Up to 6 players.",
       ""
     ];
     sorted.forEach(s => {
