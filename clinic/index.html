@@ -504,17 +504,16 @@
       <div class="field">
         <label for="regLevel">Approx. Level / DUPR</label>
         <select id="regLevel">
-          <option value="Beginner (2.0–2.5)">Beginner (2.0–2.5)</option>
-          <option value="Novice (2.5–3.0)">Novice (2.5–3.0)</option>
-          <option value="Intermediate (3.0–3.5)" selected>Intermediate (3.0–3.5)</option>
-          <option value="Upper Int. (3.5–4.0)">Upper Int. (3.5–4.0)</option>
-          <option value="Advanced (4.0+)">Advanced (4.0+)</option>
+          <option value="Advanced Novice (2.8–2.9)">Advanced Novice (2.8 – 2.9)</option>
+          <option value="Intermediate (3.0–3.2)" selected>Intermediate (3.0 – 3.2)</option>
+          <option value="Advanced Intermediate (3.3+)">Advanced Intermediate (3.3+)</option>
+          <option value="Upper Int. (3.4–3.6+)">Upper Int. (3.4 – 3.6+)</option>
         </select>
       </div>
     </div>
     <div class="field">
-      <label for="regPhone">Phone Number (optional — coach only)</label>
-      <input type="tel" id="regPhone" placeholder="e.g. 613-555-0123 (for last-minute updates)" maxlength="40">
+      <label for="regPhone">Phone Number *</label>
+      <input type="tel" id="regPhone" placeholder="e.g. 613-555-0123" maxlength="40" required>
     </div>
     <div class="field">
       <label for="regNotes">Note for Coach (optional)</label>
@@ -1171,10 +1170,17 @@
   $("regConfirmBtn").addEventListener("click", async () => {
     const slot = slotsMap[activeModalSlotId];
     if (!slot || !currentUser) return;
+    $("regError").classList.add("hidden");
     const players = parseInt($("regPlayers").value, 10) || 1;
     const level = $("regLevel").value;
     const phone = $("regPhone").value.trim();
     const notes = $("regNotes").value.trim();
+    if (!phone) {
+      $("regError").textContent = "Please enter your phone number.";
+      $("regError").classList.remove("hidden");
+      $("regPhone").focus();
+      return;
+    }
 
     const occ = computeSlotOccupancy(slot);
     const isWait = occ.spotsLeft < players;
