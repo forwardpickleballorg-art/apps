@@ -345,7 +345,7 @@
 
       <div style="margin-top:1.1rem;padding-top:.85rem;border-top:1px solid var(--border);font-size:.82rem;color:var(--muted);">
         📍 <a href="https://www.google.com/maps/search/?api=1&amp;query=St.+Gabriel+School,+400+Keyrock+Drive,+Kanata,+ON+K2T+0G6" target="_blank" rel="noopener" style="color:var(--link);">St. Gabriel School · 400 Keyrock Dr, Kanata</a> · 1.5 hrs (6:30–8:00 PM)<br>
-        💵 <strong>$59 per clinic</strong> · 15% discount for social, city &amp; non-profit workers (e.g., police, firefighters)<br>
+        💵 <strong>$59 per clinic</strong> — Giving back to our <strong>Kanata</strong> and <strong>Ottawa</strong> community! Social workers, city staff, non-profit workers, police officers, and firefighters receive a <strong>15% community discount</strong>.<br>
         <span id="loginSlotCount">Loading clinic series…</span>
       </div>
     </div>
@@ -383,9 +383,9 @@
         <div class="lbl">Group Size</div>
         <div class="val">Small group · Up to 6 players</div>
       </div>
-      <div class="info-box">
-        <div class="lbl">Pricing</div>
-        <div class="val">$59 / clinic · 15% off for social, city &amp; non-profit workers (police, firefighters)</div>
+      <div id="pricingInfo" class="info-box" style="grid-column:1/-1;background:var(--kitchen-soft);border-color:var(--kitchen-border);">
+        <div class="lbl" style="color:var(--sit-fg);">Pricing &amp; Community Discount</div>
+        <div class="val" style="font-weight:500;line-height:1.45;"><strong>$59 per clinic</strong> — Giving back to our <strong>Kanata</strong> and <strong>Ottawa</strong> community! Social workers, city staff, non-profit workers, police officers, and firefighters receive a <strong>15% community discount</strong>.</div>
       </div>
     </div>
 
@@ -864,7 +864,7 @@
           '<span>⏰ ' + esc(formatTime12(slot.startTime)) + ' – ' + esc(formatTime12(endT)) + ' (' + esc(formatDuration(dur)) + ')</span>' +
           '<span>🎯 ' + esc(slot.level || "All Levels") + '</span>' +
           '<span>👥 Max ' + occ.max + ' players</span>' +
-          (slot.price ? '<span>💵 ' + esc(slot.price) + '</span>' : '') +
+          (slot.price ? '<span>💵 ' + esc(slot.price) + ' · <a href="#pricingInfo" style="color:var(--sit-fg);text-decoration:underline;">15% community discount details ↑</a></span>' : '') +
         '</div>' +
         bookedHtml +
         '<div class="slot-actions">' +
@@ -1303,7 +1303,7 @@
     const lines = [
       "🟡 Pickleball Coaching Clinics at St. Gabriel School (400 Keyrock Dr, Kanata)!",
       "3-Monday small-group series · 1.5 hours each (6:30–8:00 PM) · Up to 6 players.",
-      "💵 $59 per clinic (15% discount for social, city & non-profit workers, e.g., police & firefighters).",
+      "💵 $59 per clinic — Giving back to our Kanata and Ottawa community! Social workers, city staff, non-profit workers, police officers, and firefighters receive a 15% community discount.",
       ""
     ];
     sorted.forEach(s => {
