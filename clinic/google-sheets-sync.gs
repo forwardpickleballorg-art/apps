@@ -127,9 +127,15 @@ function sendConfirmationEmail_(reg) {
       "Fee: $59 per player, per clinic (3 Mondays). Social workers, city staff, non-profit workers, police officers, and firefighters in Kanata & Ottawa receive a 15% community discount.",
       "Required gear: Protective eyewear / eye protection gear (required) and clean indoor non-marking court shoes, plus your paddle & water bottle.",
       "",
-      "--- Safety & Injury Waiver Record ---",
+      "--- Safety & Injury Waiver (Accepted) ---",
       "Waiver Accepted: " + formatWaiverCell_(reg),
-      "By registering, you confirmed that protective eyewear is required and that you are responsible for your own safety during the clinic.",
+      "Player: " + (reg.name || "—") + " (" + to + ")",
+      "",
+      "Waiver Terms Agreed To:",
+      "1. Inherent Risk: Pickleball is an active sport that carries inherent risks of physical injury.",
+      "2. Eye Protection Required: Protective eyewear / eye protection gear is required for on-court play, along with clean indoor non-marking court shoes.",
+      "3. Personal Responsibility: Each player is solely responsible for their own safety, warm-up, protective eyewear, and physical well-being at all times on and off the court.",
+      "4. Release of Liability: By registering and participating in this clinic, the player acknowledges and agrees to this injury waiver. Neither the coach, Forward Pickleball, KPC (Kanata Pickleball Club), nor St. Gabriel School assumes liability for any injury, accident, or loss during the clinic.",
       ""
     );
   }
