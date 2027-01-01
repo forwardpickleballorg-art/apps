@@ -138,6 +138,36 @@
     display: inline-block; background: var(--kitchen); color: #fff; text-decoration: none;
     padding: .75rem 1.4rem; border-radius: .6rem; font-weight: 700; font-size: .98rem;
   }
+  .highlight-banner {
+    background: var(--kitchen-soft);
+    border: 2px solid var(--kitchen-border);
+    border-radius: .85rem;
+    padding: 1.25rem 1.35rem;
+    margin-bottom: 1.25rem;
+    text-align: center;
+  }
+  .highlight-banner .banner-tag {
+    display: inline-block;
+    font-size: .85rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--sit-fg);
+    margin-bottom: .4rem;
+  }
+  .highlight-banner p {
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.45;
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .highlight-banner .banner-sub {
+    margin-top: .5rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--sit-fg);
+  }
   footer { text-align: center; color: var(--muted); font-size: .84rem; padding: 0 1rem 2rem; }
 </style>
 </head>
@@ -158,6 +188,11 @@
 </header>
 
 <main>
+  <section class="highlight-banner" aria-label="Coaching approach and tentative schedule notice">
+    <div class="banner-tag">⚡ Tentative Agenda Only</div>
+    <p>This agenda is tentative and may be tailored to each group. We coach using modern body mechanics — with a proven track record of helping players improve by 0.1 level within 5 minutes.</p>
+  </section>
+
   <!-- ==================== CLINIC 1 AGENDA ==================== -->
   <section id="clinic-1" class="clinic-section">
     <div class="clinic-head">

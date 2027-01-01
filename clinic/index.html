@@ -809,7 +809,7 @@
             : "Open");
       const alreadyBooked = getSlotRegs(slot.id).some(isMyReg);
 
-      const bookedHtml = occ.confirmed.length
+      const bookedHtml = (isCoach && occ.confirmed.length)
         ? '<div class="booked-list"><span>Registered:</span>' +
           occ.confirmed.map(r => '<span class="booked-chip">' + esc(firstNameOnly(r.name)) + (r.players > 1 ? ' ×' + r.players : '') + '</span>').join("") +
           '</div>'
