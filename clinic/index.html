@@ -896,6 +896,16 @@
     });
   }
 
+  let attachedBaseRef = null;
+
+  function detachDatabaseListeners() {
+    if (attachedBaseRef) {
+      try { attachedBaseRef.child("slots").off(); } catch {}
+      try { attachedBaseRef.child("registrations").off(); } catch {}
+      attachedBaseRef = null;
+    }
+  }
+
   function applySignedInUser(user) {
     currentUser = user;
     if (user && user.email && CLINIC_CONFIG.coachEmails.some(e => e.toLowerCase() === user.email.toLowerCase())) {
@@ -903,18 +913,29 @@
     }
     if (!user) isCoach = false;
     render();
-    if (user && fbDb && !fbDbConnected) attachDatabaseListeners();
+    if (fbDb) attachDatabaseListeners(!!user);
   }
 
-  async function attachDatabaseListeners() {
+  async function attachDatabaseListeners(isAuthenticated) {
     if (!fbDb) return;
+    detachDatabaseListeners();
     try {
       const baseRef = fbDb.ref("clinics/" + CLINIC_CONFIG.clinicId);
       const snap = await baseRef.child("slots").once("value");
       fbDbConnected = true;
+
+      if (!isAuthenticated) {
+        if (snap.exists() && snap.val()) {
+          slotsMap = snap.val();
+        }
+        render();
+        return;
+      }
+
       if (!snap.exists()) {
         try { await baseRef.child("slots").set(DEFAULT_SLOTS); } catch {}
       }
+      attachedBaseRef = baseRef;
       baseRef.child("slots").on("value", s => {
         slotsMap = s.val() || {};
         saveLocalData();
@@ -965,13 +986,12 @@
           }
         });
       } else {
-        // Restore preview Gmail login if user signed in during draft testing
         try {
           const saved = localStorage.getItem(DEMO_USER_KEY);
           if (saved) applySignedInUser(JSON.parse(saved));
+          else attachDatabaseListeners(false);
         } catch {}
       }
-      attachDatabaseListeners();
     } catch {
       render();
     }
