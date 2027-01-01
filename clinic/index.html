@@ -149,6 +149,15 @@
   }
   .google-btn:hover { opacity: .94; }
   .google-btn:disabled { opacity: .55; cursor: not-allowed; }
+  .facebook-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .65rem;
+    width: 100%; padding: .78rem 1rem; border-radius: .65rem; margin-top: .55rem;
+    background: #1877F2; color: #FFFFFF; border: 1px solid #166FE5;
+    font-size: .98rem; font-weight: 700; cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .14); transition: opacity .15s;
+  }
+  .facebook-btn:hover { opacity: .93; }
+  .facebook-btn:disabled { opacity: .55; cursor: not-allowed; }
   .fb-warn {
     background: var(--warn-soft); border: 1px solid var(--warn-border); color: var(--ink);
     border-radius: .65rem; padding: .65rem .8rem; margin: .85rem 0; font-size: .84rem; text-align: left;
@@ -310,10 +319,10 @@
   <section id="loginPage" class="login-wrap">
     <div class="login-card">
       <h2>Sign in to Register</h2>
-      <p class="note" style="margin-bottom:1rem;">Use your Google account so your name &amp; Gmail auto-fill and you can view or cancel your spots anytime.</p>
+      <p class="note" style="margin-bottom:1rem;">Sign in with Google, Facebook, or your email &amp; name so you can register and manage your spots anytime.</p>
 
       <div id="fbBrowserWarn" class="fb-warn hidden">
-        📱 <strong>Opened from Facebook?</strong> Facebook's built-in browser blocks Google Sign-In. Tap the <strong>⋯</strong> menu and choose <strong>Open in Safari / Chrome</strong> to sign in with Google.
+        📱 <strong>Opened inside Facebook?</strong> Use <strong>Continue with Email</strong> below right away, or tap <strong>⋯ → Open in Safari / Chrome</strong> to use Google Sign-In.
       </div>
 
       <button type="button" id="googleSignInBtn" class="google-btn">
@@ -326,21 +335,27 @@
         <span>Continue with Google</span>
       </button>
 
+      <button type="button" id="facebookSignInBtn" class="facebook-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#FFFFFF" d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.971H15.83c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+        </svg>
+        <span>Continue with Facebook</span>
+      </button>
+
       <p id="loginError" class="error hidden"></p>
 
-      <!-- Preview/Demo Gmail Sign-In (shown while Firebase apiKey is not yet configured) -->
-      <div id="demoLoginSection" class="hidden">
-        <div class="divider">or preview with Gmail</div>
-        <p class="note" style="margin-bottom:.65rem;">Google OAuth activates as soon as the coach adds the Firebase Web API key. Try the registration flow now:</p>
+      <!-- Quick Email & Name Sign-In (works on iPhone, Facebook browser, and any email) -->
+      <div id="emailLoginSection">
+        <div class="divider">or continue with Email</div>
         <div class="field">
-          <label for="demoName">Name</label>
-          <input type="text" id="demoName" placeholder="e.g. Alex" maxlength="60">
+          <label for="emailLoginName">Your Name</label>
+          <input type="text" id="emailLoginName" placeholder="e.g. Alex Smith" maxlength="60" autocomplete="name">
         </div>
         <div class="field">
-          <label for="demoEmail">Gmail Address</label>
-          <input type="email" id="demoEmail" placeholder="you@gmail.com" maxlength="80">
+          <label for="emailLoginEmail">Email Address</label>
+          <input type="email" id="emailLoginEmail" placeholder="you@example.com" maxlength="80" autocomplete="email">
         </div>
-        <button type="button" id="demoSignInBtn" class="primary" style="width:100%;">Continue with Gmail (Preview)</button>
+        <button type="button" id="emailSignInBtn" class="primary" style="width:100%;">Continue with Email</button>
       </div>
 
       <div style="margin-top:1.1rem;padding-top:.85rem;border-top:1px solid var(--border);font-size:.86rem;color:var(--muted);">
@@ -575,6 +590,7 @@
   const LOCAL_SLOTS_KEY = "fp-clinic-slots-v3";
   const LOCAL_REGS_KEY = "fp-clinic-regs-v3";
   const DEMO_USER_KEY = "fp-clinic-demo-user-v1";
+  const EMAIL_PROFILE_KEY = "fp-clinic-email-profile-v1";
   const SHEETS_URL_KEY = "fp-clinic-sheets-url-v1";
   const THEME_KEY = "fp-clinic-theme-v2";
 
@@ -739,7 +755,7 @@
   }
 
   function isCoachUser() {
-    return !!(currentUser && currentUser.email &&
+    return !!(currentUser && !currentUser.isAnonymous && !currentUser.isDemo && currentUser.email &&
       CLINIC_CONFIG.coachEmails.some(e => e.toLowerCase() === currentUser.email.toLowerCase()));
   }
 
@@ -754,7 +770,6 @@
 
     const slotCount = Object.values(slotsMap || {}).filter(Boolean).length;
     $("loginSlotCount").textContent = slotCount + " upcoming clinic " + (slotCount === 1 ? "series" : "series") + " available";
-    $("demoLoginSection").classList.toggle("hidden", !!CLINIC_CONFIG.apiKey || fbAuthReady);
 
     if (!signedIn) return;
 
@@ -886,7 +901,7 @@
 
       const actionBtnText = generic
         ? (alreadyBooked ? "Submitted · Add Another" : "Express Interest / Drop a Comment")
-        : (alreadyBooked ? "Booked · Add More" : (occ.spotsLeft > 0 ? "Register with Gmail" : "Join Waitlist"));
+        : (alreadyBooked ? "Booked · Add More" : (occ.spotsLeft > 0 ? "Register" : "Join Waitlist"));
 
       return '<div class="slot-card">' +
         '<div class="slot-top">' +
@@ -935,10 +950,7 @@
 
   function applySignedInUser(user) {
     currentUser = user;
-    if (user && user.email && CLINIC_CONFIG.coachEmails.some(e => e.toLowerCase() === user.email.toLowerCase())) {
-      isCoach = true;
-    }
-    if (!user) isCoach = false;
+    isCoach = isCoachUser();
     render();
     if (fbDb) attachDatabaseListeners(!!user);
   }
@@ -1019,16 +1031,47 @@
 
       if (CLINIC_CONFIG.apiKey) {
         fbAuthReady = true;
-        firebase.auth().getRedirectResult().catch(() => {});
+        firebase.auth().getRedirectResult().catch(e => {
+          if (e && e.code && e.code !== "auth/popup-closed-by-user") {
+            const err = $("loginError");
+            if (err) {
+              err.textContent = e.code === "auth/account-exists-with-different-credential"
+                ? "An account already exists with this email using another sign-in method (such as Google). Please sign in with Google or Email below."
+                : (e.message || "Sign-in failed.");
+              err.classList.remove("hidden");
+            }
+          }
+        });
         firebase.auth().onAuthStateChanged(u => {
           if (u) {
-            applySignedInUser({
-              uid: u.uid,
-              displayName: u.displayName || firstNameOnly(u.email),
-              email: u.email || "",
-              photoURL: u.photoURL || "",
-              isDemo: false
-            });
+            if (u.isAnonymous) {
+              let prof = null;
+              try { prof = JSON.parse(localStorage.getItem(EMAIL_PROFILE_KEY) || "null"); } catch {}
+              if (!prof || !prof.email) {
+                firebase.auth().signOut().catch(() => {});
+                applySignedInUser(null);
+                return;
+              }
+              applySignedInUser({
+                uid: u.uid,
+                displayName: prof.displayName || firstNameOnly(prof.email),
+                email: prof.email,
+                photoURL: "",
+                isAnonymous: true,
+                isDemo: false
+              });
+            } else {
+              const providerEmail = (u.providerData && u.providerData[0] && u.providerData[0].email) || "";
+              const email = u.email || providerEmail || "";
+              applySignedInUser({
+                uid: u.uid,
+                displayName: u.displayName || firstNameOnly(email),
+                email,
+                photoURL: u.photoURL || "",
+                isAnonymous: false,
+                isDemo: false
+              });
+            }
           } else {
             applySignedInUser(null);
           }
@@ -1049,7 +1092,7 @@
     const err = $("loginError");
     err.classList.add("hidden");
     if (!fbAuthReady || !window.firebase) {
-      err.textContent = "Google Sign-In needs the Firebase Web API key configured first. Use the Gmail Preview login below to test right now.";
+      err.textContent = "Google Sign-In is still loading. Please try again in a moment or use Email sign-in below.";
       err.classList.remove("hidden");
       return;
     }
@@ -1068,27 +1111,76 @@
     }
   });
 
-  $("demoSignInBtn").addEventListener("click", () => {
-    const name = $("demoName").value.trim();
-    const email = $("demoEmail").value.trim().toLowerCase();
+  $("facebookSignInBtn").addEventListener("click", async () => {
     const err = $("loginError");
     err.classList.add("hidden");
-    if (!name) { err.textContent = "Please enter your name."; err.classList.remove("hidden"); return; }
-    if (!email || !email.includes("@")) { err.textContent = "Please enter a valid Gmail address."; err.classList.remove("hidden"); return; }
-    const demoUser = {
-      uid: "demo-" + email.replace(/[^a-z0-9]/g, ""),
-      displayName: name,
-      email,
-      photoURL: "",
-      isDemo: true
-    };
-    try { localStorage.setItem(DEMO_USER_KEY, JSON.stringify(demoUser)); } catch {}
-    applySignedInUser(demoUser);
-    showToast("Signed in as " + email);
+    if (!fbAuthReady || !window.firebase) {
+      err.textContent = "Facebook Sign-In is still loading. Please try again in a moment or use Email sign-in below.";
+      err.classList.remove("hidden");
+      return;
+    }
+    const provider = new firebase.auth.FacebookAuthProvider();
+    provider.addScope("email");
+    try {
+      await firebase.auth().signInWithPopup(provider);
+    } catch (e) {
+      const code = e && e.code || "";
+      if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
+        await firebase.auth().signInWithRedirect(provider);
+      } else if (code === "auth/operation-not-allowed") {
+        err.textContent = "Facebook Sign-In is being activated. Please use Google or Email sign-in below for now.";
+        err.classList.remove("hidden");
+      } else if (code === "auth/account-exists-with-different-credential") {
+        err.textContent = "An account already exists with this email using Google. Please sign in with Google or Email below.";
+        err.classList.remove("hidden");
+      } else if (code !== "auth/popup-closed-by-user") {
+        err.textContent = (e && e.message) ? e.message : "Could not sign in with Facebook.";
+        err.classList.remove("hidden");
+      }
+    }
   });
+
+  $("emailSignInBtn").addEventListener("click", async () => {
+    const name = $("emailLoginName").value.trim();
+    const email = $("emailLoginEmail").value.trim().toLowerCase();
+    const err = $("loginError");
+    err.classList.add("hidden");
+    if (!name) { err.textContent = "Please enter your name."; err.classList.remove("hidden"); $("emailLoginName").focus(); return; }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = "Please enter a valid email address."; err.classList.remove("hidden"); $("emailLoginEmail").focus(); return; }
+
+    try { localStorage.setItem(EMAIL_PROFILE_KEY, JSON.stringify({ displayName: name, email })); } catch {}
+
+    if (fbAuthReady && window.firebase) {
+      const btn = $("emailSignInBtn");
+      btn.disabled = true;
+      btn.textContent = "Signing in…";
+      try {
+        await firebase.auth().signInAnonymously();
+        showToast("Signed in as " + email);
+      } catch (e) {
+        const code = e && e.code || "";
+        if (code === "auth/operation-not-allowed" || code === "auth/admin-restricted-operation") {
+          err.textContent = "Email quick sign-in needs Anonymous sign-in enabled in Firebase Console (Authentication → Sign-in method → Anonymous). You can use Google Sign-In above right now.";
+        } else {
+          err.textContent = (e && e.message) ? e.message : "Could not sign in with Email.";
+        }
+        err.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Continue with Email";
+      }
+    } else {
+      const demoUser = { uid: "demo-" + email.replace(/[^a-z0-9]/g, ""), displayName: name, email, photoURL: "", isAnonymous: true, isDemo: true };
+      try { localStorage.setItem(DEMO_USER_KEY, JSON.stringify(demoUser)); } catch {}
+      applySignedInUser(demoUser);
+      showToast("Signed in as " + email);
+    }
+  });
+  $("emailLoginEmail").addEventListener("keydown", e => { if (e.key === "Enter") $("emailSignInBtn").click(); });
 
   async function signOffUser() {
     try { localStorage.removeItem(DEMO_USER_KEY); } catch {}
+    try { localStorage.removeItem(EMAIL_PROFILE_KEY); } catch {}
     if (fbAuthReady && window.firebase) {
       try { await firebase.auth().signOut(); } catch {}
     }
