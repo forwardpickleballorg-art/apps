@@ -159,6 +159,7 @@ function doPost(e) {
     const payload = JSON.parse(e.postData.contents || "{}");
     const sheet = getSheet_();
     let emailSent = false;
+    let mailError = "";
 
     if (payload.action === "upsert" && payload.reg) {
       const res = upsertReg_(sheet, payload.reg);
@@ -166,7 +167,7 @@ function doPost(e) {
         try {
           emailSent = sendConfirmationEmail_(payload.reg);
         } catch (mailErr) {
-          // Do not fail sheet sync if email quota/auth fails
+          mailError = String(mailErr);
         }
       }
     } else if (payload.action === "cancel" && payload.id) {
@@ -179,8 +180,10 @@ function doPost(e) {
       payload.regs.forEach(r => upsertReg_(sheet, r));
     }
 
+    const out = { ok: true, emailSent: emailSent };
+    if (mailError) out.mailError = mailError;
     return ContentService
-      .createTextOutput(JSON.stringify({ ok: true, emailSent: emailSent }))
+      .createTextOutput(JSON.stringify(out))
       .setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     return ContentService
@@ -189,6 +192,10 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+function testEmailPermission() {
+  Logger.log("Remaining daily email quota: " + MailApp.getRemainingDailyQuota());
 }
 
 function doGet() {
