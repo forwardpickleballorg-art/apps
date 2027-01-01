@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0A111A" id="themeColorMeta">
 <meta property="og:type" content="website">
 <meta property="og:title" content="St. Gabriel Pickleball Coaching Clinic — Forward Pickleball">
-<meta property="og:description" content="45-minute small-group pickleball coaching sessions (1–4 players) at St. Gabriel School, Kanata. Sign in with Google to register.">
+<meta property="og:description" content="3-Monday pickleball coaching clinic series (1.5 hrs each, 6:30–8:00 PM) at St. Gabriel School, Kanata. Sign in with Google to register.">
 <meta property="og:url" content="https://forwardpickleball.org/apps/clinic/">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3CradialGradient id='pb3d' cx='35%25' cy='30%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%23F2FF8A'/%3E%3Cstop offset='55%25' stop-color='%23D9EA4E'/%3E%3Cstop offset='100%25' stop-color='%238FA820'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='12' cy='12' r='10.6' fill='url(%23pb3d)'/%3E%3Cellipse cx='12' cy='5.6' rx='1.55' ry='1.05' fill='%23183249'/%3E%3Cellipse cx='6.7' cy='9.2' rx='1.2' ry='1.55' transform='rotate(-20 6.7 9.2)' fill='%23183249'/%3E%3Cellipse cx='17.3' cy='9.2' rx='1.2' ry='1.55' transform='rotate(20 17.3 9.2)' fill='%23183249'/%3E%3Ccircle cx='12' cy='11.8' r='1.65' fill='%23183249'/%3E%3Cellipse cx='7.2' cy='15.4' rx='1.25' ry='1.4' transform='rotate(22 7.2 15.4)' fill='%23183249'/%3E%3Cellipse cx='16.8' cy='15.4' rx='1.25' ry='1.4' transform='rotate(-22 16.8 15.4)' fill='%23183249'/%3E%3Cellipse cx='12' cy='18.3' rx='1.5' ry='1.0' fill='%23183249'/%3E%3C/svg%3E">
 <title>St. Gabriel Pickleball Coaching Clinic — Forward Pickleball</title>
@@ -293,7 +293,7 @@
     <svg class="pb-icon" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="pb3d-hdr" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#F2FF8A"/><stop offset="55%" stop-color="#D9EA4E"/><stop offset="100%" stop-color="#8FA820"/></radialGradient></defs><circle cx="12" cy="12" r="10.6" fill="url(#pb3d-hdr)"/><ellipse cx="12" cy="5.6" rx="1.55" ry="1.05" fill="#183249"/><ellipse cx="6.7" cy="9.2" rx="1.2" ry="1.55" transform="rotate(-20 6.7 9.2)" fill="#183249"/><ellipse cx="17.3" cy="9.2" rx="1.2" ry="1.55" transform="rotate(20 17.3 9.2)" fill="#183249"/><circle cx="12" cy="11.8" r="1.65" fill="#183249"/><ellipse cx="7.2" cy="15.4" rx="1.25" ry="1.4" transform="rotate(22 7.2 15.4)" fill="#183249"/><ellipse cx="16.8" cy="15.4" rx="1.25" ry="1.4" transform="rotate(-22 16.8 15.4)" fill="#183249"/><ellipse cx="12" cy="18.3" rx="1.5" ry="1.0" fill="#183249"/></svg>
     <span>St. Gabriel Pickleball Clinic</span>
   </h1>
-  <p>45-min small-group coaching · 1–4 players per session · St. Gabriel School, Kanata</p>
+  <p>3-Monday coaching series · 1.5 hrs (6:30–8:00 PM) · St. Gabriel School, Kanata</p>
   <div class="header-controls">
     <div class="theme-switch" role="group" aria-label="Display theme">
       <button type="button" id="themeDarkBtn" class="on" aria-pressed="true">🌙 Dark</button>
@@ -343,8 +343,8 @@
       </div>
 
       <div style="margin-top:1.1rem;padding-top:.85rem;border-top:1px solid var(--border);font-size:.82rem;color:var(--muted);">
-        📍 St. Gabriel School, Kanata · 45-min clinics · 1–4 players<br>
-        <span id="loginSlotCount">Loading upcoming sessions…</span>
+        📍 St. Gabriel School, Kanata · 1.5 hrs (6:30–8:00 PM) · 1–4 players<br>
+        <span id="loginSlotCount">Loading clinic series…</span>
       </div>
     </div>
   </section>
@@ -374,12 +374,12 @@
         <div class="val">St. Gabriel School · Kanata</div>
       </div>
       <div class="info-box">
-        <div class="lbl">Session Length</div>
-        <div class="val">45 minutes · 1–4 players</div>
+        <div class="lbl">Format</div>
+        <div class="val">3 Mondays · 1.5 hrs (6:30–8:00 PM)</div>
       </div>
       <div class="info-box">
-        <div class="lbl">Registration</div>
-        <div class="val">1-tap with your Gmail</div>
+        <div class="lbl">Group Size</div>
+        <div class="val">Small group · 1–4 players</div>
       </div>
     </div>
 
@@ -388,7 +388,7 @@
       <span id="syncStatusText"><span class="dot demo"></span>Connecting to Firebase…</span>
     </div>
 
-    <!-- Coach Admin Panel (Hidden until PIN unlocked or Coach Gmail) -->
+    <!-- Coach Admin Panel (Hidden until Coach Gmail signed in) -->
     <section id="coachPanel" class="coach-panel hidden">
       <h2 style="margin-top:0;">
         <span>👑 Coach Dashboard</span>
@@ -405,14 +405,14 @@
       </div>
 
       <div class="card" style="background:var(--surface);margin-bottom:.85rem;">
-        <strong style="color:var(--heading);display:block;margin-bottom:.55rem;">+ Add 45-Minute Clinic Session</strong>
+        <strong style="color:var(--heading);display:block;margin-bottom:.55rem;">+ Add Clinic Series (1.5 Hours)</strong>
         <div class="grid-2">
           <div class="field">
-            <label for="newDate">Date</label>
+            <label for="newDate">Start Date</label>
             <input type="date" id="newDate">
           </div>
           <div class="field">
-            <label for="newTime">Start Time (45 min)</label>
+            <label for="newTime">Start Time (1.5 hrs)</label>
             <input type="time" id="newTime" value="18:30">
           </div>
           <div class="field">
@@ -426,22 +426,25 @@
           </div>
           <div class="field">
             <label for="newLevel">Skill Level</label>
-            <input type="text" id="newLevel" value="All Levels (2.5–4.0)" placeholder="e.g. 3.0–3.5">
+            <input type="text" id="newLevel" value="All Levels" placeholder="e.g. 3.0–3.5">
           </div>
+        </div>
+        <div class="field">
+          <label for="newDatesLabel">Series Dates Label</label>
+          <input type="text" id="newDatesLabel" placeholder="e.g. Mondays: May 10, May 17 &amp; May 24, 2027">
         </div>
         <div class="grid-2">
           <div class="field">
-            <label for="newTopic">Clinic Focus / Topic</label>
-            <input type="text" id="newTopic" value="3rd Shot Drop &amp; Kitchen Play" placeholder="e.g. Serves, Returns &amp; Dinks">
+            <label for="newTopic">Clinic Name / Focus</label>
+            <input type="text" id="newTopic" value="Clinic 3 — 3-Week Monday Series" placeholder="e.g. Clinic 3 — Doubles Strategy">
           </div>
           <div class="field">
             <label for="newPrice">Fee / Pricing Note</label>
-            <input type="text" id="newPrice" value="$25/player (or $70 private)" placeholder="Optional pricing note">
+            <input type="text" id="newPrice" value="" placeholder="Optional pricing note">
           </div>
         </div>
         <div class="row">
-          <button type="button" id="addSlotBtn" class="primary">+ Add Single 45m Slot</button>
-          <button type="button" id="addEveningBtn" class="secondary">+ Add Both Monday Slots (6:30 / 7:15 PM)</button>
+          <button type="button" id="addSlotBtn" class="primary">+ Add Clinic Series</button>
         </div>
       </div>
 
@@ -462,14 +465,14 @@
 
     <!-- My Registrations (tied to signed-in Google account) -->
     <section id="myBookingsSection" class="card hidden" style="border-left:4px solid var(--kitchen);">
-      <h2 style="margin-top:0;font-size:1rem;">✅ Your Registered Sessions</h2>
+      <h2 style="margin-top:0;font-size:1rem;">✅ Your Registered Clinics</h2>
       <div id="myBookingsList"></div>
     </section>
 
     <!-- Public Clinic Schedule -->
     <h2>
-      <span>Upcoming 45-Min Sessions</span>
-      <span id="totalSlotsBadge" class="pill open">0 sessions</span>
+      <span>Upcoming Clinic Series</span>
+      <span id="totalSlotsBadge" class="pill open">2 clinics</span>
     </h2>
     <div id="slotsContainer"></div>
   </section>
@@ -552,15 +555,15 @@
     databaseURL: "https://kanata-river-court-default-rtdb.firebaseio.com",
     projectId: "kanata-river-court",
     appId: "1:176410482200:web:0720032b315f34fdcc156d",
-    clinicId: "st-gabriel-spring-2027",
+    clinicId: "st-gabriel-series-2027",
     coachEmails: ["louie.kwan@gmail.com"],
     coachPin: "1234",
     sheetsWebhookUrl: "https://script.google.com/macros/s/AKfycbxtuAN4IOz2TkZ18aX2KNjVDUD3htSsIQ5ZGY4o1ZiuDxIuTwlGpMyYxblhTpT0w3kT/exec",
     shareUrl: "https://forwardpickleball.org/apps/clinic/"
   };
 
-  const LOCAL_SLOTS_KEY = "fp-clinic-slots-v2";
-  const LOCAL_REGS_KEY = "fp-clinic-regs-v2";
+  const LOCAL_SLOTS_KEY = "fp-clinic-slots-v3";
+  const LOCAL_REGS_KEY = "fp-clinic-regs-v3";
   const DEMO_USER_KEY = "fp-clinic-demo-user-v1";
   const SHEETS_URL_KEY = "fp-clinic-sheets-url-v1";
   const THEME_KEY = "fp-clinic-theme-v1";
@@ -569,138 +572,28 @@
   const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
 
   const DEFAULT_SLOTS = {
-    // Clinic 1: 3 Mondays — March 22, April 5, April 12 (6:30–8:00 PM)
-    "c1-mar22-1830": {
-      id: "c1-mar22-1830",
+    "clinic-1": {
+      id: "clinic-1",
       date: "2027-03-22",
+      datesLabel: "Mondays: March 22, April 5 & April 12, 2027",
       startTime: "18:30",
-      durationMin: 45,
+      durationMin: 90,
       maxPlayers: 4,
-      topic: "Clinic 1 (Week 1) · Session A — Serve, Return & 3rd Shot",
+      topic: "Clinic 1 — 3-Week Monday Series",
       level: "All Levels",
-      price: "$25/player · Private $70",
+      price: "",
       location: "St. Gabriel School, Kanata"
     },
-    "c1-mar22-1915": {
-      id: "c1-mar22-1915",
-      date: "2027-03-22",
-      startTime: "19:15",
-      durationMin: 45,
-      maxPlayers: 4,
-      topic: "Clinic 1 (Week 1) · Session B — Serve, Return & 3rd Shot",
-      level: "All Levels",
-      price: "$25/player · Private $70",
-      location: "St. Gabriel School, Kanata"
-    },
-    "c1-apr05-1830": {
-      id: "c1-apr05-1830",
-      date: "2027-04-05",
-      startTime: "18:30",
-      durationMin: 45,
-      maxPlayers: 4,
-      topic: "Clinic 1 (Week 2) · Session A — Kitchen Dinking & Resets",
-      level: "All Levels",
-      price: "$25/player · Private $70",
-      location: "St. Gabriel School, Kanata"
-    },
-    "c1-apr05-1915": {
-      id: "c1-apr05-1915",
-      date: "2027-04-05",
-      startTime: "19:15",
-      durationMin: 45,
-      maxPlayers: 4,
-      topic: "Clinic 1 (Week 2) · Session B — Kitchen Dinking & Resets",
-      level: "All Levels",
-      price: "$25/player · Private $70",
-      location: "St. Gabriel School, Kanata"
-    },
-    "c1-apr12-1830": {
-      id: "c1-apr12-1830",
-      date: "2027-04-12",
-      startTime: "18:30",
-      durationMin: 45,
-      maxPlayers: 4,
-      topic: "Clinic 1 (Week 3) · Session A — Doubles Positioning & Match Play",
-      level: "All Levels",
-      price: "$25/player · Private $70",
-      location: "St. Gabriel School, Kanata"
-    },
-    "c1-apr12-1915": {
-      id: "c1-apr12-1915",
-      date: "2027-04-12",
-      startTime: "19:15",
-      durationMin: 45,
-      maxPlayers: 4,
-      topic: "Clinic 1 (Week 3) · Session B — Doubles Positioning & Match Play",
-      level: "All Levels",
-      price: "$25/player · Private $70",
-      location: "St. Gabriel School, Kanata"
-    },
-    // Clinic 2: 3 Mondays — April 19, April 26, May 3 (6:30–8:00 PM)
-    "c2-apr19-1830": {
-      id: "c2-apr19-1830",
+    "clinic-2": {
+      id: "clinic-2",
       date: "2027-04-19",
+      datesLabel: "Mondays: April 19, April 26 & May 3, 2027",
       startTime: "18:30",
-      durationMin: 45,
+      durationMin: 90,
       maxPlayers: 4,
-      topic: "Clinic 2 (Week 1) · Session A — 3rd Shot Drop & Transition",
+      topic: "Clinic 2 — 3-Week Monday Series",
       level: "All Levels",
-      price: "$25/player · Private $70",
-      location: "St. Gabriel School, Kanata"
-    },
-    "c2-apr19-1915": {
-      id: "c2-apr19-1915",
-      date: "2027-04-19",
-      startTime: "19:15",
-      durationMin: 45,
-      maxPlayers: 4,
-      topic: "Clinic 2 (Week 1) · Session B — 3rd Shot Drop & Transition",
-      level: "All Levels",
-      price: "$25/player · Private $70",
-      location: "St. Gabriel School, Kanata"
-    },
-    "c2-apr26-1830": {
-      id: "c2-apr26-1830",
-      date: "2027-04-26",
-      startTime: "18:30",
-      durationMin: 45,
-      maxPlayers: 4,
-      topic: "Clinic 2 (Week 2) · Session A — Volleys, Speed-Ups & Defense",
-      level: "All Levels",
-      price: "$25/player · Private $70",
-      location: "St. Gabriel School, Kanata"
-    },
-    "c2-apr26-1915": {
-      id: "c2-apr26-1915",
-      date: "2027-04-26",
-      startTime: "19:15",
-      durationMin: 45,
-      maxPlayers: 4,
-      topic: "Clinic 2 (Week 2) · Session B — Volleys, Speed-Ups & Defense",
-      level: "All Levels",
-      price: "$25/player · Private $70",
-      location: "St. Gabriel School, Kanata"
-    },
-    "c2-may03-1830": {
-      id: "c2-may03-1830",
-      date: "2027-05-03",
-      startTime: "18:30",
-      durationMin: 45,
-      maxPlayers: 4,
-      topic: "Clinic 2 (Week 3) · Session A — Game Strategy & Live Play",
-      level: "All Levels",
-      price: "$25/player · Private $70",
-      location: "St. Gabriel School, Kanata"
-    },
-    "c2-may03-1915": {
-      id: "c2-may03-1915",
-      date: "2027-05-03",
-      startTime: "19:15",
-      durationMin: 45,
-      maxPlayers: 4,
-      topic: "Clinic 2 (Week 3) · Session B — Game Strategy & Live Play",
-      level: "All Levels",
-      price: "$25/player · Private $70",
+      price: "",
       location: "St. Gabriel School, Kanata"
     }
   };
@@ -831,7 +724,7 @@
     $("hdrSignOffBtn").classList.toggle("hidden", !signedIn);
 
     const slotCount = Object.values(slotsMap || {}).filter(Boolean).length;
-    $("loginSlotCount").textContent = slotCount + " upcoming 45-min " + (slotCount === 1 ? "session" : "sessions") + " available";
+    $("loginSlotCount").textContent = slotCount + " upcoming clinic " + (slotCount === 1 ? "series" : "series") + " available";
     $("demoLoginSection").classList.toggle("hidden", !!CLINIC_CONFIG.apiKey || fbAuthReady);
 
     if (!signedIn) return;
@@ -863,6 +756,8 @@
       statusEl.innerHTML = '<span class="dot demo"></span><strong>Google Sign-In Active</strong> · Publish Realtime Database rules to enable live sync';
     }
 
+    const formatDuration = mins => mins === 90 ? "1.5 hrs" : (mins % 60 === 0 ? (mins / 60) + " hr" + (mins === 60 ? "" : "s") : mins + " min");
+
     // My Registrations (by Google UID / Gmail)
     const myRegs = Object.values(regsMap || {})
       .filter(r => isMyReg(r) && slotsMap[r.slotId])
@@ -872,11 +767,12 @@
       const slot = slotsMap[r.slotId];
       const occ = computeSlotOccupancy(slot);
       const isWait = occ.waitlist.some(w => w.id === r.id);
-      const endT = addMinutes(slot.startTime, slot.durationMin || 45);
+      const dur = slot.durationMin || 90;
+      const endT = addMinutes(slot.startTime, dur);
       return '<div class="coach-roster-row' + (isWait ? " waitlist" : "") + '">' +
-        '<div><strong>' + esc(formatDateHeading(slot.date)) + '</strong> · ' +
+        '<div><strong>' + esc(slot.topic || "Clinic") + '</strong> · ' +
         esc(formatTime12(slot.startTime)) + '–' + esc(formatTime12(endT)) +
-        '<div class="note" style="margin:0;">' + esc(slot.topic) + ' · ' +
+        '<div class="note" style="margin:0;">📅 ' + esc(slot.datesLabel || formatDateHeading(slot.date)) + ' · ' +
         r.players + (r.players === 1 ? ' player' : ' players') +
         (isWait ? ' · <strong>Waitlist</strong>' : ' · Confirmed') + '</div></div>' +
         '<button type="button" class="danger-btn sm-btn" data-cancel-reg="' + esc(r.id) + '">Cancel</button>' +
@@ -887,87 +783,80 @@
     const sortedSlots = Object.values(slotsMap || {})
       .filter(Boolean)
       .sort((a, b) => (a.date + " " + a.startTime).localeCompare(b.date + " " + b.startTime));
-    $("totalSlotsBadge").textContent = sortedSlots.length + (sortedSlots.length === 1 ? " session" : " sessions");
+    $("totalSlotsBadge").textContent = sortedSlots.length + (sortedSlots.length === 1 ? " clinic" : " clinics");
 
     if (sortedSlots.length === 0) {
-      $("slotsContainer").innerHTML = '<div class="card note">No clinic sessions scheduled yet. Unlock <strong>Coach Mode</strong> above to add 45-minute sessions.</div>';
+      $("slotsContainer").innerHTML = '<div class="card note">No clinics scheduled yet.</div>';
       return;
     }
 
-    const byDate = {};
-    sortedSlots.forEach(s => {
-      if (!byDate[s.date]) byDate[s.date] = [];
-      byDate[s.date].push(s);
-    });
+    $("slotsContainer").innerHTML = sortedSlots.map(slot => {
+      const occ = computeSlotOccupancy(slot);
+      const dur = slot.durationMin || 90;
+      const endT = addMinutes(slot.startTime, dur);
+      const dateDisplay = slot.datesLabel || formatDateHeading(slot.date);
+      const pillCls = occ.spotsLeft === 0 ? "full" : (occ.spotsLeft === 1 ? "low" : "open");
+      const pillTxt = occ.spotsLeft === 0
+        ? "Full" + (occ.waitlist.length ? " · " + occ.waitlist.length + " waitlist" : "")
+        : occ.spotsLeft + " of " + occ.max + (occ.spotsLeft === 1 ? " spot left" : " spots left");
+      const alreadyBooked = getSlotRegs(slot.id).some(isMyReg);
 
-    $("slotsContainer").innerHTML = Object.keys(byDate).sort().map(date => {
-      const cards = byDate[date].map(slot => {
-        const occ = computeSlotOccupancy(slot);
-        const endT = addMinutes(slot.startTime, slot.durationMin || 45);
-        const pillCls = occ.spotsLeft === 0 ? "full" : (occ.spotsLeft === 1 ? "low" : "open");
-        const pillTxt = occ.spotsLeft === 0
-          ? "Full" + (occ.waitlist.length ? " · " + occ.waitlist.length + " waitlist" : "")
-          : occ.spotsLeft + " of " + occ.max + (occ.spotsLeft === 1 ? " spot left" : " spots left");
-        const alreadyBooked = getSlotRegs(slot.id).some(isMyReg);
+      const bookedHtml = occ.confirmed.length
+        ? '<div class="booked-list"><span>Registered:</span>' +
+          occ.confirmed.map(r => '<span class="booked-chip">' + esc(firstNameOnly(r.name)) + (r.players > 1 ? ' ×' + r.players : '') + '</span>').join("") +
+          '</div>'
+        : '<div class="booked-list"><span>No registrations yet — be the first to book!</span></div>';
 
-        const bookedHtml = occ.confirmed.length
-          ? '<div class="booked-list"><span>Registered:</span>' +
-            occ.confirmed.map(r => '<span class="booked-chip">' + esc(firstNameOnly(r.name)) + (r.players > 1 ? ' ×' + r.players : '') + '</span>').join("") +
-            '</div>'
-          : '<div class="booked-list"><span>No registrations yet — be the first to book!</span></div>';
-
-        let coachHtml = "";
-        if (isCoach) {
-          const allRegs = occ.confirmed.concat(occ.waitlist);
-          coachHtml = '<div style="margin-top:.45rem;padding-top:.55rem;border-top:1px dashed var(--border);">' +
-            '<div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.25rem;">' +
-              '<strong style="font-size:.82rem;color:var(--sit-fg);">Coach Roster (' + occ.confirmedSpots + '/' + occ.max + ' confirmed' + (occ.waitlist.length ? ', ' + occ.waitlist.length + ' waitlist' : '') + ')</strong>' +
-              '<button type="button" class="danger-btn sm-btn" data-delete-slot="' + esc(slot.id) + '">Delete Slot</button>' +
-            '</div>' +
-            (allRegs.length === 0 ? '<div class="note">No sign-ups yet.</div>' : allRegs.map(r => {
-              const isW = occ.waitlist.some(w => w.id === r.id);
-              return '<div class="coach-roster-row' + (isW ? " waitlist" : "") + '">' +
-                '<div><strong>' + esc(r.name) + '</strong> (' + r.players + 'p · ' + esc(r.level || "—") + ')' +
-                (isW ? ' <span class="pill low" style="padding:.05rem .4rem;font-size:.7rem;">Waitlist</span>' : '') +
-                '<div class="note" style="margin:0;">✉️ ' + esc(r.email || r.contact || "—") +
-                (r.phone ? ' · 📞 ' + esc(r.phone) : '') +
-                (r.notes ? ' · 📝 ' + esc(r.notes) : '') + '</div></div>' +
-                '<div style="display:flex;gap:.35rem;align-items:center;">' +
-                  '<button type="button" class="ghost-btn sm-btn" data-toggle-paid="' + esc(r.id) + '">' +
-                    (r.paid ? '✅ Paid' : '💲 Mark Paid') +
-                  '</button>' +
-                  '<button type="button" class="danger-btn sm-btn" data-cancel-reg="' + esc(r.id) + '">✕</button>' +
-                '</div>' +
-              '</div>';
-            }).join("")) +
-          '</div>';
-        }
-
-        return '<div class="slot-card">' +
-          '<div class="slot-top">' +
-            '<div>' +
-              '<div class="slot-time">' + esc(formatTime12(slot.startTime)) + ' – ' + esc(formatTime12(endT)) + ' <span class="note" style="font-weight:600;">(' + (slot.durationMin || 45) + ' min)</span></div>' +
-              '<div class="slot-topic">' + esc(slot.topic || "Pickleball Coaching Clinic") + '</div>' +
-            '</div>' +
-            '<span class="pill ' + pillCls + '">' + esc(pillTxt) + '</span>' +
+      let coachHtml = "";
+      if (isCoach) {
+        const allRegs = occ.confirmed.concat(occ.waitlist);
+        coachHtml = '<div style="margin-top:.45rem;padding-top:.55rem;border-top:1px dashed var(--border);">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.25rem;">' +
+            '<strong style="font-size:.82rem;color:var(--sit-fg);">Coach Roster (' + occ.confirmedSpots + '/' + occ.max + ' confirmed' + (occ.waitlist.length ? ', ' + occ.waitlist.length + ' waitlist' : '') + ')</strong>' +
+            '<button type="button" class="danger-btn sm-btn" data-delete-slot="' + esc(slot.id) + '">Delete Clinic</button>' +
           '</div>' +
-          '<div class="slot-meta">' +
-            '<span>🎯 ' + esc(slot.level || "All Levels") + '</span>' +
-            '<span>👥 Max ' + occ.max + ' players</span>' +
-            (slot.price ? '<span>💵 ' + esc(slot.price) + '</span>' : '') +
-          '</div>' +
-          bookedHtml +
-          '<div class="slot-actions">' +
-            '<span class="note" style="margin:0;">📍 ' + esc(slot.location || "St. Gabriel School, Kanata") + '</span>' +
-            '<button type="button" class="' + (alreadyBooked ? "secondary" : (occ.spotsLeft > 0 ? "primary" : "secondary")) + ' sm-btn" data-open-reg="' + esc(slot.id) + '">' +
-              (alreadyBooked ? "Booked · Add More" : (occ.spotsLeft > 0 ? "Register with Gmail" : "Join Waitlist")) +
-            '</button>' +
-          '</div>' +
-          coachHtml +
+          (allRegs.length === 0 ? '<div class="note">No sign-ups yet.</div>' : allRegs.map(r => {
+            const isW = occ.waitlist.some(w => w.id === r.id);
+            return '<div class="coach-roster-row' + (isW ? " waitlist" : "") + '">' +
+              '<div><strong>' + esc(r.name) + '</strong> (' + r.players + 'p · ' + esc(r.level || "—") + ')' +
+              (isW ? ' <span class="pill low" style="padding:.05rem .4rem;font-size:.7rem;">Waitlist</span>' : '') +
+              '<div class="note" style="margin:0;">✉️ ' + esc(r.email || r.contact || "—") +
+              (r.phone ? ' · 📞 ' + esc(r.phone) : '') +
+              (r.notes ? ' · 📝 ' + esc(r.notes) : '') + '</div></div>' +
+              '<div style="display:flex;gap:.35rem;align-items:center;">' +
+                '<button type="button" class="ghost-btn sm-btn" data-toggle-paid="' + esc(r.id) + '">' +
+                  (r.paid ? '✅ Paid' : '💲 Mark Paid') +
+                '</button>' +
+                '<button type="button" class="danger-btn sm-btn" data-cancel-reg="' + esc(r.id) + '">✕</button>' +
+              '</div>' +
+            '</div>';
+          }).join("")) +
         '</div>';
-      }).join("");
+      }
 
-      return '<div class="date-heading">📅 ' + esc(formatDateHeading(date)) + '</div>' + cards;
+      return '<div class="slot-card">' +
+        '<div class="slot-top">' +
+          '<div>' +
+            '<div class="slot-time">' + esc(slot.topic || "Pickleball Coaching Clinic") + '</div>' +
+            '<div class="slot-topic" style="color:var(--sit-fg);">📅 ' + esc(dateDisplay) + '</div>' +
+          '</div>' +
+          '<span class="pill ' + pillCls + '">' + esc(pillTxt) + '</span>' +
+        '</div>' +
+        '<div class="slot-meta">' +
+          '<span>⏰ ' + esc(formatTime12(slot.startTime)) + ' – ' + esc(formatTime12(endT)) + ' (' + esc(formatDuration(dur)) + ')</span>' +
+          '<span>🎯 ' + esc(slot.level || "All Levels") + '</span>' +
+          '<span>👥 Max ' + occ.max + ' players</span>' +
+          (slot.price ? '<span>💵 ' + esc(slot.price) + '</span>' : '') +
+        '</div>' +
+        bookedHtml +
+        '<div class="slot-actions">' +
+          '<span class="note" style="margin:0;">📍 ' + esc(slot.location || "St. Gabriel School, Kanata") + '</span>' +
+          '<button type="button" class="' + (alreadyBooked ? "secondary" : (occ.spotsLeft > 0 ? "primary" : "secondary")) + ' sm-btn" data-open-reg="' + esc(slot.id) + '">' +
+            (alreadyBooked ? "Booked · Add More" : (occ.spotsLeft > 0 ? "Register with Gmail" : "Join Waitlist")) +
+          '</button>' +
+        '</div>' +
+        coachHtml +
+      '</div>';
     }).join("");
   }
 
@@ -1166,10 +1055,10 @@
 
   function buildSheetRegPayload(reg) {
     const slot = slotsMap[reg.slotId] || {};
-    const endT = slot.startTime ? addMinutes(slot.startTime, slot.durationMin || 45) : "";
+    const endT = slot.startTime ? addMinutes(slot.startTime, slot.durationMin || 90) : "";
     return {
       id: reg.id,
-      date: slot.date || "",
+      date: slot.datesLabel || slot.date || "",
       time: slot.startTime ? (formatTime12(slot.startTime) + "–" + formatTime12(endT)) : "",
       topic: slot.topic || "",
       name: reg.name || "",
@@ -1227,10 +1116,11 @@
     if (!slot) return;
     activeModalSlotId = slotId;
     const occ = computeSlotOccupancy(slot);
-    const endT = addMinutes(slot.startTime, slot.durationMin || 45);
+    const endT = addMinutes(slot.startTime, slot.durationMin || 90);
     $("regModalTitle").textContent = occ.spotsLeft > 0 ? "Register for Clinic" : "Join Waitlist";
-    $("regSlotSummary").textContent = formatDateHeading(slot.date) + " · " +
-      formatTime12(slot.startTime) + "–" + formatTime12(endT) + " · " + slot.topic;
+    $("regSlotSummary").textContent = (slot.topic || "Clinic") + " · " +
+      (slot.datesLabel || formatDateHeading(slot.date)) + " · " +
+      formatTime12(slot.startTime) + "–" + formatTime12(endT);
     $("regAvatarInitials").textContent = getInitials(currentUser.displayName, currentUser.email);
     $("regAccountName").textContent = currentUser.displayName;
     $("regAccountEmail").textContent = currentUser.email;
@@ -1330,16 +1220,18 @@
   });
   $("coachPinInput").addEventListener("keydown", e => { if (e.key === "Enter") $("pinConfirmBtn").click(); });
 
-  // Add slots (Coach)
+  // Add clinic series (Coach)
   $("addSlotBtn").addEventListener("click", async () => {
     const date = $("newDate").value;
     const startTime = $("newTime").value;
-    if (!date || !startTime) { showToast("Please pick a date and start time."); return; }
+    if (!date || !startTime) { showToast("Please pick a start date and time."); return; }
+    const datesLabel = $("newDatesLabel").value.trim() || formatDateHeading(date);
     const slot = {
-      id: "slot-" + date.replace(/-/g, "") + "-" + startTime.replace(":", "") + "-" + Math.random().toString(36).slice(2, 5),
+      id: "clinic-" + date.replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 5),
       date,
+      datesLabel,
       startTime,
-      durationMin: 45,
+      durationMin: 90,
       maxPlayers: parseInt($("newMax").value, 10) || 4,
       topic: $("newTopic").value.trim() || "Pickleball Coaching Clinic",
       level: $("newLevel").value.trim() || "All Levels",
@@ -1347,26 +1239,8 @@
       location: "St. Gabriel School, Kanata"
     };
     await writeSlot(slot);
-    showToast("✅ Added 45-min clinic on " + date + " at " + formatTime12(startTime));
-  });
-
-  $("addEveningBtn").addEventListener("click", async () => {
-    const date = $("newDate").value;
-    if (!date) { showToast("Pick a date first."); return; }
-    for (const startTime of ["18:30", "19:15"]) {
-      await writeSlot({
-        id: "slot-" + date.replace(/-/g, "") + "-" + startTime.replace(":", "") + "-" + Math.random().toString(36).slice(2, 5),
-        date,
-        startTime,
-        durationMin: 45,
-        maxPlayers: parseInt($("newMax").value, 10) || 4,
-        topic: $("newTopic").value.trim() || "Pickleball Coaching Clinic",
-        level: $("newLevel").value.trim() || "All Levels",
-        price: $("newPrice").value.trim(),
-        location: "St. Gabriel School, Kanata"
-      });
-    }
-    showToast("✅ Added 6:30 PM & 7:15 PM (45-min) slots on " + date);
+    $("newDatesLabel").value = "";
+    showToast("✅ Added " + slot.topic);
   });
 
   $("copyLinkBtn").addEventListener("click", async () => {
@@ -1382,14 +1256,14 @@
     const sorted = Object.values(slotsMap || {}).sort((a, b) => (a.date + a.startTime).localeCompare(b.date + b.startTime));
     const lines = [
       "🟡 Pickleball Coaching Clinics at St. Gabriel School (Kanata)!",
-      "45-minute small-group sessions (1–4 players per slot) starting late March.",
+      "3-Monday small-group series · 1.5 hours each (6:30–8:00 PM) · 1–4 players.",
       ""
     ];
     sorted.forEach(s => {
       const occ = computeSlotOccupancy(s);
-      const endT = addMinutes(s.startTime, s.durationMin || 45);
+      const endT = addMinutes(s.startTime, s.durationMin || 90);
       const status = occ.spotsLeft > 0 ? occ.spotsLeft + "/" + occ.max + " spots open" : "FULL (waitlist)";
-      lines.push("📅 " + formatDateHeading(s.date) + " · " + formatTime12(s.startTime) + "–" + formatTime12(endT) + " — " + s.topic + " (" + status + ")");
+      lines.push("📅 " + s.topic + " — " + (s.datesLabel || formatDateHeading(s.date)) + " · " + formatTime12(s.startTime) + "–" + formatTime12(endT) + " (" + status + ")");
     });
     lines.push("", "👉 Sign in with Google & register: " + CLINIC_CONFIG.shareUrl);
     try {
