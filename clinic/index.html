@@ -319,10 +319,10 @@
   <section id="loginPage" class="login-wrap">
     <div class="login-card">
       <h2>Sign in to Register</h2>
-      <p class="note" style="margin-bottom:1rem;">Sign in with Google, Facebook, or your email &amp; name so you can register and manage your spots anytime.</p>
+      <p class="note" style="margin-bottom:1rem;">Sign in with Google or Facebook so your name &amp; email auto-fill and you can view or cancel your spots anytime.</p>
 
       <div id="fbBrowserWarn" class="fb-warn hidden">
-        📱 <strong>Opened inside Facebook?</strong> Use <strong>Continue with Email</strong> below right away, or tap <strong>⋯ → Open in Safari / Chrome</strong> to use Google Sign-In.
+        📱 <strong>Opened inside Facebook?</strong> Tap <strong>Continue with Facebook</strong> below, or tap <strong>⋯ → Open in Safari / Chrome</strong> to use Google Sign-In.
       </div>
 
       <button type="button" id="googleSignInBtn" class="google-btn">
@@ -343,20 +343,6 @@
       </button>
 
       <p id="loginError" class="error hidden"></p>
-
-      <!-- Quick Email & Name Sign-In (works on iPhone, Facebook browser, and any email) -->
-      <div id="emailLoginSection">
-        <div class="divider">or continue with Email</div>
-        <div class="field">
-          <label for="emailLoginName">Your Name</label>
-          <input type="text" id="emailLoginName" placeholder="e.g. Alex Smith" maxlength="60" autocomplete="name">
-        </div>
-        <div class="field">
-          <label for="emailLoginEmail">Email Address</label>
-          <input type="email" id="emailLoginEmail" placeholder="you@example.com" maxlength="80" autocomplete="email">
-        </div>
-        <button type="button" id="emailSignInBtn" class="primary" style="width:100%;">Continue with Email</button>
-      </div>
 
       <div style="margin-top:1.1rem;padding-top:.85rem;border-top:1px solid var(--border);font-size:.86rem;color:var(--muted);">
         📍 <a href="https://www.google.com/maps/search/?api=1&amp;query=St.+Gabriel+School,+400+Keyrock+Drive,+Kanata,+ON+K2T+0G6" target="_blank" rel="noopener" style="color:var(--link);">St. Gabriel School · 400 Keyrock Dr, Kanata</a> · 1.5 hrs (6:30–8:00 PM)
@@ -1036,43 +1022,26 @@
             const err = $("loginError");
             if (err) {
               err.textContent = e.code === "auth/account-exists-with-different-credential"
-                ? "An account already exists with this email using another sign-in method (such as Google). Please sign in with Google or Email below."
+                ? "An account already exists with this email using another sign-in method (such as Google). Please sign in with Google."
                 : (e.message || "Sign-in failed.");
               err.classList.remove("hidden");
             }
           }
         });
         firebase.auth().onAuthStateChanged(u => {
-          if (u) {
-            if (u.isAnonymous) {
-              let prof = null;
-              try { prof = JSON.parse(localStorage.getItem(EMAIL_PROFILE_KEY) || "null"); } catch {}
-              if (!prof || !prof.email) {
-                firebase.auth().signOut().catch(() => {});
-                applySignedInUser(null);
-                return;
-              }
-              applySignedInUser({
-                uid: u.uid,
-                displayName: prof.displayName || firstNameOnly(prof.email),
-                email: prof.email,
-                photoURL: "",
-                isAnonymous: true,
-                isDemo: false
-              });
-            } else {
-              const providerEmail = (u.providerData && u.providerData[0] && u.providerData[0].email) || "";
-              const email = u.email || providerEmail || "";
-              applySignedInUser({
-                uid: u.uid,
-                displayName: u.displayName || firstNameOnly(email),
-                email,
-                photoURL: u.photoURL || "",
-                isAnonymous: false,
-                isDemo: false
-              });
-            }
+          if (u && !u.isAnonymous) {
+            const providerEmail = (u.providerData && u.providerData[0] && u.providerData[0].email) || "";
+            const email = u.email || providerEmail || "";
+            applySignedInUser({
+              uid: u.uid,
+              displayName: u.displayName || firstNameOnly(email),
+              email,
+              photoURL: u.photoURL || "",
+              isAnonymous: false,
+              isDemo: false
+            });
           } else {
+            if (u && u.isAnonymous) firebase.auth().signOut().catch(() => {});
             applySignedInUser(null);
           }
         });
@@ -1092,7 +1061,7 @@
     const err = $("loginError");
     err.classList.add("hidden");
     if (!fbAuthReady || !window.firebase) {
-      err.textContent = "Google Sign-In is still loading. Please try again in a moment or use Email sign-in below.";
+      err.textContent = "Google Sign-In is still loading. Please try again in a moment.";
       err.classList.remove("hidden");
       return;
     }
@@ -1115,7 +1084,7 @@
     const err = $("loginError");
     err.classList.add("hidden");
     if (!fbAuthReady || !window.firebase) {
-      err.textContent = "Facebook Sign-In is still loading. Please try again in a moment or use Email sign-in below.";
+      err.textContent = "Facebook Sign-In is still loading. Please try again in a moment.";
       err.classList.remove("hidden");
       return;
     }
@@ -1128,10 +1097,10 @@
       if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
         await firebase.auth().signInWithRedirect(provider);
       } else if (code === "auth/operation-not-allowed") {
-        err.textContent = "Facebook Sign-In is being activated. Please use Google or Email sign-in below for now.";
+        err.textContent = "Facebook Sign-In is being activated. Please use Google Sign-In above for now.";
         err.classList.remove("hidden");
       } else if (code === "auth/account-exists-with-different-credential") {
-        err.textContent = "An account already exists with this email using Google. Please sign in with Google or Email below.";
+        err.textContent = "An account already exists with this email using Google. Please sign in with Google above.";
         err.classList.remove("hidden");
       } else if (code !== "auth/popup-closed-by-user") {
         err.textContent = (e && e.message) ? e.message : "Could not sign in with Facebook.";
@@ -1139,44 +1108,6 @@
       }
     }
   });
-
-  $("emailSignInBtn").addEventListener("click", async () => {
-    const name = $("emailLoginName").value.trim();
-    const email = $("emailLoginEmail").value.trim().toLowerCase();
-    const err = $("loginError");
-    err.classList.add("hidden");
-    if (!name) { err.textContent = "Please enter your name."; err.classList.remove("hidden"); $("emailLoginName").focus(); return; }
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = "Please enter a valid email address."; err.classList.remove("hidden"); $("emailLoginEmail").focus(); return; }
-
-    try { localStorage.setItem(EMAIL_PROFILE_KEY, JSON.stringify({ displayName: name, email })); } catch {}
-
-    if (fbAuthReady && window.firebase) {
-      const btn = $("emailSignInBtn");
-      btn.disabled = true;
-      btn.textContent = "Signing in…";
-      try {
-        await firebase.auth().signInAnonymously();
-        showToast("Signed in as " + email);
-      } catch (e) {
-        const code = e && e.code || "";
-        if (code === "auth/operation-not-allowed" || code === "auth/admin-restricted-operation") {
-          err.textContent = "Email quick sign-in needs Anonymous sign-in enabled in Firebase Console (Authentication → Sign-in method → Anonymous). You can use Google Sign-In above right now.";
-        } else {
-          err.textContent = (e && e.message) ? e.message : "Could not sign in with Email.";
-        }
-        err.classList.remove("hidden");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Continue with Email";
-      }
-    } else {
-      const demoUser = { uid: "demo-" + email.replace(/[^a-z0-9]/g, ""), displayName: name, email, photoURL: "", isAnonymous: true, isDemo: true };
-      try { localStorage.setItem(DEMO_USER_KEY, JSON.stringify(demoUser)); } catch {}
-      applySignedInUser(demoUser);
-      showToast("Signed in as " + email);
-    }
-  });
-  $("emailLoginEmail").addEventListener("keydown", e => { if (e.key === "Enter") $("emailSignInBtn").click(); });
 
   async function signOffUser() {
     try { localStorage.removeItem(DEMO_USER_KEY); } catch {}
