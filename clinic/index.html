@@ -413,7 +413,7 @@
           </div>
           <div class="field">
             <label for="newTime">Start Time (45 min)</label>
-            <input type="time" id="newTime" value="18:00">
+            <input type="time" id="newTime" value="18:30">
           </div>
           <div class="field">
             <label for="newMax">Max Players (1–4)</label>
@@ -441,7 +441,7 @@
         </div>
         <div class="row">
           <button type="button" id="addSlotBtn" class="primary">+ Add Single 45m Slot</button>
-          <button type="button" id="addEveningBtn" class="secondary">+ Add 3 Evening Slots (6:00 / 6:50 / 7:40)</button>
+          <button type="button" id="addEveningBtn" class="secondary">+ Add Both Monday Slots (6:30 / 7:15 PM)</button>
         </div>
       </div>
 
@@ -552,15 +552,15 @@
     databaseURL: "https://kanata-river-court-default-rtdb.firebaseio.com",
     projectId: "kanata-river-court",
     appId: "1:176410482200:web:0720032b315f34fdcc156d",
-    clinicId: "st-gabriel-2027",
+    clinicId: "st-gabriel-spring-2027",
     coachEmails: ["louie.kwan@gmail.com"],
     coachPin: "1234",
     sheetsWebhookUrl: "https://script.google.com/macros/s/AKfycbxtuAN4IOz2TkZ18aX2KNjVDUD3htSsIQ5ZGY4o1ZiuDxIuTwlGpMyYxblhTpT0w3kT/exec",
     shareUrl: "https://forwardpickleball.org/apps/clinic/"
   };
 
-  const LOCAL_SLOTS_KEY = "fp-clinic-slots-v1";
-  const LOCAL_REGS_KEY = "fp-clinic-regs-v1";
+  const LOCAL_SLOTS_KEY = "fp-clinic-slots-v2";
+  const LOCAL_REGS_KEY = "fp-clinic-regs-v2";
   const DEMO_USER_KEY = "fp-clinic-demo-user-v1";
   const SHEETS_URL_KEY = "fp-clinic-sheets-url-v1";
   const THEME_KEY = "fp-clinic-theme-v1";
@@ -569,58 +569,137 @@
   const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
 
   const DEFAULT_SLOTS = {
-    "slot-mar25-1800": {
-      id: "slot-mar25-1800",
-      date: "2027-03-25",
-      startTime: "18:00",
+    // Clinic 1: 3 Mondays — March 22, April 5, April 12 (6:30–8:00 PM)
+    "c1-mar22-1830": {
+      id: "c1-mar22-1830",
+      date: "2027-03-22",
+      startTime: "18:30",
       durationMin: 45,
       maxPlayers: 4,
-      topic: "3rd Shot Drop & Kitchen Reset",
-      level: "3.0–3.5",
-      price: "$25/player · Private $70",
-      location: "St. Gabriel School, Kanata"
-    },
-    "slot-mar25-1850": {
-      id: "slot-mar25-1850",
-      date: "2027-03-25",
-      startTime: "18:50",
-      durationMin: 45,
-      maxPlayers: 4,
-      topic: "Dinking Strategy & Volley Defense",
-      level: "3.5+",
-      price: "$25/player · Private $70",
-      location: "St. Gabriel School, Kanata"
-    },
-    "slot-mar25-1940": {
-      id: "slot-mar25-1940",
-      date: "2027-03-25",
-      startTime: "19:40",
-      durationMin: 45,
-      maxPlayers: 3,
-      topic: "Small-Group Custom Focus (1–3 players)",
+      topic: "Clinic 1 (Week 1) · Session A — Serve, Return & 3rd Shot",
       level: "All Levels",
-      price: "1p $65 · 2p $35 ea · 3p $25 ea",
-      location: "St. Gabriel School, Kanata"
-    },
-    "slot-mar28-1000": {
-      id: "slot-mar28-1000",
-      date: "2027-03-28",
-      startTime: "10:00",
-      durationMin: 45,
-      maxPlayers: 4,
-      topic: "Serve, Return & Transition Footwork",
-      level: "2.5–3.5",
       price: "$25/player · Private $70",
       location: "St. Gabriel School, Kanata"
     },
-    "slot-mar28-1050": {
-      id: "slot-mar28-1050",
-      date: "2027-03-28",
-      startTime: "10:50",
+    "c1-mar22-1915": {
+      id: "c1-mar22-1915",
+      date: "2027-03-22",
+      startTime: "19:15",
       durationMin: 45,
       maxPlayers: 4,
-      topic: "Doubles Positioning & Attacking",
-      level: "3.0–4.0",
+      topic: "Clinic 1 (Week 1) · Session B — Serve, Return & 3rd Shot",
+      level: "All Levels",
+      price: "$25/player · Private $70",
+      location: "St. Gabriel School, Kanata"
+    },
+    "c1-apr05-1830": {
+      id: "c1-apr05-1830",
+      date: "2027-04-05",
+      startTime: "18:30",
+      durationMin: 45,
+      maxPlayers: 4,
+      topic: "Clinic 1 (Week 2) · Session A — Kitchen Dinking & Resets",
+      level: "All Levels",
+      price: "$25/player · Private $70",
+      location: "St. Gabriel School, Kanata"
+    },
+    "c1-apr05-1915": {
+      id: "c1-apr05-1915",
+      date: "2027-04-05",
+      startTime: "19:15",
+      durationMin: 45,
+      maxPlayers: 4,
+      topic: "Clinic 1 (Week 2) · Session B — Kitchen Dinking & Resets",
+      level: "All Levels",
+      price: "$25/player · Private $70",
+      location: "St. Gabriel School, Kanata"
+    },
+    "c1-apr12-1830": {
+      id: "c1-apr12-1830",
+      date: "2027-04-12",
+      startTime: "18:30",
+      durationMin: 45,
+      maxPlayers: 4,
+      topic: "Clinic 1 (Week 3) · Session A — Doubles Positioning & Match Play",
+      level: "All Levels",
+      price: "$25/player · Private $70",
+      location: "St. Gabriel School, Kanata"
+    },
+    "c1-apr12-1915": {
+      id: "c1-apr12-1915",
+      date: "2027-04-12",
+      startTime: "19:15",
+      durationMin: 45,
+      maxPlayers: 4,
+      topic: "Clinic 1 (Week 3) · Session B — Doubles Positioning & Match Play",
+      level: "All Levels",
+      price: "$25/player · Private $70",
+      location: "St. Gabriel School, Kanata"
+    },
+    // Clinic 2: 3 Mondays — April 19, April 26, May 3 (6:30–8:00 PM)
+    "c2-apr19-1830": {
+      id: "c2-apr19-1830",
+      date: "2027-04-19",
+      startTime: "18:30",
+      durationMin: 45,
+      maxPlayers: 4,
+      topic: "Clinic 2 (Week 1) · Session A — 3rd Shot Drop & Transition",
+      level: "All Levels",
+      price: "$25/player · Private $70",
+      location: "St. Gabriel School, Kanata"
+    },
+    "c2-apr19-1915": {
+      id: "c2-apr19-1915",
+      date: "2027-04-19",
+      startTime: "19:15",
+      durationMin: 45,
+      maxPlayers: 4,
+      topic: "Clinic 2 (Week 1) · Session B — 3rd Shot Drop & Transition",
+      level: "All Levels",
+      price: "$25/player · Private $70",
+      location: "St. Gabriel School, Kanata"
+    },
+    "c2-apr26-1830": {
+      id: "c2-apr26-1830",
+      date: "2027-04-26",
+      startTime: "18:30",
+      durationMin: 45,
+      maxPlayers: 4,
+      topic: "Clinic 2 (Week 2) · Session A — Volleys, Speed-Ups & Defense",
+      level: "All Levels",
+      price: "$25/player · Private $70",
+      location: "St. Gabriel School, Kanata"
+    },
+    "c2-apr26-1915": {
+      id: "c2-apr26-1915",
+      date: "2027-04-26",
+      startTime: "19:15",
+      durationMin: 45,
+      maxPlayers: 4,
+      topic: "Clinic 2 (Week 2) · Session B — Volleys, Speed-Ups & Defense",
+      level: "All Levels",
+      price: "$25/player · Private $70",
+      location: "St. Gabriel School, Kanata"
+    },
+    "c2-may03-1830": {
+      id: "c2-may03-1830",
+      date: "2027-05-03",
+      startTime: "18:30",
+      durationMin: 45,
+      maxPlayers: 4,
+      topic: "Clinic 2 (Week 3) · Session A — Game Strategy & Live Play",
+      level: "All Levels",
+      price: "$25/player · Private $70",
+      location: "St. Gabriel School, Kanata"
+    },
+    "c2-may03-1915": {
+      id: "c2-may03-1915",
+      date: "2027-05-03",
+      startTime: "19:15",
+      durationMin: 45,
+      maxPlayers: 4,
+      topic: "Clinic 2 (Week 3) · Session B — Game Strategy & Live Play",
+      level: "All Levels",
       price: "$25/player · Private $70",
       location: "St. Gabriel School, Kanata"
     }
@@ -1274,7 +1353,7 @@
   $("addEveningBtn").addEventListener("click", async () => {
     const date = $("newDate").value;
     if (!date) { showToast("Pick a date first."); return; }
-    for (const startTime of ["18:00", "18:50", "19:40"]) {
+    for (const startTime of ["18:30", "19:15"]) {
       await writeSlot({
         id: "slot-" + date.replace(/-/g, "") + "-" + startTime.replace(":", "") + "-" + Math.random().toString(36).slice(2, 5),
         date,
@@ -1287,7 +1366,7 @@
         location: "St. Gabriel School, Kanata"
       });
     }
-    showToast("✅ Added 3 evening 45-min slots on " + date);
+    showToast("✅ Added 6:30 PM & 7:15 PM (45-min) slots on " + date);
   });
 
   $("copyLinkBtn").addEventListener("click", async () => {
@@ -1389,7 +1468,7 @@
   applyTheme(document.documentElement.dataset.theme || "dark");
   $("themeDarkBtn").onclick = () => applyTheme("dark");
   $("themeSoftBtn").onclick = () => applyTheme("soft");
-  $("newDate").value = "2027-03-25";
+  $("newDate").value = "2027-03-22";
   $("sheetsUrlInput").value = getSheetsUrl();
 
   loadLocalData();
