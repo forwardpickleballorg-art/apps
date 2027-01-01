@@ -737,11 +737,18 @@
     return false;
   }
 
+  function isCoachUser() {
+    return !!(currentUser && currentUser.email &&
+      CLINIC_CONFIG.coachEmails.some(e => e.toLowerCase() === currentUser.email.toLowerCase()));
+  }
+
   function render() {
     const signedIn = !!currentUser;
+    const coachAllowed = isCoachUser();
+    if (!coachAllowed) isCoach = false;
     $("loginPage").classList.toggle("hidden", signedIn);
     $("appContent").classList.toggle("hidden", !signedIn);
-    $("coachModeBtn").classList.toggle("hidden", !signedIn);
+    $("coachModeBtn").classList.toggle("hidden", !coachAllowed);
     $("hdrSignOffBtn").classList.toggle("hidden", !signedIn);
 
     const slotCount = Object.values(slotsMap || {}).filter(Boolean).length;
@@ -1223,13 +1230,11 @@
     }
   });
 
-  // Coach Mode PIN
+  // Coach Mode toggle (only visible to Coach Gmail)
   $("coachModeBtn").addEventListener("click", () => {
-    if (isCoach) { isCoach = false; render(); return; }
-    $("coachPinInput").value = "";
-    $("pinError").classList.add("hidden");
-    $("pinModal").classList.remove("hidden");
-    $("coachPinInput").focus();
+    if (!isCoachUser()) return;
+    isCoach = !isCoach;
+    render();
   });
   $("pinCancelBtn").addEventListener("click", () => $("pinModal").classList.add("hidden"));
   $("lockCoachBtn").addEventListener("click", () => { isCoach = false; render(); });
