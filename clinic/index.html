@@ -523,8 +523,8 @@
       <input type="tel" id="regPhone" placeholder="e.g. 613-555-0123" maxlength="40" required>
     </div>
     <div class="field">
-      <label for="regNotes">Note for Coach (optional)</label>
-      <input type="text" id="regNotes" placeholder="e.g. Partner's name, or skills you want to work on" maxlength="140">
+      <label for="regNotes" id="regNotesLabel">Comment / Note for Coach (optional)</label>
+      <textarea id="regNotes" rows="4" maxlength="500" style="resize:vertical;min-height:5.5rem;" placeholder="e.g. Partner's name, skills you want to work on, or any questions for the coach"></textarea>
     </div>
     <p id="regError" class="error hidden"></p>
     <div class="row">
@@ -608,8 +608,23 @@
       level: "3.3 – 3.5 Players",
       price: "$59 / player per clinic",
       location: ST_GABRIEL_ADDRESS
+    },
+    "clinic-3": {
+      id: "clinic-3",
+      date: "2027-05-10",
+      datesLabel: "Dates TBD · Tell us what works for you",
+      startTime: "18:30",
+      durationMin: 90,
+      maxPlayers: 99,
+      isGeneric: true,
+      topic: "Clinic 3 — Future Clinic Interest & Requests",
+      level: "All Levels (2.8 – 3.6+)",
+      price: "",
+      location: ST_GABRIEL_ADDRESS
     }
   };
+
+  const isGenericSlot = slot => !!(slot && (slot.isGeneric || slot.id === "clinic-3"));
 
   let currentUser = null; // { uid, displayName, email, photoURL, isDemo }
   let slotsMap = {};
@@ -645,6 +660,7 @@
       const s = localStorage.getItem(LOCAL_SLOTS_KEY);
       const r = localStorage.getItem(LOCAL_REGS_KEY);
       slotsMap = s ? JSON.parse(s) : JSON.parse(JSON.stringify(DEFAULT_SLOTS));
+      if (!slotsMap["clinic-3"]) slotsMap["clinic-3"] = JSON.parse(JSON.stringify(DEFAULT_SLOTS["clinic-3"]));
       regsMap = r ? JSON.parse(r) : {};
     } catch {
       slotsMap = JSON.parse(JSON.stringify(DEFAULT_SLOTS));
@@ -778,16 +794,17 @@
     $("myBookingsSection").classList.toggle("hidden", myRegs.length === 0);
     $("myBookingsList").innerHTML = myRegs.map(r => {
       const slot = slotsMap[r.slotId];
+      const generic = isGenericSlot(slot);
       const occ = computeSlotOccupancy(slot);
-      const isWait = occ.waitlist.some(w => w.id === r.id);
+      const isWait = !generic && occ.waitlist.some(w => w.id === r.id);
       const dur = slot.durationMin || 90;
       const endT = addMinutes(slot.startTime, dur);
       return '<div class="coach-roster-row' + (isWait ? " waitlist" : "") + '">' +
-        '<div><strong>' + esc(slot.topic || "Clinic") + '</strong> · ' +
-        esc(formatTime12(slot.startTime)) + '–' + esc(formatTime12(endT)) +
+        '<div><strong>' + esc(slot.topic || "Clinic") + '</strong>' +
+        (generic ? '' : ' · ' + esc(formatTime12(slot.startTime)) + '–' + esc(formatTime12(endT))) +
         '<div class="note" style="margin:0;">📅 ' + esc(slot.datesLabel || formatDateHeading(slot.date)) + ' · ' +
         r.players + (r.players === 1 ? ' player' : ' players') +
-        (isWait ? ' · <strong>Waitlist</strong>' : ' · Confirmed') + '</div></div>' +
+        (generic ? ' · Interest / Comment submitted' : (isWait ? ' · <strong>Waitlist</strong>' : ' · Confirmed')) + '</div></div>' +
         '<button type="button" class="danger-btn sm-btn" data-cancel-reg="' + esc(r.id) + '">Cancel</button>' +
       '</div>';
     }).join("");
@@ -804,16 +821,19 @@
     }
 
     $("slotsContainer").innerHTML = sortedSlots.map(slot => {
+      const generic = isGenericSlot(slot);
       const occ = computeSlotOccupancy(slot);
       const dur = slot.durationMin || 90;
       const endT = addMinutes(slot.startTime, dur);
       const dateDisplay = slot.datesLabel || formatDateHeading(slot.date);
-      const pillCls = occ.spotsLeft === 0 ? "full" : (occ.confirmedSpots >= 2 && occ.spotsLeft <= 2 ? "low" : "open");
-      const pillTxt = occ.spotsLeft === 0
-        ? "Full" + (occ.waitlist.length ? " · " + occ.waitlist.length + " waitlist" : "")
-        : (occ.confirmedSpots >= 2
-            ? occ.spotsLeft + " of " + occ.max + (occ.spotsLeft === 1 ? " spot left" : " spots left")
-            : "Open");
+      const pillCls = generic ? "open" : (occ.spotsLeft === 0 ? "full" : (occ.confirmedSpots >= 2 && occ.spotsLeft <= 2 ? "low" : "open"));
+      const pillTxt = generic
+        ? "Open · Interest List"
+        : (occ.spotsLeft === 0
+            ? "Full" + (occ.waitlist.length ? " · " + occ.waitlist.length + " waitlist" : "")
+            : (occ.confirmedSpots >= 2
+                ? occ.spotsLeft + " of " + occ.max + (occ.spotsLeft === 1 ? " spot left" : " spots left")
+                : "Open"));
       const alreadyBooked = getSlotRegs(slot.id).some(isMyReg);
 
       const bookedHtml = (isCoach && occ.confirmed.length)
@@ -827,11 +847,13 @@
         const allRegs = occ.confirmed.concat(occ.waitlist);
         coachHtml = '<div style="margin-top:.45rem;padding-top:.55rem;border-top:1px dashed var(--border);">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.25rem;">' +
-            '<strong style="font-size:.82rem;color:var(--sit-fg);">Coach Roster (' + occ.confirmedSpots + '/' + occ.max + ' confirmed' + (occ.waitlist.length ? ', ' + occ.waitlist.length + ' waitlist' : '') + ')</strong>' +
+            '<strong style="font-size:.82rem;color:var(--sit-fg);">' +
+              (generic ? 'Coach Interest &amp; Comments (' + allRegs.length + ')' : 'Coach Roster (' + occ.confirmedSpots + '/' + occ.max + ' confirmed' + (occ.waitlist.length ? ', ' + occ.waitlist.length + ' waitlist' : '') + ')') +
+            '</strong>' +
             '<button type="button" class="danger-btn sm-btn" data-delete-slot="' + esc(slot.id) + '">Delete Clinic</button>' +
           '</div>' +
           (allRegs.length === 0 ? '<div class="note">No sign-ups yet.</div>' : allRegs.map(r => {
-            const isW = occ.waitlist.some(w => w.id === r.id);
+            const isW = !generic && occ.waitlist.some(w => w.id === r.id);
             return '<div class="coach-roster-row' + (isW ? " waitlist" : "") + '">' +
               '<div><strong>' + esc(r.name) + '</strong> (' + r.players + 'p · ' + esc(r.level || "—") + ')' +
               (isW ? ' <span class="pill low" style="padding:.05rem .4rem;font-size:.7rem;">Waitlist</span>' : '') +
@@ -854,6 +876,18 @@
         ? ST_GABRIEL_MAPS_URL
         : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(locLabel);
 
+      const metaHtml = generic
+        ? '<span>💬 Generic registration — drop a comment, preferred dates, or topics</span>' +
+          '<span>🎯 ' + esc(slot.level || "All Levels") + '</span>'
+        : '<span>⏰ ' + esc(formatTime12(slot.startTime)) + ' – ' + esc(formatTime12(endT)) + ' (' + esc(formatDuration(dur)) + ')</span>' +
+          '<span>🎯 ' + esc(slot.level || "All Levels") + '</span>' +
+          '<span>👥 Max ' + occ.max + ' players</span>' +
+          (slot.price ? '<span style="font-weight:700;">💵 ' + esc(slot.price) + ' · <a href="#pricingInfo" style="color:var(--sit-fg);font-weight:800;text-decoration:underline;">15% community discount details ↑</a></span>' : '');
+
+      const actionBtnText = generic
+        ? (alreadyBooked ? "Submitted · Add Another" : "Express Interest / Drop a Comment")
+        : (alreadyBooked ? "Booked · Add More" : (occ.spotsLeft > 0 ? "Register with Gmail" : "Join Waitlist"));
+
       return '<div class="slot-card">' +
         '<div class="slot-top">' +
           '<div>' +
@@ -862,19 +896,14 @@
           '</div>' +
           '<span class="pill ' + pillCls + '">' + esc(pillTxt) + '</span>' +
         '</div>' +
-        '<div class="slot-meta">' +
-          '<span>⏰ ' + esc(formatTime12(slot.startTime)) + ' – ' + esc(formatTime12(endT)) + ' (' + esc(formatDuration(dur)) + ')</span>' +
-          '<span>🎯 ' + esc(slot.level || "All Levels") + '</span>' +
-          '<span>👥 Max ' + occ.max + ' players</span>' +
-          (slot.price ? '<span style="font-weight:700;">💵 ' + esc(slot.price) + ' · <a href="#pricingInfo" style="color:var(--sit-fg);font-weight:800;text-decoration:underline;">15% community discount details ↑</a></span>' : '') +
-        '</div>' +
+        '<div class="slot-meta">' + metaHtml + '</div>' +
         bookedHtml +
         '<div class="slot-actions">' +
           '<a href="' + esc(locHref) + '" target="_blank" rel="noopener" class="note" style="margin:0;color:var(--link);text-decoration:none;">📍 ' + esc(locLabel) + ' ↗</a>' +
           '<div style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;">' +
-            '<a href="agenda.html#' + esc(slot.id) + '" class="ghost-btn sm-btn" style="text-decoration:none;border-radius:.55rem;">📋 Agenda</a>' +
-            '<button type="button" class="' + (alreadyBooked ? "secondary" : (occ.spotsLeft > 0 ? "primary" : "secondary")) + ' sm-btn" data-open-reg="' + esc(slot.id) + '">' +
-              (alreadyBooked ? "Booked · Add More" : (occ.spotsLeft > 0 ? "Register with Gmail" : "Join Waitlist")) +
+            (generic ? '' : '<a href="agenda.html#' + esc(slot.id) + '" class="ghost-btn sm-btn" style="text-decoration:none;border-radius:.55rem;">📋 Agenda</a>') +
+            '<button type="button" class="' + (alreadyBooked ? "secondary" : (generic || occ.spotsLeft > 0 ? "primary" : "secondary")) + ' sm-btn" data-open-reg="' + esc(slot.id) + '">' +
+              actionBtnText +
             '</button>' +
           '</div>' +
         '</div>' +
@@ -949,6 +978,9 @@
           if (!cur[id].price || cur[id].price === "$59 / clinic") {
             try { await baseRef.child("slots/" + id + "/price").set(def.price); } catch {}
           }
+        }
+        if (!cur["clinic-3"]) {
+          try { await baseRef.child("slots/clinic-3").set(DEFAULT_SLOTS["clinic-3"]); } catch {}
         }
       }
       attachedBaseRef = baseRef;
@@ -1156,22 +1188,34 @@
     const slot = slotsMap[slotId];
     if (!slot) return;
     activeModalSlotId = slotId;
+    const generic = isGenericSlot(slot);
     const occ = computeSlotOccupancy(slot);
     const endT = addMinutes(slot.startTime, slot.durationMin || 90);
-    $("regModalTitle").textContent = occ.spotsLeft > 0 ? "Register for Clinic" : "Join Waitlist";
-    $("regSlotSummary").textContent = (slot.topic || "Clinic") + " · " +
-      (slot.datesLabel || formatDateHeading(slot.date)) + " · " +
-      formatTime12(slot.startTime) + "–" + formatTime12(endT);
+    $("regModalTitle").textContent = generic
+      ? "Express Interest / Drop a Comment"
+      : (occ.spotsLeft > 0 ? "Register for Clinic" : "Join Waitlist");
+    $("regSlotSummary").textContent = generic
+      ? (slot.topic || "Clinic 3") + " · " + (slot.datesLabel || "Dates TBD")
+      : (slot.topic || "Clinic") + " · " + (slot.datesLabel || formatDateHeading(slot.date)) + " · " + formatTime12(slot.startTime) + "–" + formatTime12(endT);
     $("regAvatarInitials").textContent = getInitials(currentUser.displayName, currentUser.email);
     $("regAccountName").textContent = currentUser.displayName;
     $("regAccountEmail").textContent = currentUser.email;
 
-    const maxBook = Math.min(4, occ.spotsLeft > 0 ? occ.spotsLeft : occ.max);
+    const maxBook = generic ? 4 : Math.min(4, occ.spotsLeft > 0 ? occ.spotsLeft : occ.max);
     $("regPlayers").innerHTML = Array.from({ length: maxBook }, (_, i) => {
       const n = i + 1;
       return '<option value="' + n + '">' + n + (n === 1 ? " player" : " players") + '</option>';
     }).join("");
-    $("regConfirmBtn").textContent = occ.spotsLeft > 0 ? "Confirm Registration" : "Join Waitlist";
+    $("regNotesLabel").textContent = generic
+      ? "Comments / Requests for Coach"
+      : "Comment / Note for Coach (optional)";
+    $("regNotes").rows = generic ? 5 : 4;
+    $("regNotes").placeholder = generic
+      ? "Share your preferred dates/times, skill level, topics you'd like to work on, or any questions for the coach!"
+      : "e.g. Partner's name, skills you want to work on, or any questions for the coach";
+    $("regConfirmBtn").textContent = generic
+      ? "Submit Interest & Comment"
+      : (occ.spotsLeft > 0 ? "Confirm Registration" : "Join Waitlist");
     $("regError").classList.add("hidden");
     $("regModal").classList.remove("hidden");
   }
@@ -1181,6 +1225,7 @@
     const slot = slotsMap[activeModalSlotId];
     if (!slot || !currentUser) return;
     $("regError").classList.add("hidden");
+    const generic = isGenericSlot(slot);
     const players = parseInt($("regPlayers").value, 10) || 1;
     const level = $("regLevel").value;
     const phone = $("regPhone").value.trim();
@@ -1193,7 +1238,7 @@
     }
 
     const occ = computeSlotOccupancy(slot);
-    const isWait = occ.spotsLeft < players;
+    const isWait = !generic && occ.spotsLeft < players;
     const id = "reg-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6);
     const reg = {
       id,
@@ -1212,7 +1257,9 @@
     await writeReg(reg);
     $("regModal").classList.add("hidden");
     $("regNotes").value = "";
-    showToast(isWait ? "⏳ Added to waitlist for " + formatTime12(slot.startTime) : "✅ Registered with " + currentUser.email + "!");
+    showToast(generic
+      ? "✅ Interest & comment submitted — thank you!"
+      : (isWait ? "⏳ Added to waitlist for " + formatTime12(slot.startTime) : "✅ Registered with " + currentUser.email + "!"));
   });
 
   document.addEventListener("click", async e => {
