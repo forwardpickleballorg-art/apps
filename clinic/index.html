@@ -299,6 +299,7 @@
       <button type="button" id="themeDarkBtn" class="on" aria-pressed="true">🌙 Dark</button>
       <button type="button" id="themeSoftBtn" aria-pressed="false">🌤 Soft</button>
     </div>
+    <a href="agenda.html" class="hdr-btn" style="text-decoration:none;">📋 Clinic Agenda</a>
     <button type="button" id="coachModeBtn" class="hdr-btn hidden">🔐 Coach Mode</button>
     <button type="button" id="hdrSignOffBtn" class="hdr-btn hidden">🚪 Sign Off</button>
   </div>
@@ -392,7 +393,8 @@
     <section id="coachPanel" class="coach-panel hidden">
       <h2 style="margin-top:0;">
         <span>👑 Coach Dashboard</span>
-        <div style="display:flex;gap:.4rem;flex-wrap:wrap;">
+        <div style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;">
+          <a href="https://docs.google.com/spreadsheets/d/1JtU2fqZh7gemBuW_deiXME-WYmnrG7UMiI9QYrPR6ek/edit" target="_blank" rel="noopener" class="primary sm-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:.25rem;border-radius:.55rem;">📊 Open Google Sheet ↗</a>
           <button type="button" id="copyFbPostBtn" class="secondary sm-btn">📋 Copy Facebook Post</button>
           <button type="button" id="exportCsvBtn" class="secondary sm-btn">⬇ Export CSV</button>
           <button type="button" id="copyRulesBtn" class="ghost-btn sm-btn">🔑 Firebase Rules</button>
@@ -863,9 +865,12 @@
         bookedHtml +
         '<div class="slot-actions">' +
           '<a href="' + esc(locHref) + '" target="_blank" rel="noopener" class="note" style="margin:0;color:var(--link);text-decoration:none;">📍 ' + esc(locLabel) + ' ↗</a>' +
-          '<button type="button" class="' + (alreadyBooked ? "secondary" : (occ.spotsLeft > 0 ? "primary" : "secondary")) + ' sm-btn" data-open-reg="' + esc(slot.id) + '">' +
-            (alreadyBooked ? "Booked · Add More" : (occ.spotsLeft > 0 ? "Register with Gmail" : "Join Waitlist")) +
-          '</button>' +
+          '<div style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;">' +
+            '<a href="agenda.html#' + esc(slot.id) + '" class="ghost-btn sm-btn" style="text-decoration:none;border-radius:.55rem;">📋 Agenda</a>' +
+            '<button type="button" class="' + (alreadyBooked ? "secondary" : (occ.spotsLeft > 0 ? "primary" : "secondary")) + ' sm-btn" data-open-reg="' + esc(slot.id) + '">' +
+              (alreadyBooked ? "Booked · Add More" : (occ.spotsLeft > 0 ? "Register with Gmail" : "Join Waitlist")) +
+            '</button>' +
+          '</div>' +
         '</div>' +
         coachHtml +
       '</div>';
