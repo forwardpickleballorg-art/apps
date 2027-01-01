@@ -345,6 +345,7 @@
 
       <div style="margin-top:1.1rem;padding-top:.85rem;border-top:1px solid var(--border);font-size:.82rem;color:var(--muted);">
         📍 <a href="https://www.google.com/maps/search/?api=1&amp;query=St.+Gabriel+School,+400+Keyrock+Drive,+Kanata,+ON+K2T+0G6" target="_blank" rel="noopener" style="color:var(--link);">St. Gabriel School · 400 Keyrock Dr, Kanata</a> · 1.5 hrs (6:30–8:00 PM)<br>
+        💵 <strong>$59 per clinic</strong> · 15% discount for social, city &amp; non-profit workers (e.g., police, firefighters)<br>
         <span id="loginSlotCount">Loading clinic series…</span>
       </div>
     </div>
@@ -381,6 +382,10 @@
       <div class="info-box">
         <div class="lbl">Group Size</div>
         <div class="val">Small group · Up to 6 players</div>
+      </div>
+      <div class="info-box">
+        <div class="lbl">Pricing</div>
+        <div class="val">$59 / clinic · 15% off for social, city &amp; non-profit workers (police, firefighters)</div>
       </div>
     </div>
 
@@ -444,7 +449,7 @@
           </div>
           <div class="field">
             <label for="newPrice">Fee / Pricing Note</label>
-            <input type="text" id="newPrice" value="" placeholder="Optional pricing note">
+            <input type="text" id="newPrice" value="$59 / clinic" placeholder="e.g. $59 / clinic">
           </div>
         </div>
         <div class="row">
@@ -587,7 +592,7 @@
       maxPlayers: 6,
       topic: "Clinic 1 — 3-Week Monday Series",
       level: "2.8 – 3.2 Players",
-      price: "",
+      price: "$59 / clinic",
       location: ST_GABRIEL_ADDRESS
     },
     "clinic-2": {
@@ -599,7 +604,7 @@
       maxPlayers: 6,
       topic: "Clinic 2 — 3-Week Monday Series",
       level: "3.3 – 3.5 Players",
-      price: "",
+      price: "$59 / clinic",
       location: ST_GABRIEL_ADDRESS
     }
   };
@@ -938,6 +943,9 @@
           }
           if (cur[id].location === "St. Gabriel School, Kanata") {
             try { await baseRef.child("slots/" + id + "/location").set(def.location); } catch {}
+          }
+          if (!cur[id].price) {
+            try { await baseRef.child("slots/" + id + "/price").set(def.price); } catch {}
           }
         }
       }
@@ -1295,6 +1303,7 @@
     const lines = [
       "🟡 Pickleball Coaching Clinics at St. Gabriel School (400 Keyrock Dr, Kanata)!",
       "3-Monday small-group series · 1.5 hours each (6:30–8:00 PM) · Up to 6 players.",
+      "💵 $59 per clinic (15% discount for social, city & non-profit workers, e.g., police & firefighters).",
       ""
     ];
     sorted.forEach(s => {
