@@ -1,22 +1,21 @@
 /**
- * St. Gabriel Pickleball Coaching Clinic — Google Sheets Live Sync
+ * KPC Clinic @ Kanata — Google Sheets Live Sync & Confirmation Email
  *
- * Setup (2 minutes):
- * 1. Open a new Google Sheet (e.g. "St. Gabriel Clinic Registrations").
+ * Setup / Update (1 minute):
+ * 1. Open your Google Sheet ("St. Gabriel Clinic Registrations").
  * 2. Click Extensions -> Apps Script.
- * 3. Delete any sample code, paste this entire file, and click Save.
- * 4. Click Deploy -> New deployment -> Select type: Web app.
- *    - Execute as: Me
- *    - Who has access: Anyone
- * 5. Click Deploy, authorize access, and copy the Web App URL (.../exec).
- * 6. Paste that URL into Coach Mode -> Google Sheet Sync (or send it to be saved in clinic/index.html).
+ * 3. Replace all code with this file and click Save.
+ * 4. Click Deploy -> Manage deployments -> Edit (pencil icon) -> Version: "New version" -> Deploy.
+ *    (If first time: Deploy -> New deployment -> Web app -> Execute as: Me, Who has access: Anyone.)
+ * 5. Click "Authorize access" when prompted so Google can send confirmation emails.
  */
 
 const SHEET_NAME = "Registrations";
+const CC_EMAIL = "kanatapickleballclub@gmail.com";
 const HEADERS = [
   "Reg ID", "Updated", "Date", "Time", "Topic",
-  "Player Name", "Gmail", "Phone", "Players",
-  "Level", "Status", "Paid", "Notes"
+  "Player Name", "Email", "Phone", "Players",
+  "Level", "Status", "Paid", "Notes", "Waiver Accepted"
 ];
 
 function getSheet_() {
@@ -30,11 +29,27 @@ function getSheet_() {
     sheet.appendRow(HEADERS);
     sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight("bold");
     sheet.setFrozenRows(1);
+  } else {
+    // Seamlessly add any newly appended header columns (e.g., Waiver Accepted)
+    const curCols = sheet.getLastColumn();
+    if (curCols < HEADERS.length) {
+      for (let c = curCols; c < HEADERS.length; c++) {
+        sheet.getRange(1, c + 1).setValue(HEADERS[c]).setFontWeight("bold");
+      }
+    }
   }
   return sheet;
 }
 
+function formatWaiverCell_(r) {
+  if (!r.waiverAccepted) return r.isGeneric ? "N/A (Interest)" : "No";
+  return "Yes (" + (r.waiverAcceptedAt || new Date().toISOString()) + ")";
+}
+
 function rowFromReg_(r) {
+  const status = r.isGeneric
+    ? "Interest / Comment"
+    : (r.status || (r.waitlist ? "Waitlist" : "Confirmed"));
   return [
     r.id || "",
     new Date().toISOString(),
@@ -46,9 +61,10 @@ function rowFromReg_(r) {
     r.phone || "",
     Number(r.players) || 1,
     r.level || "",
-    r.status || (r.waitlist ? "Waitlist" : "Confirmed"),
+    status,
     r.paid ? "Paid" : "Unpaid",
-    r.notes || ""
+    r.notes || "",
+    formatWaiverCell_(r)
   ];
 }
 
@@ -67,9 +83,73 @@ function upsertReg_(sheet, reg) {
   const existingRow = findRowById_(sheet, reg.id);
   if (existingRow > 0) {
     sheet.getRange(existingRow, 1, 1, HEADERS.length).setValues([rowVals]);
+    return { isNew: false };
   } else {
     sheet.appendRow(rowVals);
+    return { isNew: true };
   }
+}
+
+function sendConfirmationEmail_(reg) {
+  const to = String(reg.email || "").trim();
+  if (!to || to.indexOf("@") === -1) return false;
+
+  const isGeneric = !!reg.isGeneric;
+  const playersNum = Number(reg.players) || 1;
+  const subject = isGeneric
+    ? "Thank You for Your Interest — KPC Clinic @ Kanata"
+    : (reg.waitlist ? "Waitlist Confirmation — KPC Clinic @ Kanata" : "Registration Confirmed — KPC Clinic @ Kanata");
+
+  const lines = [
+    "Hi " + (reg.name || "Player") + ",",
+    "",
+    isGeneric
+      ? "Thank you for submitting your interest and comment for KPC Clinic @ Kanata! We have received your message and will follow up as new dates open."
+      : (reg.waitlist
+          ? "Thank you for signing up for KPC Clinic @ Kanata! You have been added to the waitlist and we will contact you if a spot opens."
+          : "Thank you for registering for KPC Clinic @ Kanata! Your spot is confirmed."),
+    "",
+    "--- Registration Summary ---",
+    "Clinic: " + (reg.topic || "KPC Clinic @ Kanata"),
+    "Dates: " + (reg.date || "TBD"),
+    isGeneric ? "" : ("Time: " + (reg.time || "6:30 PM–8:00 PM")),
+    "Location: St. Gabriel School, 400 Keyrock Dr, Kanata",
+    "Players: " + playersNum + (playersNum === 1 ? " player" : " players"),
+    "Skill Level: " + (reg.level || "—"),
+    "Phone: " + (reg.phone || "—"),
+    reg.notes ? ("Your Comment: " + reg.notes) : "",
+    ""
+  ].filter(line => line !== null && line !== undefined);
+
+  if (!isGeneric) {
+    lines.push(
+      "--- Pricing & What to Bring ---",
+      "Fee: $59 per player, per clinic (3 Mondays). Social workers, city staff, non-profit workers, police officers, and firefighters in Kanata & Ottawa receive a 15% community discount.",
+      "Required gear: Protective eyewear / eye protection gear (required) and clean indoor non-marking court shoes, plus your paddle & water bottle.",
+      "",
+      "--- Safety & Injury Waiver Record ---",
+      "Waiver Accepted: " + formatWaiverCell_(reg),
+      "By registering, you confirmed that protective eyewear is required and that you are responsible for your own safety during the clinic.",
+      ""
+    );
+  }
+
+  lines.push(
+    "Clinic Page: https://forwardpickleball.org/apps/clinic/",
+    "Clinic Agenda & Waiver: https://forwardpickleball.org/apps/clinic/agenda.html#waiver",
+    "",
+    "See you on the courts!",
+    "KPC (Kanata Pickleball Club) & Forward Pickleball",
+    "https://forwardpickleball.org/contact/"
+  );
+
+  MailApp.sendEmail({
+    to: to,
+    cc: CC_EMAIL,
+    subject: subject,
+    body: lines.join("\n")
+  });
+  return true;
 }
 
 function doPost(e) {
@@ -78,9 +158,17 @@ function doPost(e) {
   try {
     const payload = JSON.parse(e.postData.contents || "{}");
     const sheet = getSheet_();
+    let emailSent = false;
 
     if (payload.action === "upsert" && payload.reg) {
-      upsertReg_(sheet, payload.reg);
+      const res = upsertReg_(sheet, payload.reg);
+      if (res.isNew && payload.sendEmail !== false) {
+        try {
+          emailSent = sendConfirmationEmail_(payload.reg);
+        } catch (mailErr) {
+          // Do not fail sheet sync if email quota/auth fails
+        }
+      }
     } else if (payload.action === "cancel" && payload.id) {
       const existingRow = findRowById_(sheet, payload.id);
       if (existingRow > 0) {
@@ -92,7 +180,7 @@ function doPost(e) {
     }
 
     return ContentService
-      .createTextOutput(JSON.stringify({ ok: true }))
+      .createTextOutput(JSON.stringify({ ok: true, emailSent: emailSent }))
       .setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     return ContentService
@@ -105,6 +193,6 @@ function doPost(e) {
 
 function doGet() {
   return ContentService
-    .createTextOutput(JSON.stringify({ ok: true, service: "St. Gabriel Clinic Sheets Sync" }))
+    .createTextOutput(JSON.stringify({ ok: true, service: "KPC Clinic Sheets Sync & Email" }))
     .setMimeType(ContentService.MimeType.JSON);
 }

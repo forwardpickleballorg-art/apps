@@ -528,6 +528,12 @@
       <label for="regNotes" id="regNotesLabel">Comment / Note for Coach (optional)</label>
       <textarea id="regNotes" rows="4" maxlength="500" style="resize:vertical;min-height:5.5rem;" placeholder="e.g. Partner's name, skills you want to work on, or any questions for the coach"></textarea>
     </div>
+    <div id="regWaiverWrap" class="field" style="background:var(--surface);border:1px solid var(--border);border-radius:.55rem;padding:.6rem .75rem;">
+      <label for="regWaiver" style="display:flex;align-items:flex-start;gap:.55rem;margin:0;cursor:pointer;font-size:.86rem;line-height:1.4;font-weight:600;">
+        <input type="checkbox" id="regWaiver" style="width:1.1rem;height:1.1rem;margin-top:.12rem;flex-shrink:0;accent-color:var(--kitchen);">
+        <span>I understand <strong>protective eyewear is required</strong> and I accept the <a href="agenda.html#waiver" target="_blank" rel="noopener" style="color:var(--link);">Safety &amp; Injury Waiver ↗</a> (I am solely responsible for my own safety). *</span>
+      </label>
+    </div>
     <p id="regError" class="error hidden"></p>
     <div class="row">
       <button type="button" id="regCancelBtn" class="secondary">Cancel</button>
@@ -861,6 +867,7 @@
               (isW ? ' <span class="pill low" style="padding:.05rem .4rem;font-size:.7rem;">Waitlist</span>' : '') +
               '<div class="note" style="margin:0;">✉️ ' + esc(r.email || r.contact || "—") +
               (r.phone ? ' · 📞 ' + esc(r.phone) : '') +
+              (r.waiverAccepted ? ' · ✅ Waiver' : '') +
               (r.notes ? ' · 📝 ' + esc(r.notes) : '') + '</div></div>' +
               '<div style="display:flex;gap:.35rem;align-items:center;">' +
                 '<button type="button" class="ghost-btn sm-btn" data-toggle-paid="' + esc(r.id) + '">' +
@@ -1152,11 +1159,13 @@
 
   function buildSheetRegPayload(reg) {
     const slot = slotsMap[reg.slotId] || {};
+    const generic = isGenericSlot(slot);
     const endT = slot.startTime ? addMinutes(slot.startTime, slot.durationMin || 90) : "";
     return {
       id: reg.id,
+      isGeneric: generic,
       date: slot.datesLabel || slot.date || "",
-      time: slot.startTime ? (formatTime12(slot.startTime) + "–" + formatTime12(endT)) : "",
+      time: generic ? "" : (slot.startTime ? (formatTime12(slot.startTime) + "–" + formatTime12(endT)) : ""),
       topic: slot.topic || "",
       name: reg.name || "",
       email: reg.email || "",
@@ -1165,7 +1174,9 @@
       level: reg.level || "",
       waitlist: !!reg.waitlist,
       paid: !!reg.paid,
-      notes: reg.notes || ""
+      notes: reg.notes || "",
+      waiverAccepted: !!reg.waiverAccepted,
+      waiverAcceptedAt: reg.waiverAcceptedAt || ""
     };
   }
 
@@ -1185,14 +1196,14 @@
     }
   }
 
-  async function writeReg(reg) {
+  async function writeReg(reg, opts = {}) {
     regsMap[reg.id] = reg;
     saveLocalData();
     if (fbDbConnected && fbDb) {
       try { await fbDb.ref("clinics/" + CLINIC_CONFIG.clinicId + "/registrations/" + reg.id).set(reg); }
       catch { fbDbConnected = false; }
     }
-    postToGoogleSheet({ action: "upsert", reg: buildSheetRegPayload(reg) });
+    postToGoogleSheet({ action: "upsert", sendEmail: !!opts.sendEmail, reg: buildSheetRegPayload(reg) });
     render();
   }
 
@@ -1237,6 +1248,8 @@
     $("regNotes").placeholder = generic
       ? "Share your preferred dates/times, skill level, topics you'd like to work on, or any questions for the coach!"
       : "e.g. Partner's name, skills you want to work on, or any questions for the coach";
+    $("regWaiver").checked = false;
+    $("regWaiverWrap").classList.toggle("hidden", generic);
     $("regConfirmBtn").textContent = generic
       ? "Submit Interest & Comment"
       : (occ.spotsLeft > 0 ? "Confirm Registration" : "Join Waitlist");
@@ -1260,6 +1273,12 @@
       $("regPhone").focus();
       return;
     }
+    if (!generic && !$("regWaiver").checked) {
+      $("regError").textContent = "Please check the Safety & Injury Waiver box to register.";
+      $("regError").classList.remove("hidden");
+      $("regWaiver").focus();
+      return;
+    }
 
     const occ = computeSlotOccupancy(slot);
     const isWait = !generic && occ.spotsLeft < players;
@@ -1274,16 +1293,19 @@
       players,
       level,
       notes,
+      waiverAccepted: !generic,
+      waiverAcceptedAt: !generic ? new Date().toISOString() : "",
       waitlist: isWait,
       paid: false,
       createdAt: Date.now()
     };
-    await writeReg(reg);
+    await writeReg(reg, { sendEmail: true });
     $("regModal").classList.add("hidden");
     $("regNotes").value = "";
+    $("regWaiver").checked = false;
     showToast(generic
       ? "✅ Interest & comment submitted — thank you!"
-      : (isWait ? "⏳ Added to waitlist for " + formatTime12(slot.startTime) : "✅ Registered with " + currentUser.email + "!"));
+      : (isWait ? "⏳ Added to waitlist — confirmation email sent!" : "✅ Registered — confirmation email sent to " + currentUser.email + "!"));
   });
 
   document.addEventListener("click", async e => {
@@ -1397,10 +1419,10 @@
   });
 
   $("exportCsvBtn").addEventListener("click", () => {
-    const rows = [["Date", "Time", "Topic", "Player", "Gmail", "Phone", "Players", "Level", "Status", "Paid", "Notes"]];
+    const rows = [["Date", "Time", "Topic", "Player", "Email", "Phone", "Players", "Level", "Status", "Paid", "Notes", "Waiver Accepted"]];
     Object.values(regsMap || {}).forEach(r => {
       const s = slotsMap[r.slotId] || {};
-      rows.push([s.date || "", s.startTime || "", s.topic || "", r.name || "", r.email || "", r.phone || "", r.players || 1, r.level || "", r.waitlist ? "Waitlist" : "Confirmed", r.paid ? "Yes" : "No", r.notes || ""]);
+      rows.push([s.date || "", s.startTime || "", s.topic || "", r.name || "", r.email || "", r.phone || "", r.players || 1, r.level || "", r.waitlist ? "Waitlist" : "Confirmed", r.paid ? "Yes" : "No", r.notes || "", r.waiverAccepted ? ("Yes (" + (r.waiverAcceptedAt || "") + ")") : "No"]);
     });
     const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\n");
     const a = document.createElement("a");
