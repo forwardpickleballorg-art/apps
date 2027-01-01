@@ -587,7 +587,7 @@
       durationMin: 90,
       maxPlayers: 6,
       topic: "Clinic 1 — 3-Week Monday Series",
-      level: "3.0 Players",
+      level: "2.8 – 3.2 Players",
       price: "",
       location: ST_GABRIEL_ADDRESS
     },
@@ -599,7 +599,7 @@
       durationMin: 90,
       maxPlayers: 6,
       topic: "Clinic 2 — 3-Week Monday Series",
-      level: "Intermediate Players",
+      level: "3.3 – 3.5 Players",
       price: "",
       location: ST_GABRIEL_ADDRESS
     }
@@ -934,7 +934,7 @@
           if (Number(cur[id].maxPlayers) === 4) {
             try { await baseRef.child("slots/" + id + "/maxPlayers").set(def.maxPlayers); } catch {}
           }
-          if (cur[id].level === "All Levels") {
+          if (["All Levels", "3.0 Players", "Intermediate Players"].includes(cur[id].level)) {
             try { await baseRef.child("slots/" + id + "/level").set(def.level); } catch {}
           }
           if (cur[id].location === "St. Gabriel School, Kanata") {
