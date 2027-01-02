@@ -124,7 +124,7 @@ function sendConfirmationEmail_(reg) {
   if (!isGeneric) {
     lines.push(
       "--- Pricing & What to Bring ---",
-      "Fee: $59 per player, per clinic (3 Mondays). Social workers, city staff, non-profit workers, police officers, and firefighters in Kanata & Ottawa receive a 15% community discount.",
+      "Fee: $59 per player, per clinic (3 Mondays). Youth & young adults (ages 27 and under), social workers, city staff, non-profit workers, police officers, and firefighters in Kanata & Ottawa receive a 15% community discount.",
       "Required gear: Protective eyewear / eye protection gear (required) and clean indoor non-marking court shoes, plus your paddle & water bottle.",
       "",
       "--- Safety & Injury Waiver (Accepted) ---",
